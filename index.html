@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toán thực tế 12</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: thầy giảng bên cạnh, gọn, rõ, đọc trên điện thoại
+   IDEA: trang sách dmath mở rộng: thẻ câu hỏi như trong sách in, thêm bàn thí nghiệm kéo thả
+   PICTURE: đồ thị lớn, điểm kéo được, đoạn tăng xanh, đoạn giảm đỏ
+   COLOUR and TYPE: màu thương hiệu dmath, xanh than #14213D và vàng đồng #C9973F; Be Vietnam Pro
+   LAYOUT: thanh đầu mảnh, đề, mô hình, lời giải từng bước, đáp án, chuyển câu */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0f1422);--card:light-dark(#fff,#171e31);--ink:light-dark(#14213d,#e9ecf5);--soft:light-dark(#5b6478,#9aa3b8);--navy:light-dark(#14213d,#c9d3ee);--gold:light-dark(#a87a26,#e0b25a);--line:light-dark(#e3dfd3,#2a3350);--up:light-dark(#11865a,#4fd39a);--down:light-dark(#c63d3d,#ff7a7a);--tint:light-dark(#fbf6ea,#1d2438)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#14213d;color:#fff;padding:10px max(4vw,14px);display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top a{color:#fff;text-decoration:none}
+.logo{font-weight:800;letter-spacing:.02em}.logo b{color:#e0b25a}
+.top small{opacity:.8;font-size:13px}@media(max-width:520px){.top small{display:none}}
+.wrap{max-width:860px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+</style>
+<header class="top"><a href="#" class="logo"><b>d</b>math · Toán thực tế 12</a><small>Chương I · Ứng dụng đạo hàm</small></header>
+<main class="wrap" id="app"><p>Đang mở câu hỏi…</p></main>
+
+<style>
+.nhan{display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--soft);flex-wrap:wrap}
+.chip{background:#14213d;color:#fff;border-radius:99px;padding:3px 12px;font-weight:700;font-size:13px}
+:root[data-theme=dark] .chip{background:#c9d3ee;color:#14213d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip{background:#c9d3ee;color:#14213d}}
+h1{font-size:clamp(22px,4.5vw,30px);line-height:1.15;margin:8px 0 14px;text-wrap:balance}
+.the{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:14px 0}
+.de{font-size:17px}
+.c{text-align:center;margin:8px 0}
+:root[data-theme=dark] .hinh svg{filter:invert(1) hue-rotate(180deg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hinh svg{filter:invert(1) hue-rotate(180deg)}}
+.lc{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.lc li{border:1px solid var(--line);border-radius:12px;padding:8px 12px;display:flex;gap:10px;align-items:baseline}
+.lc .k{font-weight:800;color:var(--gold);min-width:1.6em}
+.lc li.dung{border-color:var(--up);background:color-mix(in srgb,var(--up) 10%,transparent)}
+.lc li.sai{opacity:.75}
+.kq{font-size:13px;font-weight:700;margin-left:auto;white-space:nowrap}
+.kq.d{color:var(--up)}.kq.s{color:var(--down)}
+.y{font-weight:800;color:var(--gold)}
+ol.abc,.de ol{list-style:none;counter-reset:abc;padding-left:1.8em}ol.abc>li,.de ol>li{counter-increment:abc;position:relative;margin:3px 0}ol.abc>li::before,.de ol>li::before{content:counter(abc,lower-alpha) ") ";font-weight:800;color:var(--gold);position:absolute;left:-1.6em}
+.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+.hinh svg{width:100%;max-width:440px;height:auto}
+.bsl{overflow-x:auto;margin:.5em 0}.sl{border-collapse:collapse;margin:0 auto;font-size:.93em}.sl th,.sl td{border:1px solid var(--soft);padding:.3em .6em;text-align:center;white-space:nowrap}.sl th{text-align:left;font-weight:600;background:var(--tint)}
+</style>
+
+<style>
+.mh h2,.lg h2{font-size:18px;margin:0 0 4px}
+.mh p.goi{margin:0 0 10px;color:var(--soft);font-size:14px}
+.fig{position:relative;width:100%;aspect-ratio:16/10;min-height:240px;touch-action:none;user-select:none}
+.fig svg{position:absolute;inset:0;width:100%;height:100%}
+.tn .goi{margin:0 0 10px;color:var(--soft);font-size:14px}
+.tnhinh{position:relative;width:100%;aspect-ratio:16/9;min-height:210px}
+.tnhinh svg{position:absolute;inset:0;width:100%;height:100%}
+.tnnut{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tnnut label{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;flex:1;min-width:200px}
+.tnnut input[type=range]{flex:1;height:40px;accent-color:#c9973f}
+.tnnut .nut{min-height:42px;padding:0 12px}
+.tnso{margin-top:12px}.tnso-dau{font-weight:800;font-size:14px;color:var(--gold);margin-bottom:4px}
+.tnso table{width:100%;border-collapse:collapse;font-size:14px}.tnso th,.tnso td{border-bottom:1px solid var(--line);padding:5px 6px;text-align:center}
+.tnso th{color:var(--soft);font-weight:600}.tnso tr.tot td{background:color-mix(in srgb,var(--up) 16%,transparent);font-weight:800}
+.canh{position:relative;width:100%;aspect-ratio:16/8;min-height:190px;margin-bottom:10px}
+.canh svg{position:absolute;inset:0;width:100%;height:100%}
+.so{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:10px}
+.so div{background:var(--tint);border-radius:10px;padding:8px 10px}
+.so span{display:block;font-size:13px;color:var(--soft)}
+.so b{font-size:18px;white-space:nowrap}
+.trang{font-weight:700}.trang.tang{color:var(--up)}.trang.giam{color:var(--down)}
+.dk{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px}
+.dk label{font-size:14px;font-weight:600}
+.dk input[type=range]{flex:1;min-width:160px;height:44px;accent-color:#c9973f}
+.nut{min-height:44px;border-radius:12px;border:1.5px solid var(--navy);background:transparent;color:var(--navy);font-weight:700;padding:0 16px;cursor:pointer}
+.nut.dam{background:#14213d;color:#fff;border-color:#14213d}
+:root[data-theme=dark] .nut.dam{background:#c9973f;border-color:#c9973f;color:#14213d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .nut.dam{background:#c9973f;border-color:#c9973f;color:#14213d}}
+.nut:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #c9973f;outline-offset:2px}
+.nut[disabled]{opacity:.6;cursor:default}
+.chu{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--soft);margin-top:6px}
+.chu i{display:inline-block;width:18px;height:4px;border-radius:2px;vertical-align:middle;margin-right:5px}
+</style>
+
+<style>
+.buoc{display:none;border-left:3px solid #c9973f;padding:6px 0 6px 14px;margin:10px 0}
+.buoc.on{display:block;animation:hien .3s ease}
+.buoc .sb{font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.03em}
+@keyframes hien{from{opacity:0;transform:translateY(5px)}}
+.loithay{background:var(--tint);border-radius:12px;padding:10px 14px;font-size:15px;margin:6px 0 4px}
+.dapan{display:none;margin-top:12px;border:2px solid var(--up);border-radius:12px;padding:10px 14px;font-weight:700}
+.dapan.on{display:block}
+.hang{display:flex;gap:10px;flex-wrap:wrap;margin-top:10px}
+.chuyen{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.chuyen a{flex:1;text-align:center;text-decoration:none;color:var(--navy);border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--card);font-weight:600}
+.ds a{display:flex;gap:10px;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line);padding:10px 2px;align-items:baseline}
+.ds a b{color:var(--gold);white-space:nowrap;min-width:5.2em}
+.ds a span{color:var(--soft);font-size:14px}
+.ds h3{margin:18px 0 4px;font-size:17px}
+</style>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script>
+{
+const app=document.getElementById('app');
+const KX={delimiters:[{left:'$$',right:'$$',display:true},{left:'\\[',right:'\\]',display:true},{left:'$',right:'$',display:false},{left:'\\(',right:'\\)',display:false}],
+  throwOnError:false,macros:{'\\hoac':'\\left[\\begin{aligned}#1\\end{aligned}\\right.','\\heva':'\\left\\{\\begin{aligned}#1\\end{aligned}\\right.','\\True':''}};
+const toan=el=>{try{renderMathInElement(el,KX)}catch(e){}};
+const soVN=(v,n=3)=>{if(!isFinite(v))return '—';const r=Math.abs(v)>=1000?Math.round(v*10)/10:+v.toFixed(n);return r.toLocaleString('vi-VN',{maximumFractionDigits:n}).replace(/\./g,'\u202f')};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const cache={};
+async function bai(k){if(!cache[k]){const r=await fetch(k+'.json');cache[k]=await r.json()}return cache[k]}
+const BAI=['b1','b2','b3','b4','b5','b6'];
+
+/* ---------- ve do thi ---------- */
+function veHam(box,o){
+  // o: {f(x), a, b, x, y, xd, yd, vung, mau(x)->'tang'|'giam', diem, kiem}
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');box.appendChild(svg);
+  let X=o.x0??(o.a+(o.b-o.a)*.3),keo=false;
+  const N=400,h=(o.b-o.a)*1e-5,d=x=>(o.f(x+h)-o.f(x-h))/(2*h);
+  function khung(){
+    const W=svg.clientWidth,H=svg.clientHeight,m={l:W<520?44:58,r:14,t:34,b:W<520?34:40};
+    const xs=[],ys=[];for(let i=0;i<=N;i++){const x=o.a+(o.b-o.a)*i/N,y=o.f(x);xs.push(x);ys.push(isFinite(y)?y:NaN)}
+    let lo=Math.min(...ys.filter(isFinite)),hi=Math.max(...ys.filter(isFinite));if(o.y0)lo=Math.min(lo,0);if(o.tcn!=null&&!(o.an&&o.an())){lo=Math.min(lo,o.tcn);hi=Math.max(hi,o.tcn)}
+    if(hi-lo<1e-9){hi+=1;lo-=1}const p=(hi-lo)*.1;lo-=p;hi+=p;
+    const dl=Math.max(...[lo,hi].map(v=>soVN(v,2).length));m.l=Math.max(m.l,14+dl*7.2);
+    const sx=x=>m.l+(x-o.a)/(o.b-o.a)*(W-m.l-m.r),sy=y=>m.t+(hi-y)/(hi-lo)*(H-m.t-m.b);
+    return {W,H,m,xs,ys,lo,hi,sx,sy};
+  }
+  function ve(){
+    const K=khung(),{W,H,m,xs,ys,lo,hi,sx,sy}=K;if(W<80||H<80)return;let g='';const an=o.an&&o.an();
+    const tk=(a,b,n)=>{const st=Math.pow(10,Math.floor(Math.log10((b-a)/n)));const c=[1,2,2.5,5,10].map(k=>k*st).find(k=>(b-a)/k<=n)||st*10;const r=[];for(let v=Math.ceil(a/c)*c;v<=b+1e-9;v+=c)r.push(+v.toFixed(10));return r};
+    const nx=W<520?4:7,ny=W<520?4:6;
+    if(o.vung)g+=`<rect x="${sx(o.vung[0])}" y="${m.t}" width="${sx(o.vung[1])-sx(o.vung[0])}" height="${H-m.t-m.b}" fill="#c9973f" opacity=".14"/>`;
+    if(o.kiem)g+=`<rect x="${sx(o.kiem[0])}" y="${m.t}" width="${sx(o.kiem[1])-sx(o.kiem[0])}" height="${H-m.t-m.b}" fill="#c9973f" opacity=".12"/>`;
+    for(const v of tk(lo,hi,ny))g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--line)"/><text x="${m.l-6}" y="${sy(v)+4}" font-size="12" text-anchor="end" fill="var(--soft)">${soVN(v,2)}</text>`;
+    for(const v of tk(o.a,o.b,nx))g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="${H-m.b}" y2="${H-m.b+5}" stroke="var(--soft)"/><text x="${sx(v)}" y="${H-m.b+18}" font-size="12" text-anchor="middle" fill="var(--soft)">${soVN(v,2)}</text>`;
+    if(lo<0&&hi>0)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--soft)" stroke-width="1.2"/>`;
+    g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${H-m.b}" y2="${H-m.b}" stroke="var(--soft)"/><line x1="${m.l}" x2="${m.l}" y1="${m.t}" y2="${H-m.b}" stroke="var(--soft)"/>`;
+    g+=`<text x="${W-m.r}" y="${H-4}" font-size="12" text-anchor="end" fill="var(--soft)">${esc(o.x)}${o.xd?' ('+esc(o.xd)+')':''}</text>`;
+    g+=`<text x="${m.l}" y="13" font-size="12" fill="var(--soft)">${esc(o.y)}${o.yd?' ('+esc(o.yd)+')':''}</text>`;
+    if(!an&&o.tcn!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${sy(o.tcn)}" y2="${sy(o.tcn)}" stroke="#c9973f" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-m.r-4}" y="${sy(o.tcn)-6}" font-size="11.5" text-anchor="end" font-weight="700" fill="var(--gold)">tiệm cận ngang y = ${soVN(o.tcn,2)}</text>`;
+    if(!an&&o.tcx){const ya=o.tcx[0]*o.a+o.tcx[1],yb=o.tcx[0]*o.b+o.tcx[1];g+=`<line x1="${sx(o.a)}" x2="${sx(o.b)}" y1="${sy(ya)}" y2="${sy(yb)}" stroke="#c9973f" stroke-width="2" stroke-dasharray="7 5"/><text x="${W-m.r-4}" y="${Math.max(m.t+12,sy(yb)+(o.tcx[0]>0?16:-8))}" font-size="11.5" text-anchor="end" font-weight="700" fill="var(--gold)">tiệm cận xiên</text>`}
+    // duong cong to mau theo dau dao ham
+    let seg='',cur=null;
+    for(let i=0;i<=N;i++){const x=xs[i],y=ys[i];if(!isFinite(y)){continue}const t=an?'an':(o.mau?o.mau(x):(d(x)>=0?'tang':'giam'));
+      if(t!==cur){if(seg)g+=`<path d="${seg}" fill="none" stroke="var(--${cur==='tang'?'up':cur==='an'?'navy':'down'})" stroke-width="3" stroke-linecap="round"/>`;seg=(i>0&&isFinite(ys[i-1])?`M${sx(xs[i-1])} ${sy(ys[i-1])}`:'M'+sx(x)+' '+sy(y));cur=t}
+      seg+=` L${sx(x)} ${sy(y)}`}
+    if(seg)g+=`<path d="${seg}" fill="none" stroke="var(--${cur==='tang'?'up':cur==='an'?'navy':'down'})" stroke-width="3" stroke-linecap="round"/>`;
+    for(const c of an?[]:o.diem||[]){g+=`<circle cx="${sx(c)}" cy="${sy(o.f(c))}" r="5" fill="#c9973f"/><text x="${sx(c)}" y="${sy(o.f(c))-10}" font-size="11.5" text-anchor="middle" fill="var(--ink)" font-weight="700">${esc(o.x)} = ${soVN(c,2)}</text>`}
+    // tiep tuyen + diem keo
+    const yX=o.f(X),k=d(X),dx=(o.b-o.a)*.09;
+    if(isFinite(k)&&isFinite(yX))g+=`<line x1="${sx(X-dx)}" y1="${sy(yX-k*dx)}" x2="${sx(X+dx)}" y2="${sy(yX+k*dx)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="5 4"/>`;
+    g+=`<line x1="${sx(X)}" x2="${sx(X)}" y1="${sy(yX)}" y2="${H-m.b}" stroke="var(--soft)" stroke-dasharray="3 3"/>`;
+    g+=`<circle cx="${sx(X)}" cy="${sy(yX)}" r="16" fill="#c9973f" opacity=".22"/><circle cx="${sx(X)}" cy="${sy(yX)}" r="8" fill="#c9973f" stroke="#fff" stroke-width="2"/>`;
+    svg.innerHTML=g;o.bao&&o.bao(X,yX,k);
+  }
+  function tuX(e){const r=svg.getBoundingClientRect(),K=khung();let x=o.a+(e.clientX-r.left-K.m.l)/(r.width-K.m.l-K.m.r)*(o.b-o.a);x=Math.max(o.a,Math.min(o.b,x));if(o.buoc)x=Math.round(x/o.buoc)*o.buoc;return x}
+  svg.addEventListener('pointerdown',e=>{keo=true;svg.setPointerCapture(e.pointerId);X=tuX(e);ve();o.dat&&o.dat(X)});
+  svg.addEventListener('pointermove',e=>{if(keo){X=tuX(e);ve();o.dat&&o.dat(X)}});
+  svg.addEventListener('pointerup',()=>keo=false);svg.addEventListener('pointercancel',()=>keo=false);
+  const ro=new ResizeObserver(ve);ro.observe(svg);
+  return {dat:x=>{X=x;ve()},ve,lay:()=>X,bo:()=>ro.disconnect()};
+}
+function tim0(f,a,b){const n=1200,r=[],e=(b-a)*1e-3;let px=a+e,pv=f(px);for(let i=1;i<=n;i++){const x=a+e+(b-a-2*e)*(i-0.5)/n,v=f(x);if(isFinite(v)&&isFinite(pv)&&pv*v<0){let l=px,h=x;for(let j=0;j<50;j++){const mm=(l+h)/2;(f(l)*f(mm)<=0)?h=mm:l=mm}const z=(l+h)/2;if(z-a>(b-a)*2e-3&&b-z>(b-a)*2e-3)r.push(z)}px=x;pv=v}return r}
+
+/* ---------- canh thuc te: hinh dong gan voi dai luong ----------
+   CANH[kieu](c, v) tra ve chuoi SVG; c = tham so canh trong json, v = {x,y,k,lo,hi,a,b,W,H,X0,Y0,f} */
+const CANH=(()=>{
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const ti=(v,lo,hi)=>hi>lo?cl((v-lo)/(hi-lo)):0;               // ti le 0..1
+  const so=(v,n=2)=>soVN(v,n);
+  const nhan=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const emo=(x,y,e,s=30)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const nen=(W,H,mau)=>`<rect x="0" y="0" width="${W}" height="${H}" rx="12" fill="${mau||'var(--tint)'}"/>`;
+  const muiten=(x1,y1,x2,y2,c,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<2)return '';const h=Math.min(10,L*.5);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2-h*Math.cos(a)*.6}" y2="${y2-h*Math.sin(a)*.6}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-.45)} ${y2-h*Math.sin(a-.45)} L${x2-h*Math.cos(a+.45)} ${y2-h*Math.sin(a+.45)}Z" fill="${c}"/>`};
+  const xh=k=>k>0?'var(--up)':'var(--down)';
+  const K={};
+
+  /* vat o do cao y: bong bay, drone, tau do bo, nguoi nhay bungee, thang nang, vien dan ... */
+  K.docao=(c,v)=>{const {W,H}=v;const lo=c.duoi??Math.min(0,v.lo),hi=c.tren??v.hi;const day=H-28,dinh=26;
+    const Y=day-(day-dinh)*ti(v.y,lo,hi);let g=nen(W,H,c.nen==='trang'?'#0d1326':'var(--tint)');
+    if(c.nen==='trang'){for(let i=0;i<40;i++)g+=`<circle cx="${(i*97)%W}" cy="${(i*53)%(H-40)}" r="1" fill="#fff" opacity=".7"/>`;
+      g+=`<path d="M0 ${day} Q${W/2} ${day-14} ${W} ${day} V${H} H0Z" fill="#9aa0ad"/>`}
+    else if(c.nen==='song')g+=`<rect x="0" y="${day}" width="${W}" height="${H-day}" fill="#4a90c2" opacity=".75"/>`+nhan(W-40,H-9,'mặt sông',{c:11,f:'#fff'});
+    else g+=`<rect x="0" y="${day}" width="${W}" height="${H-day}" fill="#7fa65a" opacity=".55"/>`;
+    const cx=W*.42;
+    if(c.cau){const yc=day-(day-dinh)*ti(c.cau,lo,hi);g+=`<rect x="${cx-70}" y="${yc-6}" width="140" height="10" fill="#8a6d4a"/>`+nhan(cx-80,yc,'cầu',{a:'end',c:11,w:400});
+      g+=`<path d="M${cx} ${yc+4} ${Array.from({length:9},(_,i)=>`L${cx+(i%2?7:-7)} ${yc+4+(Y-yc-18)*(i+1)/9}`).join(' ')}" fill="none" stroke="#c9973f" stroke-width="2"/>`}
+    if(c.thang)g+=`<rect x="${cx-22}" y="${Y}" width="44" height="${day-Y}" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/>`;
+    const tr=v.vet||[];tr.forEach((p,i)=>{g+=`<circle cx="${cx-30-((tr.length-i)*3)}" cy="${day-(day-dinh)*ti(p,lo,hi)}" r="2" fill="#c9973f" opacity="${.2+.6*i/tr.length}"/>`});
+    g+=emo(cx,Y-14,c.icon||'🎈',c.co||34);
+    const tm=c.nen==='trang'?'#fff':'var(--ink)';g+=`<line x1="${cx+40}" x2="${cx+40}" y1="${Y}" y2="${day}" stroke="${c.nen==='trang'?'#fff':'var(--soft)'}" stroke-dasharray="3 3"/>`+nhan(cx+48,Math.min((Y+day)/2+4,day-20),`${c.ten||'h'} = ${so(v.y,1)} ${c.dv||''}`,{a:'start',f:tm});
+    if(Math.abs(v.k)>1e-9)g+=muiten(W-34,H/2+(v.k>0?18:-18),W-34,H/2+(v.k>0?-18:18),xh(v.k),4)+nhan(W-34,H/2+(v.k>0?36:-28),v.k>0?'đi lên':'đi xuống',{c:11,f:xh(v.k)});
+    return g};
+
+  /* be chua chat long: muc nuoc, luong muoi (dam nhat), ho chua, thuy trieu */
+  K.be=(c,v)=>{const {W,H}=v;const lo=c.duoi??Math.min(0,v.lo),hi=c.tren??v.hi*1.05,w=Math.min(W*.5,260),x0=(W-w)/2,y0=24,y1=H-20;
+    const t=ti(v.y,lo,hi),Y=y1-(y1-y0)*t;let g=nen(W,H);
+    const mau=c.muoi?`rgba(255,255,255,${.25+.6*t})`:'#4a90c2';
+    g+=`<rect x="${x0}" y="${Y}" width="${w}" height="${y1-Y}" fill="#4a90c2" opacity=".8"/>`;
+    if(c.muoi)for(let i=0;i<Math.round(60*t);i++)g+=`<rect x="${x0+6+((i*37)%(w-14))}" y="${Y+6+((i*23)%Math.max(4,(y1-Y-12)))}" width="4" height="4" fill="#fff" opacity=".9"/>`;
+    g+=`<path d="M${x0} ${y0} V${y1} H${x0+w} V${y0}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    if(c.vao)g+=muiten(x0-40,y0+10,x0+16,y0+26,'#4a90c2',4);if(c.ra)g+=muiten(x0+w-6,y1-10,x0+w+40,y1-10,'#4a90c2',4);
+    g+=nhan(W/2,Math.max(16,Y-8),`${c.ten||''} ${so(v.y,2)} ${c.dv||''}`);
+    if(Math.abs(v.k)>1e-9)g+=nhan(x0+w+10,y0+14,v.k>0?'▲ đang tăng':'▼ đang giảm',{a:'start',c:12,f:xh(v.k)});
+    return g};
+
+  /* nhiet ke */
+  K.nhietke=(c,v)=>{const {W,H}=v;const lo=c.duoi??v.lo,hi=c.tren??v.hi;const t=ti(v.y,lo,hi),x=W*.35,y0=20,y1=H-46,Y=y1-(y1-y0)*t;
+    const mau=`hsl(${220-200*t} 75% 50%)`;let g=nen(W,H);
+    g+=`<rect x="${x-9}" y="${y0-6}" width="18" height="${y1-y0+12}" rx="9" fill="var(--card)" stroke="var(--soft)" stroke-width="2"/><rect x="${x-5}" y="${Y}" width="10" height="${y1-Y+8}" fill="${mau}"/><circle cx="${x}" cy="${y1+18}" r="17" fill="${mau}" stroke="var(--soft)" stroke-width="2"/>`;
+    g+=nhan(x+30,Y+5,`${so(v.y,1)} ${c.dv||'°C'}`,{a:'start',c:16});if(c.icon)g+=emo(W*.72,H/2,c.icon,54);
+    if(Math.abs(v.k)>1e-9)g+=nhan(W*.72,H/2+46,v.k>0?'đang nóng lên':'đang mát đi',{c:12,f:xh(v.k)});return g};
+
+  /* nong do: ong nghiem / mach mau voi hat chat, mau dam nhat theo gia tri */
+  K.nongdo=(c,v)=>{const {W,H}=v;const lo=c.duoi??Math.min(0,v.lo),hi=c.tren??v.hi;const t=ti(v.y,lo,hi);let g=nen(W,H);
+    const x0=30,x1=W-30,yc=H/2,r=Math.min(46,H/3);const mau=c.mau||'#c0392b';
+    g+=`<rect x="${x0}" y="${yc-r}" width="${x1-x0}" height="${2*r}" rx="${r}" fill="${mau}" opacity="${.08+.3*t}" stroke="${mau}" stroke-width="2"/>`;
+    const n=Math.round((c.hat||70)*t),ph=v.pha||0;
+    for(let i=0;i<n;i++){const px=x0+r*.6+(((i*61)+ph*40*(1+i%3))%(x1-x0-r*1.2)),py=yc+(((i*29)%(2*r-16))-(r-8));g+=`<circle cx="${px}" cy="${py}" r="4" fill="${c.hatmau||mau}"/>`}
+    if(c.icon)g+=emo(x0+4,yc-r-2,c.icon,26);
+    g+=nhan(W/2,yc+r+18,`${c.ten||''} ${so(v.y,c.le??2)} ${c.dv||''}`);
+    if(c.nguong!=null){g+=nhan(W/2,18,v.y>=c.nguong?'⚠ vượt ngưỡng nguy hiểm':'dưới ngưỡng nguy hiểm '+so(c.nguong,1),{c:12,f:v.y>=c.nguong?'var(--down)':'var(--up)'})}
+    else if(Math.abs(v.k)>1e-9)g+=nhan(W/2,18,v.k>0?'nồng độ đang tăng':'nồng độ đang giảm',{c:12,f:xh(v.k)});
+    return g};
+
+  /* dem ca the: vi khuan, ca, nguoi nhiem, ong ... (moi bieu tuong = mot luong) */
+  K.dem=(c,v)=>{const {W,H}=v;const hi=c.tren??v.hi,N=c.o||60;const n=Math.round(N*cl(v.y/hi));let g=nen(W,H);
+    const cot=Math.ceil(Math.sqrt(N*(W/(H-30)))),hang=Math.ceil(N/cot),dx=(W-20)/cot,dy=(H-40)/hang,s=Math.min(dx,dy)*.85;
+    for(let i=0;i<N;i++){const X=10+dx*(i%cot)+dx/2,Y=34+dy*Math.floor(i/cot)+dy/2;g+=i<n?emo(X,Y,c.icon||'🦠',s):`<circle cx="${X}" cy="${Y}" r="${s*.12}" fill="var(--line)"/>`}
+    g+=nhan(12,20,`${c.ten||''} ${so(v.y,c.le??1)} ${c.dv||''}`,{a:'start'});
+    if(Math.abs(v.k)>1e-9)g+=nhan(W-12,20,v.k>0?'▲ đang tăng':'▼ đang giảm',{a:'end',c:12,f:xh(v.k)});return g};
+
+  /* xe/chat diem tren duong thang (vi tri y), co dong ho toc do = dao ham */
+  K.duong=(c,v)=>{const {W,H}=v;const lo=c.duoi??Math.min(0,v.lo),hi=c.tren??v.hi;const y=H*.58,X=40+(W-80)*ti(v.y,lo,hi);let g=nen(W,H);
+    if(c.doc){const goc=.18;g+=`<path d="M0 ${H-10} L${W} ${H-10-W*goc} V${H} H0Z" fill="#b9a27a" opacity=".6"/>`+emo(40+(W-80)*ti(v.y,lo,hi),H-30-(40+(W-80)*ti(v.y,lo,hi))*goc,c.icon||'🚗',30);
+      g+=nhan(W-40,H-20-W*goc-14,c.dinh||'đỉnh dốc',{c:11,a:'end'})}
+    else{g+=`<rect x="0" y="${y}" width="${W}" height="22" fill="#5b6478" opacity=".5"/><line x1="0" x2="${W}" y1="${y+11}" y2="${y+11}" stroke="#fff" stroke-dasharray="14 10"/>`;
+      if(lo<0&&hi>0){const o=40+(W-80)*ti(0,lo,hi);g+=`<line x1="${o}" x2="${o}" y1="${y-8}" y2="${y+30}" stroke="var(--ink)" stroke-width="2"/>`+nhan(o,y+44,'O',{c:12})}
+      (v.vet||[]).forEach((p,i,a)=>{g+=`<circle cx="${40+(W-80)*ti(p,lo,hi)}" cy="${y-6}" r="2.5" fill="#c9973f" opacity="${.15+.6*i/a.length}"/>`});
+      g+=`<g transform="translate(${X} ${y-14}) scale(${v.k<0?-1:1} 1)">${emo(0,0,c.icon||'🚗',30)}</g>`}
+    g+=nhan(12,20,`${c.ten||'vị trí'} = ${so(v.y,1)} ${c.dv||'m'}`,{a:'start'});
+    const sp=c.v?v.k:v.k;g+=nhan(W-12,20,`vận tốc ${so(sp,2)} ${c.dvv||'m/s'}`,{a:'end',f:xh(sp)});
+    if(Math.abs(sp)>1e-9&&!c.doc)g+=muiten(X,y-40,X+Math.sign(sp)*Math.min(70,8+Math.abs(sp)*(c.ve||6)),y-40,xh(sp),4);
+    return g};
+
+  /* tien: lai, gia co phieu, chi phi (cot tien) */
+  K.tien=(c,v)=>{const {W,H}=v;const hi=Math.max(Math.abs(v.hi),Math.abs(v.lo))||1;const t=v.y/hi,day=H*.78,cx=W*.38;let g=nen(W,H);
+    g+=`<line x1="20" x2="${W-20}" y1="${day}" y2="${day}" stroke="var(--soft)"/>`;
+    const n=Math.round(14*Math.abs(t)),am=t<0;
+    for(let i=0;i<n;i++)g+=`<ellipse cx="${cx}" cy="${am?day+6+i*7:day-6-i*7}" rx="30" ry="7" fill="${am?'#c0392b':'#e0b25a'}" stroke="#8a6d1a"/>`;
+    g+=emo(W*.72,H*.4,c.icon||'💰',52)+nhan(W/2,H-12,`${c.ten||''} ${so(v.y,2)} ${c.dv||''}`);
+    if(Math.abs(v.k)>1e-9)g+=nhan(W*.75,24,v.k>0?'▲ đang tăng':'▼ đang giảm',{c:12,f:xh(v.k)});return g};
+
+  /* mach dien: nguon, dien tro R = x, bong den sang theo cong suat */
+  K.mach=(c,v)=>{const {W,H}=v;const t=ti(v.y,0,v.hi);let g=nen(W,H);const L=40,R=W-40,T=36,B=H-36;
+    g+=`<path d="M${L} ${T} H${R} V${B} H${L} Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    g+=`<rect x="${L-8}" y="${(T+B)/2-22}" width="16" height="44" fill="var(--card)" stroke="var(--ink)"/>`+nhan(L+14,(T+B)/2+4,`E = ${c.E} V`,{a:'start',c:12});
+    const rw=Math.min(140,(R-L)*.4);g+=`<rect x="${(L+R)/2-rw/2}" y="${T-10}" width="${rw}" height="20" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>`;
+    for(let i=1;i<8;i++)g+=`<line x1="${(L+R)/2-rw/2+rw*i/8}" x2="${(L+R)/2-rw/2+rw*i/8}" y1="${T-10}" y2="${T+10}" stroke="var(--soft)" stroke-width="${1+3*ti(v.x,v.a,v.b)}"/>`;
+    g+=nhan((L+R)/2,T-16,`R = ${so(v.x,2)} Ω`);
+    g+=`<circle cx="${R}" cy="${(T+B)/2}" r="${30+30*t}" fill="#ffd54a" opacity="${.15+.6*t}"/>`+emo(R,(T+B)/2,'💡',38);
+    g+=nhan((L+R)/2,B+24,`Công suất P = ${so(v.y,2)} W`,{f:'var(--gold)'});return g};
+
+  /* tia nuoc Torricelli: lo o do sau x, tam xa R */
+  K.tia=(c,v)=>{const {W,H}=v;const h=c.h||10,day=H-26,top=20,sc=(day-top)/h,x0=Math.max(70,W*.18),bw=Math.min(80,W*.16);let g=nen(W,H);
+    g+=`<rect x="${x0}" y="${top}" width="${bw}" height="${day-top}" fill="#4a90c2" opacity=".55" stroke="var(--ink)" stroke-width="2.5"/><line x1="0" x2="${W}" y1="${day}" y2="${day}" stroke="var(--ink)" stroke-width="2"/>`;
+    const yl=top+v.x*sc,R=2*Math.sqrt(Math.max(0,v.x*(h-v.x))),k=(W-x0-bw-20)/(h*1.05);
+    let p=`M${x0+bw} ${yl}`;for(let i=1;i<=30;i++){const u=i/30;p+=` L${x0+bw+R*k*u} ${yl+(day-yl)*u*u}`}
+    g+=`<path d="${p}" fill="none" stroke="#2f79b5" stroke-width="5" stroke-linecap="round"/><circle cx="${x0+bw}" cy="${yl}" r="4" fill="var(--ink)"/>`;
+    g+=muiten(x0+bw,day+12,x0+bw+R*k,day+12,'var(--gold)',2)+nhan(x0+bw+R*k/2,day+24,`R = ${so(R,2)}`,{c:12});
+    g+=muiten(x0-12,top,x0-12,yl,'var(--soft)',1.5)+nhan(x0-16,(top+yl)/2,`x = ${so(v.x,2)}`,{a:'end',c:12});return g};
+
+  /* keo thung: day tao goc theta = x (rad), mui ten luc dai theo F */
+  K.keo=(c,v)=>{const {W,H}=v;const day=H-30,bx=W*.18,bw=70,bh=48;let g=nen(W,H);
+    g+=`<line x1="0" x2="${W}" y1="${day}" y2="${day}" stroke="var(--ink)" stroke-width="2"/><rect x="${bx}" y="${day-bh}" width="${bw}" height="${bh}" fill="#c9a26b" stroke="var(--ink)" stroke-width="2"/>`+emo(bx+bw/2,day-bh/2,'📦',30);
+    const L=Math.min(W*.6,260)*ti(v.y,0,v.hi*1.05)+40,th=v.x,ox=bx+bw,oy=day-bh/2;
+    g+=muiten(ox,oy,ox+L*Math.cos(th),oy-L*Math.sin(th),'var(--down)',4)+`<line x1="${ox}" x2="${ox+60}" y1="${oy}" y2="${oy}" stroke="var(--soft)" stroke-dasharray="4 4"/>`;
+    g+=`<path d="M${ox+34} ${oy} A34 34 0 0 0 ${ox+34*Math.cos(th)} ${oy-34*Math.sin(th)}" fill="none" stroke="var(--gold)" stroke-width="2"/>`;
+    g+=nhan(W-14,22,`θ = ${so(th*180/Math.PI,1)}°`,{a:'end'})+nhan(W-14,42,`F = ${so(v.y,2)} lb`,{a:'end',f:'var(--down)'});return g};
+
+  /* soi day treo giua hai tuong: h(x) */
+  K.day=(c,v)=>{const {W,H}=v;const L=40,R=W-40,day=H-20,hi=v.hi*1.1,sy=y=>day-(day-20)*y/hi,sx=x=>L+(R-L)*(x-v.a)/(v.b-v.a);let g=nen(W,H);
+    g+=(c.tuong===false?`<path d="M${L} ${day} ${Array.from({length:61},(_,i)=>{const x=v.a+(v.b-v.a)*i/60;return 'L'+sx(x)+' '+sy(v.f(x))}).join(' ')} L${R} ${day}Z" fill="#7fa65a" opacity=".45"/>`:`<rect x="${L-16}" y="14" width="16" height="${day-14}" fill="#9aa0ad"/><rect x="${R}" y="14" width="16" height="${day-14}" fill="#9aa0ad"/>`)+`<line x1="0" x2="${W}" y1="${day}" y2="${day}" stroke="var(--ink)" stroke-width="2"/>`;
+    let p='';for(let i=0;i<=60;i++){const x=v.a+(v.b-v.a)*i/60;p+=(i?' L':'M')+sx(x)+' '+sy(v.f(x))}
+    g+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+emo(sx(v.x),sy(v.y)-14,c.icon||'🐦',24);
+    g+=`<line x1="${sx(v.x)}" x2="${sx(v.x)}" y1="${sy(v.y)}" y2="${day}" stroke="var(--gold)" stroke-dasharray="4 3" stroke-width="2"/>`+nhan(sx(v.x)+8,(sy(v.y)+day)/2,`${so(v.y,2)} m`,{a:'start',c:12});return g};
+
+  /* khi quan khi ho: tiet dien tron ban kinh x, luong khi */
+  K.khiquan=(c,v)=>{const {W,H}=v;const R0=Math.min(H*.36,W*.2),cx=W*.28,cy=H/2,r=R0*v.x;let g=nen(W,H);
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--soft)" stroke-dasharray="5 4"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#f2b8b5" stroke="#c0392b" stroke-width="3"/>`;
+    g+=nhan(cx,cy+R0+18,`bán kính = ${so(v.x,2)}·x₀`,{c:12});
+    const t=ti(v.y,0,v.hi),n=5;for(let i=0;i<n;i++){const y=cy-36+i*18;g+=muiten(W*.55,y,W*.55+30+120*t,y,'#2f79b5',3)}
+    g+=nhan(W*.72,cy+58,`vận tốc luồng khí ${so(v.y,3)}`,{c:12});return g};
+
+  /* hai nguyen tu cach nhau d */
+  K.nguyentu=(c,v)=>{const {W,H}=v;const cy=H/2-6,r=26,sc=(W-120)/(v.b*1.05),x1=50,x2=x1+v.x*sc;let g=nen(W,H);
+    g+=`<circle cx="${x1}" cy="${cy}" r="${r}" fill="#7f8fd0"/><circle cx="${x2}" cy="${cy}" r="${r}" fill="#7f8fd0"/>`+nhan(x1,cy+5,'Ar',{f:'#fff'})+nhan(x2,cy+5,'Ar',{f:'#fff'});
+    g+=muiten(x1,cy+40,x2,cy+40,'var(--soft)',1.5)+nhan((x1+x2)/2,cy+56,`d = ${so(v.x,2)}`,{c:12});
+    const ben=v.k>0?'hút nhau (kéo lại gần)':'đẩy nhau (tách ra)';g+=nhan(W/2,22,`Thế năng V = ${so(v.y,3)} · ${ben}`,{c:12,f:v.k>0?'var(--up)':'var(--down)'});return g};
+
+  /* ca hoi boi nguoc dong: khoang cach S(t) tu noi tha */
+  K.song=(c,v)=>{const {W,H}=v;const hi=c.tren??v.hi*1.1,X=30+(W-70)*cl(v.y/hi),y=H/2;let g=nen(W,H,'#bfe0f5');
+    for(let i=0;i<6;i++){const xx=((i*W/5)+(v.pha||0)*60)%W;g+=muiten(W-xx,y+40,W-xx-36,y+40,'#2f79b5',2)}
+    g+=nhan(W-14,H-10,'dòng nước 2 km/h ←',{a:'end',c:11,f:'#2f79b5'})+`<line x1="30" x2="30" y1="14" y2="${H-14}" stroke="var(--ink)" stroke-dasharray="4 4"/>`+nhan(34,24,'nơi thả',{a:'start',c:11});
+    g+=`<g transform="translate(${X} ${y}) scale(-1 1)">${emo(0,0,'🐟',34)}</g>`+nhan(W/2,24,`cách nơi thả ${so(v.y,2)} km`,{});return g};
+
+  /* hai may / hai tai xe: chia mot tong co dinh thanh x va T - x */
+  K.chia=(c,v)=>{const {W,H}=v;const T=c.tong,x=v.x,w=W-60;let g=nen(W,H);
+    g+=`<rect x="30" y="40" width="${w*x/T}" height="34" fill="#4a90c2"/><rect x="${30+w*x/T}" y="40" width="${w*(T-x)/T}" height="34" fill="#e0b25a"/>`;
+    g+=nhan(30+w*x/T/2,62,`${c.A}: ${so(x,2)}`,{c:12,f:'#fff'})+nhan(30+w*x/T+w*(T-x)/T/2,62,`${c.B}: ${so(T-x,2)}`,{c:12});
+    g+=nhan(W/2,26,`Tổng ${c.donvi||''} = ${T}`,{c:12,w:400})+emo(W/2,H-50,c.icon||'💰',40)+nhan(W/2,H-14,`${c.ten||''} ${so(v.y,2)} ${c.dv||''}`);return g};
+
+  /* dong ho toc do: kim chi gia tri y */
+  K.tocke=(c,v)=>{const {W,H}=v;const hi=c.tren??v.hi*1.1,cx=W/2,cy=H-30,R=Math.min(W*.3,H-48),t=ti(v.y,0,hi),a=Math.PI*(1-t);let g=nen(W,H);
+    g+=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--line)" stroke-width="14"/><path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a)} ${cy-R*Math.sin(a)}" fill="none" stroke="var(--gold)" stroke-width="14"/>`;
+    g+=`<line x1="${cx}" y1="${cy}" x2="${cx+(R-18)*Math.cos(a)}" y2="${cy-(R-18)*Math.sin(a)}" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="7" fill="var(--ink)"/>`;
+    g+=nhan(cx,H-8,`${so(v.y,2)} ${c.dv||'m/s'}`,{c:16})+emo(34,26,c.icon||'🏃',28);
+    if(Math.abs(v.k)>1e-9)g+=nhan(W-14,22,v.k>0?'đang nhanh lên':'đang chậm lại',{a:'end',c:12,f:xh(v.k)});return g};
+
+  /* mot vat lon dan / nho dan theo y (khoi luong, kich thuoc) */
+  K.lon=(c,v)=>{const {W,H}=v;const t=ti(v.y,c.duoi??Math.min(0,v.lo),c.tren??v.hi);let g=nen(W,H);
+    g+=emo(W/2,H/2-8,c.icon||'🐛',20+Math.min(H-60,120)*t)+nhan(W/2,H-12,`${c.ten||''} ${so(v.y,2)} ${c.dv||''}`);
+    if(Math.abs(v.k)>1e-9)g+=nhan(W-14,22,v.k>0?'▲ đang tăng':'▼ đang giảm',{a:'end',c:12,f:xh(v.k)});return g};
+
+  return K;
+})();
+
+/* ---------- THI NGHIEM: mo phong rieng tung bai, hoc sinh tu tay lam ----------
+   TNG[ten](el, c, api): el = khung, c = tham so trong json, api.dat(x) = dua diem tren do thi ve x */
+const TNG=(()=>{
+  const NS='http://www.w3.org/2000/svg';
+  const so=(v,n=2)=>soVN(v,n);
+  const T={};
+  // khung chung: hinh + nut + so ghi
+  function khung(el,goi,nut){
+    el.innerHTML=`<p class="goi">${goi}</p><div class="tnhinh"><svg></svg></div><div class="tnnut">${nut}</div>
+      <div class="tnso" hidden><div class="tnso-dau">Sổ thí nghiệm</div><table><thead></thead><tbody></tbody></table></div>`;
+    const svg=el.querySelector('svg');
+    const ghi={dau:null,dong:[],
+      lap(cot){this.dau=cot;el.querySelector('thead').innerHTML='<tr>'+cot.map(c=>`<th>${c}</th>`).join('')+'</tr>'},
+      them(o,khoa){el.querySelector('.tnso').hidden=false;this.dong=this.dong.filter(d=>d.khoa!==khoa);this.dong.push({...o,khoa});
+        const tot=this.dong.reduce((m,d)=>d.v>m?d.v:m,-Infinity);
+        el.querySelector('tbody').innerHTML=this.dong.map(d=>`<tr class="${d.v===tot&&this.dong.length>1?'tot':''}">${d.o.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}};
+    const kt=()=>({W:svg.clientWidth||360,H:svg.clientHeight||220});
+    return {svg,ghi,kt,$:s=>el.querySelector(s),song:()=>el.isConnected};
+  }
+  const vong=(K,fn)=>{let t0=null;const b=now=>{if(!K.song())return;if(t0===null)t0=now;if(fn((now-t0)/1000)!==false)requestAnimationFrame(b)};requestAnimationFrame(b)};
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+
+  /* ===== tha ca: moi lan tha them ca, moi con nhe di ===== */
+  T.tha_ca=(el,c,api)=>{
+    const K=khung(el,'Bấm thả cá vào hồ. Cá càng đông thì mỗi con càng nhẹ (thiếu thức ăn), nhưng số con lại nhiều. Thả bao nhiêu con thì <b>cả hồ</b> nặng nhất? Bấm “Thu hoạch” để ghi kết quả vào sổ.',
+      `<button class="nut dam" id="t1">＋ Thả 1 con</button><button class="nut" id="t4">＋ Thả 4 con</button><button class="nut" id="v1">− Vớt 1 con</button><button class="nut" id="th">🧺 Thu hoạch</button>`);
+    K.ghi.lap(['Số cá n','Mỗi con (g)','Cả hồ (g)']);
+    let n=0;const ca=[];const P=n=>Math.max(0,480-20*n);
+    const them=k=>{for(let i=0;i<k;i++)ca.push({x:Math.random(),y:Math.random(),v:(Math.random()<.5?-1:1)*(.05+Math.random()*.08),p:Math.random()*6});n=ca.length;api.dat(Math.min(n,24))};
+    K.$('#t1').onclick=()=>them(1);K.$('#t4').onclick=()=>them(4);K.$('#v1').onclick=()=>{ca.pop();n=ca.length;api.dat(n)};
+    K.$('#th').onclick=()=>{K.ghi.them({o:[n,so(P(n),0),so(n*P(n),0)],v:n*P(n)},n)};
+    vong(K,t=>{const {W,H}=K.kt();let g=`<rect width="${W}" height="${H}" rx="14" fill="#cfe8f3"/><ellipse cx="${W/2}" cy="${H/2+10}" rx="${W/2-14}" ry="${H/2-30}" fill="#5aa6cf" opacity=".55"/>`;
+      const s=Math.max(14,Math.min(40,10+P(n)/14));
+      for(const f of ca){f.x+=f.v*.006;if(f.x<.05||f.x>.95)f.v*=-1;const X=W/2+(f.x-.5)*(W-70),Y=H/2+10+(f.y-.5)*(H-90)+Math.sin(t*2+f.p)*4;
+        g+=`<g transform="translate(${X} ${Y}) scale(${f.v>0?-1:1} 1)">${emo(0,0,P(n)>0?'🐟':'🦴',s)}</g>`}
+      g+=chu(14,22,`Số cá: ${n} con`,{a:'start'})+chu(W-14,22,`Mỗi con ≈ ${so(P(n),0)} g`,{a:'end'})+chu(W/2,H-10,`Cả hồ ≈ ${so(n*P(n),0)} g`,{c:15,f:'var(--gold)'});
+      K.svg.innerHTML=g});
+  };
+
+  /* ===== co phieu: gia chay trong phien, hoc sinh tu bam mua, ban ===== */
+  T.co_phieu=(el,c,api)=>{
+    const f=x=>35.7*(x+2)/(x*x+21);
+    const K=khung(el,'Phiên giao dịch chạy 8 giờ (rút gọn còn 16 giây). Em có 100 cổ phiếu để mua một lần và bán một lần. Bấm “Mua” lúc giá thấp, “Bán” lúc giá cao. Chơi vài lần, xem lãi nhiều nhất được bao nhiêu.',
+      `<button class="nut dam" id="bd">▶ Mở phiên</button><button class="nut" id="mua" disabled>🛒 Mua 100 cổ</button><button class="nut" id="ban" disabled>💵 Bán hết</button>`);
+    K.ghi.lap(['Lần','Mua lúc','Bán lúc','Lãi (euro)']);let lan=0;
+    const ve=(x,mua,ban)=>{const {W,H}=K.kt(),m=30,sx=u=>m+(W-2*m)*u/8,sy=v=>H-28-(H-60)*(v-3)/3.4;let p='';for(let i=0;i<=200&&i/25<=x;i++){const u=i/25;p+=(i?'L':'M')+sx(u)+' '+sy(f(u))}
+      let g=`<rect width="${W}" height="${H}" rx="14" fill="#0f1726"/>`;for(let h=0;h<=8;h+=2)g+=`<text x="${sx(h)}" y="${H-10}" font-size="11" fill="#9aa3b8" text-anchor="middle">${h} giờ</text>`;
+      g+=`<path d="${p}" fill="none" stroke="#3ecf8e" stroke-width="3"/>`;
+      if(mua)g+=`<circle cx="${sx(mua)}" cy="${sy(f(mua))}" r="6" fill="#e0b25a"/>`+chu(sx(mua),sy(f(mua))+20,'mua',{f:'#e0b25a',c:11});
+      if(ban)g+=`<circle cx="${sx(ban)}" cy="${sy(f(ban))}" r="6" fill="#ff7a7a"/>`+chu(sx(ban),sy(f(ban))-12,'bán',{f:'#ff7a7a',c:11});
+      g+=chu(W-14,22,`Giá: ${so(f(x),2)} €`,{a:'end',f:'#fff',c:16});K.svg.innerHTML=g};
+    ve(0);let chay=false,X=0,mua=null,ban=null;
+    K.$('#bd').onclick=()=>{if(chay)return;chay=true;lan++;mua=ban=null;K.$('#mua').disabled=false;K.$('#ban').disabled=true;
+      vong(K,t=>{X=Math.min(8,t/2);ve(X,mua,ban);api.dat(X);if(X>=8){chay=false;K.$('#mua').disabled=K.$('#ban').disabled=true;
+        if(mua!=null&&ban==null)K.ghi.them({o:[lan,so(mua,1)+' h','chưa bán','—'],v:-1e9},lan);return false}})};
+    K.$('#mua').onclick=()=>{mua=X;K.$('#mua').disabled=true;K.$('#ban').disabled=false};
+    K.$('#ban').onclick=()=>{ban=X;K.$('#ban').disabled=true;const l=100*(f(ban)-f(mua));K.ghi.them({o:[lan,so(mua,1)+' h',so(ban,1)+' h',so(l,0)],v:l},lan)};
+  };
+
+  /* ===== duc lo tren bon nuoc ===== */
+  T.duc_lo=(el,c,api)=>{const h=10;
+    const K=khung(el,'Chọn độ sâu rồi bấm “Đục lỗ”. Các tia nước cũ vẫn giữ lại để so sánh. Lỗ ở đâu thì tia nước phun xa nhất?',
+      `<label>Độ sâu x <input id="x" type="range" min="0.5" max="9.5" step="0.5" value="2"></label><b id="xv">2 ft</b><button class="nut dam" id="duc">🔨 Đục lỗ</button><button class="nut" id="xoa">Bịt hết lỗ</button>`);
+    K.ghi.lap(['Độ sâu x (ft)','Tầm xa R (ft)']);const lo=[];const R=x=>2*Math.sqrt(x*(h-x));
+    const ve=t=>{const {W,H}=K.kt(),day=H-26,top=16,sc=(day-top)/h,x0=24,bw=70,k=(W-x0-bw-16)/10.5;let g=`<rect width="${W}" height="${H}" rx="14" fill="var(--tint)"/>`;
+      g+=`<rect x="${x0}" y="${top}" width="${bw}" height="${day-top}" fill="#4a90c2" opacity=".55" stroke="var(--ink)" stroke-width="2.5"/><line x1="0" x2="${W}" y1="${day}" y2="${day}" stroke="var(--ink)" stroke-width="2"/>`;
+      for(let i=0;i<=10;i+=2)g+=`<text x="${x0+bw+i*k}" y="${H-8}" font-size="10" fill="var(--soft)" text-anchor="middle">${i}</text>`;
+      lo.forEach((x,j)=>{const yl=top+x*sc,r=R(x);let p=`M${x0+bw} ${yl}`;for(let i=1;i<=30;i++){const u=i/30;p+=` L${x0+bw+r*k*u} ${yl+(day-yl)*u*u}`}
+        const moi=j===lo.length-1;g+=`<path d="${p}" fill="none" stroke="hsl(${200+j*37} 70% 45%)" stroke-width="${moi?4:2.5}" stroke-dasharray="${moi?'6 5':'none'}" stroke-dashoffset="${-t*30}" opacity="${moi?1:.6}"/><circle cx="${x0+bw}" cy="${yl}" r="3.5" fill="var(--ink)"/>`});
+      const xs=+K.$('#x').value;g+=`<line x1="${x0+bw-10}" x2="${x0+bw+10}" y1="${top+xs*sc}" y2="${top+xs*sc}" stroke="var(--gold)" stroke-width="3"/>`;K.svg.innerHTML=g};
+    K.$('#x').oninput=e=>{K.$('#xv').textContent=e.target.value+' ft';api.dat(+e.target.value)};
+    K.$('#duc').onclick=()=>{const x=+K.$('#x').value;if(!lo.includes(x))lo.push(x);api.dat(x);K.ghi.them({o:[so(x,1),so(R(x),2)],v:R(x)},x)};
+    K.$('#xoa').onclick=()=>{lo.length=0};vong(K,t=>ve(t));
+  };
+
+  /* ===== hai may A, B chia 10 ngay ===== */
+  T.hai_may=(el,c,api)=>{
+    const K=khung(el,'Có đúng 10 ngày. Bấm để chuyển ngày giữa hai máy (máy B làm không quá 6 ngày). Mỗi cách chia, bấm “Chạy sản xuất” để xem tổng tiền lãi.',
+      `<button class="nut" id="am">◀ Bớt ngày máy A</button><button class="nut" id="ap">Thêm ngày máy A ▶</button><button class="nut dam" id="chay">⚙ Chạy sản xuất</button>`);
+    K.ghi.lap(['Máy A','Máy B','Lãi A','Lãi B','Tổng lãi']);let x=7,p=0;
+    const LA=x=>x*x+2*x,LB=y=>-27*y*y+326*y;
+    const ve=t=>{const {W,H}=K.kt();let g=`<rect width="${W}" height="${H}" rx="14" fill="var(--tint)"/>`;const cw=(W-40)/10;
+      for(let d=0;d<10;d++){const A=d<x;g+=`<rect x="${20+d*cw+2}" y="26" width="${cw-4}" height="34" rx="6" fill="${A?'#4a90c2':'#e0b25a'}"/>`+chu(20+d*cw+cw/2,48,d+1,{c:12,f:A?'#fff':'#14213d'})}
+      g+=chu(20,18,'lịch 10 ngày: xanh = máy A, vàng = máy B',{a:'start',c:11,w:400,f:'var(--soft)'});
+      const qa=p>0?Math.sin(t*8)*6:0;g+=emo(W*.25,H*.6,'🏭',44)+chu(W*.25,H*.6+40,`Máy A: ${x} ngày`,{c:12})+emo(W*.25+qa,H*.6-34,p>0?'⚙️':'',18);
+      g+=emo(W*.68,H*.6,'🏭',44)+chu(W*.68,H*.6+40,`Máy B: ${10-x} ngày`,{c:12})+emo(W*.68-qa,H*.6-34,p>0?'⚙️':'',18);
+      if(10-x>6)g+=chu(W/2,H-6,'Máy B làm quá 6 ngày: không được!',{f:'var(--down)',c:12});K.svg.innerHTML=g};
+    K.$("#am").onclick=()=>{x=Math.max(0,x-1);api.dat(Math.max(4,x))};K.$("#ap").onclick=()=>{x=Math.min(10,x+1);api.dat(Math.max(4,x))};
+    K.$('#chay').onclick=()=>{if(10-x>6)return;p=1;setTimeout(()=>{p=0;const L=LA(x)+LB(10-x);K.ghi.them({o:[x,10-x,LA(x),LB(10-x),L],v:L},x)},900)};
+    api.dat(x);vong(K,t=>ve(t));
+  };
+
+  /* ===== nhay bungee that ===== */
+  T.bungee=(el,c,api)=>{const H_=t=>100+75*Math.exp(-t/20)*Math.cos(Math.PI*t/4);
+    const K=khung(el,'Bấm “Nhảy!” và xem người chơi rơi, bật lên theo đúng thời gian thật (12 giây). Vạch đỏ đánh dấu điểm thấp nhất đã xuống tới.','<button class="nut dam" id="nh">🤸 Nhảy!</button>');
+    K.ghi.lap(['Lần nhảy','Thấp nhất (m)','Lúc (giây)']);let lan=0,tt=0,min=1e9,tmin=0;
+    const ve=()=>{const {W,H}=K.kt(),day=H-22,sy=h=>day-(day-20)*h/180,cx=W*.45;let g=`<rect width="${W}" height="${H}" rx="14" fill="#dff0fb"/><rect x="0" y="${day}" width="${W}" height="22" fill="#4a90c2"/>`;
+      g+=`<rect x="${cx-90}" y="${sy(175)-6}" width="180" height="10" fill="#8a6d4a"/>`;const y=sy(H_(tt));
+      g+=`<path d="M${cx} ${sy(175)+4} ${Array.from({length:10},(_,i)=>`L${cx+(i%2?8:-8)} ${sy(175)+4+(y-sy(175)-14)*(i+1)/10}`).join(' ')}" fill="none" stroke="#c9973f" stroke-width="2"/>`+emo(cx,y,'🤸',30);
+      if(min<1e9)g+=`<line x1="${cx-60}" x2="${cx+60}" y1="${sy(min)}" y2="${sy(min)}" stroke="var(--down)" stroke-width="2" stroke-dasharray="5 4"/>`+chu(cx+66,sy(min)+4,`${so(min,1)} m`,{a:'start',c:12,f:'var(--down)'});
+      g+=chu(14,20,`t = ${so(tt,1)} s`,{a:'start'})+chu(W-14,20,`độ cao ${so(H_(tt),1)} m`,{a:'end'});K.svg.innerHTML=g};
+    ve();K.$('#nh').onclick=()=>{lan++;min=1e9;const l=lan;vong(K,t=>{tt=Math.min(12,t);const h=H_(tt);if(h<min){min=h;tmin=tt}api.dat(tt);ve();if(tt>=12){K.ghi.them({o:[l,so(min,1),so(tmin,2)],v:-min},l);return false}})};
+  };
+
+  /* ===== thay dien tro ===== */
+  T.dien_tro=(el,c,api)=>{const P=R=>144*R/((R+2)**2);
+    const K=khung(el,'Lắp từng điện trở vào mạch (ắc quy 12 V, điện trở trong 2 Ω) và xem bóng đèn sáng cỡ nào. Điện trở nào làm đèn sáng nhất?',
+      [0.5,1,2,3,4,8,16].map(r=>`<button class="nut" data-r="${r}">${String(r).replace('.',',')} Ω</button>`).join(''));
+    K.ghi.lap(['R (Ω)','Công suất P (W)']);let R=null;
+    const ve=t=>{const {W,H}=K.kt(),L=34,Rr=W-34,T=40,B=H-30;const p=R?P(R)/18:0;let g=`<rect width="${W}" height="${H}" rx="14" fill="var(--tint)"/>`;
+      g+=`<path d="M${L} ${T} H${Rr} V${B} H${L} Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+emo(L,(T+B)/2,'🔋',30)+chu(L+22,(T+B)/2+5,'12 V',{a:'start',c:12});
+      g+=`<rect x="${W/2-50}" y="${T-12}" width="100" height="24" rx="4" fill="${R?'#c9a26b':'var(--card)'}" stroke="var(--ink)" stroke-width="2"/>`+chu(W/2,T+5,R?so(R,1)+' Ω':'chưa lắp',{c:12});
+      if(R){for(let i=0;i<5;i++){const u=((t*(.4+p))+i/5)%1;const per=2*(Rr-L)+2*(B-T);let d=u*per,x,y;if(d<Rr-L){x=L+d;y=T}else if((d-=Rr-L)<B-T){x=Rr;y=T+d}else if((d-=B-T)<Rr-L){x=Rr-d;y=B}else{d-=Rr-L;x=L;y=B-d}g+=`<circle cx="${x}" cy="${y}" r="4" fill="#e0b25a"/>`}}
+      g+=`<circle cx="${Rr}" cy="${(T+B)/2}" r="${20+50*p}" fill="#ffd54a" opacity="${.1+.7*p}"/>`+emo(Rr,(T+B)/2,'💡',36)+chu(W/2,B+20,R?`P = ${so(P(R),2)} W`:'',{f:'var(--gold)'});K.svg.innerHTML=g};
+    el.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>{R=+b.dataset.r;api.dat(R);K.ghi.them({o:[so(R,1),so(P(R),2)],v:P(R)},R)});vong(K,ve);
+  };
+
+  /* ===== tha ca hoi vao song ===== */
+  T.ca_hoi=(el,c,api)=>{const s=t=>4*t-.1*t*t,S=t=>s(t)-2*t;
+    const K=khung(el,'Bấm “Thả cá” để xem con cá hồi bơi ngược dòng trong 20 giờ (rút gọn còn 10 giây). Lúc đầu cá bơi khoẻ hơn dòng nước, về sau đuối dần và bị nước đẩy lùi. Cờ vàng đánh dấu chỗ xa nhất cá đã tới.','<button class="nut dam" id="th">🐟 Thả cá</button>');
+    K.ghi.lap(['Xa nhất (km)','Lúc (giờ)']);let tt=0,mx=0,tm=0;
+    const ve=t=>{const {W,H}=K.kt(),sx=d=>30+(W-60)*d/11,y=H/2+6;let g=`<rect width="${W}" height="${H}" rx="14" fill="#bfe0f5"/>`;
+      for(let i=0;i<7;i++){const xx=(i*W/6+t*50)%W;g+=`<path d="M${W-xx} ${y+40} l-26 0" stroke="#2f79b5" stroke-width="2"/><path d="M${W-xx-26} ${y+40} l7 -4 v8z" fill="#2f79b5"/>`}
+      for(let d=0;d<=10;d+=2)g+=`<text x="${sx(d)}" y="${H-8}" font-size="10" fill="#2f79b5" text-anchor="middle">${d} km</text>`;
+      g+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="12" y2="${H-20}" stroke="var(--ink)" stroke-dasharray="4 4"/>`+chu(sx(0)+4,24,'nơi thả',{a:'start',c:11});
+      if(mx>0)g+=emo(sx(mx),y-34,'🚩',20);g+=`<g transform="translate(${sx(S(tt))} ${y}) scale(${4-tt/5-2>=0?-1:1} 1)">${emo(0,0,'🐟',32)}</g>`;
+      g+=chu(W-14,22,`giờ thứ ${so(tt,1)} · cách nơi thả ${so(S(tt),2)} km`,{a:'end',c:12});K.svg.innerHTML=g};
+    vong(K,t=>ve(t));K.$('#th').onclick=()=>{mx=0;vong(K,t=>{tt=Math.min(20,t*2);if(S(tt)>mx){mx=S(tt);tm=tt}api.dat(tt);if(tt>=20){K.ghi.them({o:[so(mx,2),so(tm,1)],v:mx},1);return false}})};
+  };
+
+  /* ===== tinh huong tien xang: chon toc do roi chay 100 km ===== */
+  T.xang=(el,c,api)=>{const C=v=>8000/v+1.25*v;
+    const K=khung(el,'Chọn tốc độ trung bình rồi bấm “Chạy 100 km”. Tiền xăng gồm hai phần: phần do xe chạy lâu (thanh xanh) và phần do xe chạy nhanh hao xăng (thanh cam). Thử nhiều tốc độ để tìm chỗ tổng ít nhất.',
+      `<label>Tốc độ <input id="v" type="range" min="30" max="120" step="5" value="50"></label><b id="vv">50 km/h</b><button class="nut dam" id="ch">🚗 Chạy 100 km</button>`);
+    K.ghi.lap(['Tốc độ (km/h)','Tiền xăng (nghìn đ)']);let x=0,v=50;
+    const ve=()=>{const {W,H}=K.kt(),y=H*.42;let g=`<rect width="${W}" height="${H}" rx="14" fill="var(--tint)"/><rect x="0" y="${y-12}" width="${W}" height="24" fill="#5b6478" opacity=".5"/>`;
+      g+=`<g transform="translate(${24+(W-60)*x} ${y-20}) scale(-1 1)">${emo(0,0,'🚗',30)}</g>`;
+      const a=8000/v,b=1.25*v,k=(W-40)/260;g+=`<rect x="20" y="${H-58}" width="${a*k}" height="20" fill="#4a90c2"/><rect x="${20+a*k}" y="${H-58}" width="${b*k}" height="20" fill="#e08a3c"/>`;
+      g+=chu(20,H-66,`${so(a,1)} + ${so(b,1)} = ${so(C(v),1)} nghìn đồng`,{a:'start',c:13})+chu(20,H-14,'xanh: do chạy lâu · cam: do chạy nhanh',{a:'start',c:11,w:400,f:'var(--soft)'});K.svg.innerHTML=g};
+    K.$('#v').oninput=e=>{v=+e.target.value;K.$('#vv').textContent=v+' km/h';x=0;api.dat(v);ve()};
+    K.$('#ch').onclick=()=>{x=0;vong(K,t=>{x=Math.min(1,t/(1+60/v*1.2));ve();if(x>=1){K.ghi.them({o:[v,so(C(v),1)],v:-C(v)},v);return false}})};api.dat(v);ve();
+  };
+  return T;
+})();
+
+/* ---------- MO HINH THUC TE: khung chung + canh rieng tung bai (Bai 1) ---------- */
+(()=>{
+  const so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const xh=k=>k>0?'var(--up)':'var(--down)';
+  const gio=(h)=>{const p=Math.round(h*60);return `${Math.floor(p/60)} giờ ${String(p%60).padStart(2,'0')}`};
+  function khung(el,goi,nut){
+    el.innerHTML=`<p class="goi">${goi}</p><div class="tnhinh"><svg></svg></div><div class="tnnut">${nut}</div>
+      <div class="tnso" hidden><div class="tnso-dau">Sổ ghi chép</div><table><thead></thead><tbody></tbody></table></div>`;
+    const svg=el.querySelector('svg');const $=s=>el.querySelector(s);
+    const ghi={dong:[],tot:null,lap(c){$('thead').innerHTML='<tr>'+c.map(x=>`<th>${x}</th>`).join('')+'</tr>'},
+      them(o,v,khoa){$('.tnso').hidden=false;if(khoa!=null)this.dong=this.dong.filter(d=>d.khoa!==khoa);this.dong.push({o,v,khoa});
+        const vs=this.dong.map(d=>d.v).filter(v=>v!=null&&isFinite(v));const best=this.tot==='min'?Math.min(...vs):this.tot==='max'?Math.max(...vs):null;
+        $('tbody').innerHTML=this.dong.map(d=>`<tr class="${best!=null&&d.v===best&&this.dong.length>1?'tot':''}">${d.o.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}};
+    return {svg,$,ghi,kt:()=>({W:svg.clientWidth||360,H:svg.clientHeight||210}),song:()=>el.isConnected};
+  }
+  const vong=(K,fn)=>{let t0=null;const b=now=>{if(!K.song())return;if(t0===null)t0=now;if(fn((now-t0)/1000)!==false)requestAnimationFrame(b)};requestAnimationFrame(b)};
+  const F=s=>new Function('x','return '+sua(s));
+  const dh=(f,x,h=1e-4)=>(f(x+h)-f(x-h))/(2*h);
+
+  /* ===== KHUNG 1: dien bien theo thoi gian. Bam chay, bam "Ghi" de ghi so do ===== */
+  TNG.tg=(el,c,api)=>{const f=F(c.f),V=SC[c.ve];let t=c.a,chay=false,pha=0,vet=[],mocg=c.a;
+    const K=khung(el,c.goi,`<button class="nut dam" id="ch">${c.nut||'▶ Bắt đầu'}</button><button class="nut" id="gh">${c.nutghi||'📏 Ghi số đo'}</button><button class="nut" id="lai">↺ Làm lại</button>`);
+    K.ghi.lap(c.cot?[c.xt,...c.cot.map(o=>o.t)]:[c.xt,c.yt,c.kt||'Lúc đó đang']);K.ghi.tot=c.tot||null;if(c.tughi)K.$('#gh').style.display='none';
+    const ys=[];for(let i=0;i<=200;i++){const v=f(c.a+(c.b-c.a)*i/200);if(isFinite(v))ys.push(v)}const lo=Math.min(...ys),hi=Math.max(...ys);
+    const ve=()=>{const {W,H}=K.kt();const y=f(t),k=dh(f,t,(c.b-c.a)*1e-5);K.svg.innerHTML=V(W,H,{t,y,k,f,c,lo,hi,pha,vet})};
+    const nh=K.$('#ch');
+    nh.onclick=()=>{if(chay){chay=false;nh.textContent=c.nut||'▶ Bắt đầu';return}if(t>=c.b){t=c.a;mocg=c.a}chay=true;nh.textContent='⏸ Tạm dừng';const t1=t;
+      vong(K,s=>{if(!chay)return false;pha=s;t=Math.min(c.b,t1+(c.b-c.a)*s/(c.giay||10));if(c.tughi){while(mocg+c.tughi<=t+1e-9){mocg+=c.tughi;const luu=t;t=mocg;K.$('#gh').onclick();t=luu}}vet.push(f(t));if(vet.length>40)vet.shift();api.dat(t);ve();if(t>=c.b){chay=false;nh.textContent='↻ Chạy lại';return false}})};
+    K.$('#gh').onclick=()=>{const y=f(t),k=dh(f,t,(c.b-c.a)*1e-5);if(c.cot){K.ghi.them([so(t,c.xn??1),...c.cot.map(o=>so(F(o.f)(t),o.n??1))],y);return}K.ghi.them([c.moc!=null?gio(c.moc+t):so(t,c.xn??1),so(y,c.yn??2),c.kt?so(k,c.kn??2):`<span class="trang ${Math.abs(k)<1e-9?'':k>0?'tang':'giam'}">${Math.abs(k)<1e-9?'đứng':k>0?'tăng ↑':'giảm ↓'}</span>`],c.totk?k:y)};
+    K.$('#lai').onclick=()=>{chay=false;t=c.a;mocg=c.a;vet=[];nh.textContent=c.nut||'▶ Bắt đầu';api.dat(t);ve()};
+    new ResizeObserver(ve).observe(K.svg);ve();
+    if(c.loop)vong(K,s=>{if(!chay){pha=s;ve()}});
+  };
+
+  /* ===== KHUNG 2: em chon mot muc (so san pham, gia, toc do...) roi bam thu ===== */
+  TNG.chon=(el,c,api)=>{const f=F(c.f),V=SC[c.ve];let x=c.x0??c.a,dang=0;
+    const K=khung(el,c.goi,`<label>${c.xt} <input id="x" type="range" min="${c.a}" max="${c.b}" step="${c.buoc}" value="${x}"></label><b id="xv"></b><button class="nut dam" id="th">${c.nut||'▶ Thử'}</button>`);
+    K.ghi.lap([c.xt,c.yt]);K.ghi.tot=c.tot||'max';
+    const ve=()=>{const {W,H}=K.kt();K.svg.innerHTML=V(W,H,{x,y:f(x),f,c,dang,k:dh(f,x,(c.b-c.a)*1e-5)})};
+    const hien=()=>K.$('#xv').textContent=so(x,2)+' '+(c.xdv||'');
+    K.$('#x').oninput=e=>{x=+e.target.value;dang=0;hien();api.dat(x);ve()};
+    K.$('#th').onclick=()=>{vong(K,s=>{dang=Math.min(1,s/(c.giay||1.2));ve();if(dang>=1){K.ghi.them([so(x,2),so(f(x),c.yn??2)],f(x),x);return false}})};
+    new ResizeObserver(ve).observe(K.svg);hien();api.dat(x);ve();
+  };
+
+  /* ===== KHUNG 3: tung ngay mot (ban hang theo ngay) ===== */
+  TNG.ngay=(el,c,api)=>{const f=F(c.f),V=SC[c.ve];let d=0,dang=0;
+    const K=khung(el,c.goi,`<button class="nut dam" id="sang">☀ Sang ${c.don||'ngày'} tiếp</button><button class="nut" id="tua">⏩ Tua 5 ${c.don||'ngày'}</button><button class="nut" id="lai">↺ Làm lại</button>`);
+    K.ghi.lap([c.don?c.don[0].toUpperCase()+c.don.slice(1):'Ngày',c.yt,c.don?'So với '+c.don+' trước':'So với hôm trước']);K.ghi.tot=c.tot||null;let xanh=0;
+    const ve=()=>{const {W,H}=K.kt();K.svg.innerHTML=V(W,H,{d,y:d?f(d):0,tr:d>1?f(d)-f(d-1):null,f,c,dang,xanh})};
+    const sang=()=>{if(d>=c.b)return;d++;const y=f(d),tr=d>1?y-f(d-1):null;if(tr>0)xanh++;api.dat(d);
+      K.ghi.them([d,so(y,y<100?2:0),tr==null?'—':`<span class="trang ${tr>0?'tang':'giam'}">${tr>0?'+':''}${so(tr,y<100?2:0)}</span>`],c.tot?y:null);dang=0;vong(K,s=>{dang=Math.min(1,s/.6);ve();return dang<1})};
+    K.$('#sang').onclick=sang;K.$('#tua').onclick=()=>{for(let i=0;i<5;i++)sang()};
+    K.$('#lai').onclick=()=>{d=0;xanh=0;K.ghi.dong=[];K.$('tbody').innerHTML='';K.$('.tnso').hidden=true;ve()};
+    new ResizeObserver(ve).observe(K.svg);ve();
+  };
+
+  /* ======================= CANH VE ======================= */
+  const SC={};
+  const xuhuong=(x,y,k,a='đang tăng',b='đang giảm')=>Math.abs(k)<1e-9?'':chu(x,y,k>0?'▲ '+a:'▼ '+b,{c:12,f:xh(k),a:'end'});
+
+  // tinh huong: troi trong ngay, mat troi di tren cung, nhiet ke
+  SC.ngaynang=(W,H,s)=>{const u=s.t/12;const sx=30+(W-60)*u,sy=H-40-Math.sin(Math.PI*u)*(H-80);
+    let g=`<defs><linearGradient id="tr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="hsl(205 ${60+30*Math.sin(Math.PI*u)}% ${78-10*Math.sin(Math.PI*u)}%)"/><stop offset="1" stop-color="#fdf3d8"/></linearGradient></defs><rect width="${W}" height="${H}" rx="14" fill="url(#tr)"/>`;
+    g+=`<path d="M30 ${H-40} Q${W/2} ${-H+120} ${W-30} ${H-40}" fill="none" stroke="#e0b25a" stroke-dasharray="4 6"/>`+emo(sx,sy,'☀️',34)+`<rect x="0" y="${H-34}" width="${W}" height="34" fill="#9cc27a"/>`+emo(W*.15,H-50,'🏠',30)+emo(W*.8,H-52,'🌳',34);
+    const tt=cl((s.y-23)/11);g+=`<rect x="${W-46}" y="30" width="14" height="${H-90}" rx="7" fill="#fff" stroke="var(--soft)"/><rect x="${W-43}" y="${30+(H-90)*(1-tt)}" width="8" height="${(H-90)*tt}" fill="hsl(${220-200*tt} 75% 50%)"/>`;
+    return g+chu(W-60,44,`${so(s.y,1)} °C`,{a:'end',c:16})+chu(14,22,gio(6+s.t),{a:'start'})+xuhuong(W-60,64,s.k,'nóng lên','mát đi')};
+
+  // xuong do choi: chon so do choi
+  SC.xuong=(W,H,s)=>{const c=s.c;let g=nen(W,H);const n=Math.min(40,Math.round(40*s.x/c.b));
+    g+=emo(W*.18,H*.42,'🏭',58);for(let i=0;i<n;i++)g+=emo(W*.38+(i%10)*((W*.55)/10),H*.22+Math.floor(i/10)*24,c.icon||'🧸',18*(s.dang>i/n?1:0.001)+0.01);
+    const P=s.y,cc=c.cphi?F(c.cphi)(s.x):null,R=c.dthu?F(c.dthu)(s.x):null;
+    if(s.dang>=1){if(c.dthu)g+=chu(14,20,`Doanh thu ${so(R,1)} − Chi phí ${so(cc,1)}`,{a:'start',c:12,w:400});
+      g+=chu(W/2,H-14,`${c.nhan||'Lợi nhuận'}: ${so(P,2)} ${c.ydv||''}`,{c:15,f:P>=0?'var(--up)':'var(--down)'})}
+    else g+=chu(W/2,H-14,c.nhan?'bấm nút để sản xuất':'bấm nút để sản xuất và bán',{c:12,w:400,f:'var(--soft)'});return g};
+
+  // tau luon sieu toc: duong ray la do thi h(t), toa chay tren ray
+  SC.tauluon=(W,H,s)=>{const c=s.c,sx=t=>24+(W-48)*(t-c.a)/(c.b-c.a),sy=h=>H-24-(H-50)*(h/22);let g=nen(W,H,'#dff0fb');let p='';
+    for(let i=0;i<=100;i++){const t=c.a+(c.b-c.a)*i/100;p+=(i?'L':'M')+sx(t)+' '+sy(s.f(t))}
+    for(let i=0;i<=20;i++){const t=c.a+(c.b-c.a)*i/20;g+=`<line x1="${sx(t)}" x2="${sx(t)}" y1="${sy(s.f(t))}" y2="${H-16}" stroke="#b0a089" stroke-width="2"/>`}
+    g+=`<rect x="0" y="${H-16}" width="${W}" height="16" fill="#9cc27a"/><path d="${p}" fill="none" stroke="#c0392b" stroke-width="4"/>`;
+    const a=Math.atan(-(s.k)*(H-50)/22/((W-48)/(c.b-c.a)))*180/Math.PI;g+=`<g transform="translate(${sx(s.t)} ${sy(s.y)-12}) rotate(${a})">${emo(0,0,'🚃',26)}</g>`;
+    return g+chu(14,22,`t = ${so(s.t,1)} s · độ cao ${so(s.y,2)} m`,{a:'start'})+xuhuong(W-14,22,s.k,'đi lên','đi xuống')};
+
+  // mach dien voi cuong do dong dien I, may suoi do len theo cong suat
+  SC.suoi=(W,H,s)=>{const p=cl(s.y/40);let g=nen(W,H);const L=30,R=W-30,T=40,B=H-34;
+    g+=`<path d="M${L} ${T} H${R} V${B} H${L} Z" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`+emo(L,(T+B)/2,'🔋',30);
+    for(let i=0;i<Math.round(s.x);i++){const u=((s.dang*3+i/Math.max(1,s.x))%1),per=2*(R-L+B-T);let d=u*per,x,y;if(d<R-L){x=L+d;y=T}else if((d-=R-L)<B-T){x=R;y=T+d}else if((d-=B-T)<R-L){x=R-d;y=B}else{d-=R-L;x=L;y=B-d}g+=`<circle cx="${x}" cy="${y}" r="4" fill="#e0b25a"/>`}
+    g+=`<rect x="${W/2-50}" y="${B-14}" width="100" height="28" rx="6" fill="hsl(${20-20*p} ${40+60*p}% ${40+20*p}%)" stroke="var(--ink)"/>`;
+    for(let i=0;i<3;i++)g+=`<path d="M${W/2-24+i*24} ${B-20} q6 -10 0 -20 q-6 -10 0 -20" fill="none" stroke="#e2583e" stroke-width="2" opacity="${p}"/>`;
+    return g+chu(W/2,T-12,`I = ${so(s.x,1)} A`)+chu(W/2,B+28,s.dang>=1?`Công suất P = ${so(s.y,2)} W`:'',{f:'var(--gold)'})};
+
+  // livestream: dien thoai, tim bay, tien vao theo gio
+  SC.live=(W,H,s)=>{let g=nen(W,H);const cx=W*.3,v=s.y;
+    g+=`<rect x="${cx-55}" y="14" width="110" height="${H-28}" rx="14" fill="#14213d"/><rect x="${cx-47}" y="26" width="94" height="${H-52}" rx="6" fill="#2c3e64"/>`+emo(cx,H/2-6,'🧑‍💼',40)+chu(cx,40,'🔴 LIVE',{c:11,f:'#ff6b6b'});
+    for(let i=0;i<Math.round(v*4);i++){const u=((s.pha*0.6+i*.137)%1);g+=emo(cx+30+Math.sin(i*1.7+u*6)*10,H-40-u*(H-70),'❤️',12)}
+    for(let i=0;i<Math.round(v*3);i++)g+=emo(W*.62+(i%6)*22,H*.35+Math.floor(i/6)*22,'💵',16);
+    return g+chu(W*.75,24,gio(s.t).replace(' giờ ',' h '),{c:12})+chu(W*.75,H-16,`${so(v,2)} chục triệu đồng / giờ`,{c:13,f:'var(--gold)'})+xuhuong(W-14,44,s.k,'bán chạy lên','chậm lại')};
+
+  // cua hang theo ngay
+  SC.cuahang=(W,H,s)=>{const c=s.c;let g=nen(W,H);g+=emo(W*.2,H*.45,c.icon||'🏪',64)+chu(W*.2,H-14,s.d?`${c.don?c.don[0].toUpperCase()+c.don.slice(1):'Ngày'} ${s.d}`:(c.don?'Chưa bắt đầu':'Chưa mở cửa'),{c:15});
+    const n=s.d?Math.round(30*cl(s.y/c.tren)):0;for(let i=0;i<n;i++)g+=emo(W*.45+(i%10)*(W*.5/10),30+Math.floor(i/10)*30,c.khach||'🧍',20*Math.min(1,s.dang*3-(i/n)*2+1)+.01);
+    if(s.d)g+=chu(W*.7,H-36,`${c.yt}: ${so(s.y,s.y<100?2:0)} ${c.ydv||''}`,{c:14})+(s.tr!=null?chu(W*.7,H-14,s.tr>0?`hơn ${c.don?c.don+' trước':'hôm qua'} ${so(s.tr,s.y<100?2:0)}`:`kém ${c.don?c.don+' trước':'hôm qua'} ${so(-s.tr,s.y<100?2:0)}`,{c:12,f:xh(s.tr)}):'');return g};
+
+  // vat tren truc (ngang: xe; doc: hat)
+  SC.truc=(W,H,s)=>{const c=s.c,lo=c.lo,hi=c.hi;let g=nen(W,H);const k=s.k;
+    if(c.doc){const X=W*.4,sy=v=>H-20-(H-40)*(v-lo)/(hi-lo);g+=`<line x1="${X}" x2="${X}" y1="${H-10}" y2="10" stroke="var(--soft)" stroke-width="2"/><path d="M${X} 6 l-5 9 h10z" fill="var(--soft)"/>`;
+      for(let v=Math.ceil(lo/5)*5;v<=hi;v+=5)g+=`<line x1="${X-5}" x2="${X+5}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--soft)"/>`+chu(X-10,sy(v)+4,v,{a:'end',c:10,w:400,f:'var(--soft)'});
+      s.vet.forEach((v,i,a)=>{g+=`<circle cx="${X+16}" cy="${sy(v)}" r="2" fill="#c9973f" opacity="${.2+.6*i/a.length}"/>`});
+      g+=`<circle cx="${X}" cy="${sy(s.y)}" r="11" fill="#c9973f" stroke="#fff" stroke-width="2"/>`;if(Math.abs(k)>1e-6)g+=`<path d="M${X+30} ${sy(s.y)} v${-Math.sign(k)*24}" stroke="${xh(k)}" stroke-width="4"/>`+chu(X+38,sy(s.y)+4,k>0?'đi lên':'đi xuống',{a:'start',c:12,f:xh(k)})}
+    else{const sx=v=>30+(W-60)*(v-lo)/(hi-lo),y=H*.55;g+=`<rect x="0" y="${y}" width="${W}" height="24" fill="#5b6478" opacity=".45"/>`;
+      for(let v=Math.ceil(lo/5)*5;v<=hi;v+=5)g+=chu(sx(v),y+42,v,{c:10,w:400,f:'var(--soft)'});if(lo<0&&hi>0)g+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="${y-6}" y2="${y+30}" stroke="var(--ink)" stroke-width="2"/>`;
+      s.vet.forEach((v,i,a)=>{g+=`<circle cx="${sx(v)}" cy="${y-4}" r="2.4" fill="#c9973f" opacity="${.2+.6*i/a.length}"/>`});
+      g+=`<g transform="translate(${sx(s.y)} ${y-16}) scale(${k<0?1:-1} 1)">${emo(0,0,c.icon||'🚗',30)}</g>`;if(Math.abs(k)>1e-6)g+=chu(sx(s.y),y-40,k>0?'→ sang phải':'← sang trái',{c:12,f:xh(k)})}
+    return g+chu(14,22,`t = ${so(s.t,2)} s · toạ độ ${so(s.y,2)} m`,{a:'start'})+chu(W-14,22,`v = ${so(k,2)} m/s`,{a:'end',f:xh(k)})};
+
+  // ten lua Hubble: lua phut manh theo gia toc
+  SC.tenlua=(W,H,s)=>{const a=s.y;let g=nen(W,H,'#0f1726');for(let i=0;i<40;i++)g+=`<circle cx="${(i*97)%W}" cy="${((i*53)+s.t*6)%H}" r="1" fill="#fff" opacity=".6"/>`;
+    const cx=W*.35,cy=H*.42,L=18+a*2.4;g+=`<path d="M${cx-10} ${cy+22} Q${cx} ${cy+22+L*1.4} ${cx+10} ${cy+22}Z" fill="#ffb347"/><path d="M${cx-5} ${cy+22} Q${cx} ${cy+22+L} ${cx+5} ${cy+22}Z" fill="#fff3b0"/>`+emo(cx,cy,'🚀',44).replace('font-size','transform="rotate(-45 '+cx+' '+cy+')" font-size');
+    return g+chu(W*.68,H*.45,`gia tốc ${so(a,2)}`,{c:16,f:'#fff'})+chu(W*.68,H*.45+20,'ft/s²',{c:12,f:'#cfd6e6'})+chu(14,22,`t = ${so(s.t,1)} s`,{a:'start',f:'#fff'})+xuhuong(W-14,22,s.k,'mạnh lên','yếu đi')};
+
+  // dong ho toc do + vat chay
+  SC.chay=(W,H,s)=>{const c=s.c,v=s.y,hi=c.tren;let g=nen(W,H);const y=H*.42,x=(s.pha*Math.max(0,v)*c.nhanh)%(W+60)-30;
+    g+=`<rect x="0" y="${y+16}" width="${W}" height="10" fill="#c9a26b" opacity=".6"/>`+`<g transform="translate(${x} ${y}) scale(-1 1)">${emo(0,0,c.icon,32)}</g>`;
+    const cx=W/2,cy=H-18,R=Math.min(W*.22,H*.3),t=cl(v/hi),a=Math.PI*(1-t);
+    g+=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--line)" stroke-width="10"/><path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R*Math.cos(a)} ${cy-R*Math.sin(a)}" fill="none" stroke="var(--gold)" stroke-width="10"/><line x1="${cx}" y1="${cy}" x2="${cx+(R-8)*Math.cos(a)}" y2="${cy-(R-8)*Math.sin(a)}" stroke="var(--ink)" stroke-width="3"/>`;
+    return g+chu(14,22,c.moc!=null?gio(c.moc+s.t):`${c.tten||'t'} = ${so(s.t,2)} ${c.tdv||''}`,{a:'start'})+chu(W-14,22,`${so(v,2)} ${c.ydv}`,{a:'end',c:15})+xuhuong(W-14,42,s.k,'nhanh lên','chậm lại')};
+
+  // dich benh trong khu pho
+  SC.dich=(W,H,s)=>{let g=nen(W,H);const N=60,n=Math.round(N*cl(s.y/s.c.tren));const cot=12,dx=(W-30)/cot,dy=(H-50)/5;
+    for(let i=0;i<N;i++)g+=emo(15+dx*(i%cot)+dx/2,40+dy*Math.floor(i/cot)+dy/2,i<n?'🤒':'🙂',Math.min(dx,dy)*.8);
+    return g+chu(14,22,`Tuần ${so(s.t,1)}: ${so(s.y,1)} trăm người đang nhiễm`,{a:'start'})+xuhuong(W-14,22,s.k,'lây lan','giảm dần')};
+
+  // be boi duoc bom: dong nuoc to nho theo toc do bom
+  SC.beboi=(W,H,s)=>{const c=s.c,V=F(c.V)(s.t),t=cl(V/c.Vmax),x0=W*.25,w=W*.62,y0=40,y1=H-18,Y=y1-(y1-y0)*t,v=s.y;let g=nen(W,H);
+    g+=`<rect x="${x0}" y="${Y}" width="${w}" height="${y1-Y}" fill="#4fb3e8" opacity=".75"/><path d="M${x0} ${y0} V${y1} H${x0+w} V${y0}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    g+=`<rect x="${x0-60}" y="22" width="70" height="12" fill="#7d8597"/>`+emo(x0-70,28,'🚰',26);const d=2+12*cl(v/c.tren);
+    g+=`<rect x="${x0+6-d/2}" y="34" width="${d}" height="${Y-34}" fill="#4fb3e8" opacity=".85"/>`;
+    return g+chu(14,H-6,`phút ${so(s.t,0)}`,{a:'start',c:12})+chu(x0+w/2,Math.max(56,Y-8),`${so(V,0)} lít`,{c:12})+chu(W-14,22,`tốc độ bơm ${so(v,0)} lít/phút`,{a:'end'})+xuhuong(W-14,42,s.k,'bơm mạnh lên','bơm yếu đi')};
+
+  // cang Boston: thuyen noi theo thuy trieu
+  SC.cang=(W,H,s)=>{const y1=H-14,sy=h=>y1-(y1-30)*h/13,Y=sy(s.y);let g=nen(W,H,'#e8f3fa');
+    g+=`<rect x="${W*.62}" y="${sy(13)}" width="${W*.38}" height="${y1-sy(13)}" fill="#a58b6b"/>`;for(let h=0;h<=12;h+=2)g+=`<line x1="${W*.62-8}" x2="${W*.62}" y1="${sy(h)}" y2="${sy(h)}" stroke="var(--ink)"/>`+chu(W*.62-12,sy(h)+4,h,{a:'end',c:10,w:400});
+    let p=`M0 ${Y}`;for(let x=0;x<=W*.62;x+=10)p+=` L${x} ${Y+Math.sin(x/18+s.pha*2)*3}`;g+=`<path d="${p} L${W*.62} ${y1} L0 ${y1}Z" fill="#3d8fc4" opacity=".8"/>`+emo(W*.3,Y-12,'⛵',34);
+    return g+chu(14,22,`${gio(s.t%24)}`,{a:'start'})+chu(W-14,22,`mực nước ${so(s.y,2)} ft`,{a:'end'})+xuhuong(W-14,42,s.k,'nước lên','nước xuống')};
+
+  // khinh khi cau
+  SC.khicau=(W,H,s)=>{const day=H-24,sy=h=>day-(day-24)*h/(s.c.tren||420),Y=sy(s.y),cx=W*.4;let g=`<rect width="${W}" height="${H}" rx="14" fill="#cfe9f8"/>`;
+    for(let i=0;i<4;i++)g+=emo((i*W/3.3+s.t*8)%W,40+i*30,'☁️',26);g+=`<rect x="0" y="${day}" width="${W}" height="24" fill="#9cc27a"/>`;
+    s.vet.forEach((v,i,a)=>{g+=`<circle cx="${cx-40-(a.length-i)*3}" cy="${sy(v)}" r="2" fill="#c9973f" opacity="${.2+.6*i/a.length}"/>`});
+    g+=emo(cx,Y-18,'🎈',40)+`<line x1="${cx+40}" x2="${cx+40}" y1="${Y}" y2="${day}" stroke="var(--soft)" stroke-dasharray="3 3"/>`+chu(cx+48,(Y+day)/2,`${so(s.y,1)} m`,{a:'start'});
+    return g+chu(14,22,`phút ${so(s.t,2)}`,{a:'start'})+xuhuong(W-14,22,s.k,'bay lên','hạ xuống')};
+
+  // nuoc o nhiet do T: coc nuoc co vach chia (phong to)
+  SC.coc=(W,H,s)=>{const V=s.y,x0=W*.18,w=W*.3,y0=30,y1=H-20,sy=v=>y1-(y1-y0)*(v-999.6)/(1004-999.6),Y=sy(V);let g=nen(W,H);
+    g+=`<rect x="${x0}" y="${Y}" width="${w}" height="${y1-Y}" fill="#5aa6cf" opacity=".7"/><path d="M${x0} ${y0} V${y1} H${x0+w} V${y0}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    for(let v=1000;v<=1004;v++)g+=`<line x1="${x0+w-12}" x2="${x0+w}" y1="${sy(v)}" y2="${sy(v)}" stroke="var(--ink)"/>`+chu(x0+w+6,sy(v)+4,v,{a:'start',c:10,w:400});
+    const tt=cl(s.x/30);g+=`<rect x="${W*.72}" y="20" width="14" height="${H-70}" rx="7" fill="#fff" stroke="var(--soft)"/><rect x="${W*.72+3}" y="${20+(H-70)*(1-tt)}" width="8" height="${(H-70)*tt}" fill="hsl(${220-200*tt} 75% 50%)"/>`;
+    if(s.x<8)g+=emo(x0+w/2,Y+18,'🧊',s.x<2?22:0.01);
+    return g+chu(W*.72+7,H-30,`${so(s.x,0)} °C`)+chu(x0+w/2,Math.max(18,Y-8),`${so(V,2)} cm³`,{c:12})};
+
+  // ao ca: bong ky ôxy
+  SC.ao=(W,H,s)=>{const p=cl(s.y/100);let g=`<rect width="${W}" height="${H}" rx="14" fill="#cfe8f3"/><ellipse cx="${W/2}" cy="${H/2+10}" rx="${W/2-14}" ry="${H/2-26}" fill="hsl(${190-60*(1-p)} ${40+20*p}% ${45+10*p}%)" opacity=".7"/>`;
+    for(let i=0;i<Math.round(40*p);i++){const u=((s.pha*.5+i*.173)%1);g+=`<circle cx="${40+((i*67)%(W-80))}" cy="${H-30-u*(H-70)}" r="3" fill="#fff" opacity=".8"/>`}
+    for(let i=0;i<5;i++)g+=emo(60+i*(W-120)/4,H/2+10+Math.sin(s.pha*2+i)*8+(p<.8?-H*.18*(1-p):0),p<.8?'🐟':'🐠',24);
+    return g+chu(14,22,`ngày ${so(s.t,1)} · ôxy ${so(s.y,1)}%`,{a:'start'})+(p<.82?chu(W-14,22,'cá ngoi lên thở',{a:'end',c:12,f:'var(--down)'}):'')};
+
+  // thuoc trong mau
+  SC.mau=(W,H,s)=>{const c=s.c,p=cl(s.y/c.tren);let g=nen(W,H);const yc=H/2+6,r=Math.min(44,H/3);
+    g+=`<rect x="20" y="${yc-r}" width="${W-40}" height="${2*r}" rx="${r}" fill="#f4c7c3"/>`;
+    for(let i=0;i<24;i++){const x=((i*53)+s.pha*60)%(W-60)+30;g+=`<ellipse cx="${x}" cy="${yc+((i*29)%(2*r-20))-(r-10)}" rx="7" ry="4" fill="#d9534f"/>`}
+    for(let i=0;i<Math.round(60*p);i++){const x=((i*41)+s.pha*45)%(W-60)+30;g+=`<circle cx="${x}" cy="${yc+((i*17)%(2*r-14))-(r-7)}" r="3" fill="${c.hat||'#3b5bdb'}"/>`}
+    return g+emo(30,yc-r-14,c.icon||'💉',22)+chu(W/2,yc+r+18,`${c.yt}: ${so(s.y,3)} ${c.ydv}`)+chu(W-14,22,`sau ${so(s.t,2)} ${c.tdv||'giờ'}`,{a:'end'})+xuhuong(W-14,42,s.k,'tăng','giảm')};
+
+  // ca boi nguoc dong voi van toc v (chon v)
+  SC.caboi=(W,H,s)=>{const v=s.x,c=s.c;let g=`<rect width="${W}" height="${H}" rx="14" fill="#bfe0f5"/>`;const y=H*.45;
+    for(let i=0;i<6;i++){const xx=(i*W/5+s.dang*120)%W;g+=`<path d="M${W-xx} ${y+40} l-22 0" stroke="#2f79b5" stroke-width="2"/>`}
+    const L=W-80,pos=40+L*s.dang;g+=`<line x1="40" x2="40" y1="20" y2="${H-20}" stroke="var(--ink)" stroke-dasharray="4 4"/><line x1="${W-40}" x2="${W-40}" y1="20" y2="${H-20}" stroke="var(--ink)" stroke-dasharray="4 4"/>`;
+    g+=`<g transform="translate(${pos} ${y}) scale(-1 1)">${emo(0,0,'🐟',30+6*cl((v-5)/15))}</g>`;
+    const t=250/(v-5),E=s.y;g+=chu(W/2,22,`vận tốc bơi ${so(v,1)} km/h · mất ${so(t,1)} giờ`,{c:12});
+    g+=`<rect x="40" y="${H-30}" width="${(W-80)*cl(E/(c.Emax))*s.dang}" height="12" fill="#e08a3c"/>`+chu(40,H-36,s.dang>=1?`năng lượng tiêu hao ≈ ${so(E,1)} (đơn vị 250c)`:'năng lượng tiêu hao',{a:'start',c:12});return g};
+
+  // tre lon len, vo nao
+  SC.nao=(W,H,s)=>{const t=s.t,em=t<8?'🧒':t<13?'👦':t<17?'🧑':'🧑‍🎓';let g=nen(W,H);
+    g+=emo(W*.25,H*.5,em,40+t*3)+emo(W*.66,H*.48,'🧠',30+120*cl((s.y-4.5)/0.5));
+    return g+chu(14,22,`${so(t,1)} tuổi`,{a:'start'})+chu(W*.66,H-14,`độ dày ${so(s.y,3)}`,{c:13})+xuhuong(W-14,22,s.k,'dày lên','mỏng dần')};
+
+  // mat hang moi: khach mua moi nam
+  SC.muahang=(W,H,s)=>{let g=nen(W,H);const n=Math.round(30*cl(s.y/1250));g+=emo(W*.18,H*.5,'🏬',56);
+    for(let i=0;i<n;i++){const u=((s.pha*.4+i*.137)%1);g+=emo(W-30-u*(W*.62),40+(i%6)*24,'🛒',18)}
+    return g+chu(W*.18,H-14,`năm thứ ${so(s.t,2)}`,{c:12})+chu(W-14,22,`${so(s.y,0)} sản phẩm/năm`,{a:'end'})+xuhuong(W-14,42,s.k,'bán nhanh lên','chậm lại')};
+
+  // dong xe buoi sang
+  SC.dongxe=(W,H,s)=>{let g=nen(W,H);const v=s.y,y=H*.5;g+=`<rect x="0" y="${y-30}" width="${W}" height="60" fill="#5b6478" opacity=".55"/><line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="#fff" stroke-dasharray="14 10"/>`;
+    const n=Math.round(4+12*(1-cl(v/50)));for(let i=0;i<n;i++){const x=((i*W/n)+s.pha*v*4)%(W+40)-20;g+=`<g transform="translate(${x} ${y-15+(i%2)*30}) scale(-1 1)">${emo(0,0,i%3?'🚗':'🛵',22)}</g>`}
+    return g+chu(14,22,gio(6+s.t),{a:'start'})+chu(W-14,22,`dòng xe ${so(v,1)} km/h`,{a:'end'})+xuhuong(W-14,H-10,s.k,'thông thoáng dần','chậm dần (kẹt)')};
+
+  // leo nui: nguoi di bo tren lat cat
+  SC.leonui=(W,H,s)=>{const c=s.c,sx=x=>20+(W-40)*x/2000,sy=h=>H-16-(H-46)*h/1500;let g=nen(W,H,'#e6f2fa');let p=`M${sx(0)} ${H}`;
+    for(let i=0;i<=100;i++){const x=2000*i/100;p+=` L${sx(x)} ${sy(s.f(x))}`}g+=`<path d="${p} L${sx(2000)} ${H}Z" fill="#7fa65a" opacity=".7"/>`;
+    s.vet.forEach((h,i,a)=>{});g+=emo(sx(s.t),sy(s.y)-14,s.k>0?'🧗':'🚶',24);
+    return g+chu(14,22,`x = ${so(s.t,0)} m · độ cao ${so(s.y,1)} m`,{a:'start'})+xuhuong(W-14,22,s.k,'đang leo dốc','đang xuống dốc')};
+
+  // cua hang: dat gia, ban duoc q san pham
+  SC.giaban=(W,H,s)=>{const q=s.x,p=300-2*q;let g=nen(W,H);g+=emo(W*.18,H*.42,'🏪',58)+chu(W*.18,H-36,`giá ${so(p,1)} nghìn`,{c:12})+chu(W*.18,H-18,`bán ${so(q,0)} sp`,{c:12});
+    const n=Math.round(30*q/100);for(let i=0;i<n;i++)g+=emo(W*.42+(i%10)*(W*.5/10),30+Math.floor(i/10)*26,'📦',18*Math.min(1,s.dang*2)+.01);
+    if(s.dang>=1)g+=chu(W*.67,H-16,`Lợi nhuận ${so(s.y,0)} nghìn đồng`,{c:15,f:s.y>=0?'var(--up)':'var(--down)'});return g};
+
+  // chi phi binh quan may nghe nhac
+  SC.mp3=(W,H,s)=>{let g=nen(W,H);const n=Math.round(30*s.x/1000);g+=emo(W*.16,H*.42,'🏭',56);
+    for(let i=0;i<n;i++)g+=emo(W*.38+(i%10)*(W*.56/10),26+Math.floor(i/10)*26,'🎧',18*Math.min(1,s.dang*2)+.01);
+    if(s.dang>=1)g+=chu(W*.66,H-16,`Mỗi máy tốn ${so(s.y,2)} đô la`,{c:15,f:'var(--gold)'});return g+chu(W*.16,H-16,`${so(s.x,0)} máy/ngày`,{c:12})};
+
+  TNG._SC=SC;
+})();
+
+/* ===== tour du lich: them khach, gia moi khach giam a nghin ===== */
+TNG.tour=(el,c,api)=>{const so=(v,n=0)=>soVN(v,n);
+  el.innerHTML=`<p class="goi">Công ty chọn mức giảm a (nghìn đồng mỗi khách thêm). Bấm “＋ Thêm khách” từng người và xem doanh thu. Với a nào thì doanh thu <b>không bao giờ giảm</b> khi thêm đến 8 khách? Lưu ý: ở đây khách được thêm từng người (x nguyên) nên với a đến 111 doanh thu vẫn tăng ở mỗi bước; đề bài đòi T(x) đồng biến trên cả đoạn [0; 8] (x là số thực), điều kiện chặt hơn: a ≤ 108. Em hãy giải thích vì sao hai kết quả khác nhau.</p>
+  <div class="tnhinh"><svg></svg></div><div class="tnnut"><label>a <input id="a" type="range" min="60" max="200" step="1" value="150"></label><b id="av">150</b><button class="nut dam" id="them">＋ Thêm khách</button><button class="nut" id="lai">↺ Đoàn mới</button></div>
+  <div class="tnso" hidden><div class="tnso-dau">Sổ ghi chép</div><table><thead><tr><th>a</th><th>Số khách thêm</th><th>Giá mỗi khách (nghìn)</th><th>Doanh thu (triệu)</th><th>So với trước</th></tr></thead><tbody></tbody></table></div>`;
+  const svg=el.querySelector('svg'),$=s=>el.querySelector(s);let a=150,x=0;const T=x=>(30+x)*(5000-a*x);
+  const ve=()=>{const W=svg.clientWidth||360,H=svg.clientHeight||210;let g=`<rect width="${W}" height="${H}" rx="14" fill="var(--tint)"/>`;
+    g+=`<rect x="20" y="${H*.3}" width="${W-40}" height="${H*.42}" rx="16" fill="#e0b25a"/>`;const n=30+x,cot=Math.ceil(n/3),dx=(W-60)/cot;
+    for(let i=0;i<n;i++)g+=`<text x="${32+dx*(i%cot)+dx/2}" y="${H*.36+Math.floor(i/cot)*H*.12+10}" font-size="${Math.min(16,dx)}" text-anchor="middle" dominant-baseline="central">${i<30?'🧑':'🙋'}</text>`;
+    g+=`<circle cx="${W*.2}" cy="${H*.74}" r="14" fill="#333"/><circle cx="${W*.8}" cy="${H*.74}" r="14" fill="#333"/>`;
+    g+=`<text x="14" y="22" font-size="13" font-weight="700" fill="var(--ink)">${30+x} khách · giá ${so(5000-a*x)} nghìn/khách</text><text x="${W/2}" y="${H-10}" font-size="15" font-weight="700" text-anchor="middle" fill="var(--gold)">Doanh thu ${soVN(T(x)/1000,2)} triệu đồng</text>`;svg.innerHTML=g};
+  $('#a').oninput=e=>{a=+e.target.value;$('#av').textContent=a;x=0;ve()};
+  $('#them').onclick=()=>{if(x>=15)return;x++;api.dat(x);const d=T(x)-T(x-1);$('.tnso').hidden=false;
+    $('tbody').insertAdjacentHTML('beforeend',`<tr><td>${a}</td><td>${x}</td><td>${so(5000-a*x)}</td><td>${soVN(T(x)/1000,2)}</td><td><span class="trang ${d>0?'tang':'giam'}">${d>0?'tăng':'giảm'}</span></td></tr>`);ve()};
+  $('#lai').onclick=()=>{x=0;ve()};new ResizeObserver(ve).observe(svg);ve();
+};
+
+/* ---------- MO HINH THUC TE: canh cua Bai 2 va cac cau doi moi ---------- */
+(()=>{
+  const SC=TNG._SC,so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const xh=k=>k>0?'var(--up)':'var(--down)';
+  const xuhuong=(x,y,k,a,b)=>Math.abs(k)<1e-9?'':chu(x,y,k>0?'▲ '+a:'▼ '+b,{c:12,f:xh(k),a:'end'});
+  const mt=(x1,y1,x2,y2,c,w=3)=>{const a=Math.atan2(y2-y1,x2-x1),L=Math.hypot(x2-x1,y2-y1);if(L<3)return '';const h=Math.min(9,L*.5);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/><path d="M${x2+h*.5*Math.cos(a)} ${y2+h*.5*Math.sin(a)} L${x2-h*Math.cos(a-.5)} ${y2-h*Math.sin(a-.5)} L${x2-h*Math.cos(a+.5)} ${y2-h*Math.sin(a+.5)}Z" fill="${c}"/>`};
+  const nhietke=(x,y0,h,tt)=>`<rect x="${x}" y="${y0}" width="14" height="${h}" rx="7" fill="#fff" stroke="var(--soft)"/><rect x="${x+3}" y="${y0+h*(1-tt)}" width="8" height="${h*tt}" fill="hsl(${220-200*tt} 75% 50%)"/>`;
+
+  // nguong nguy hiem cho canh mau
+  const mau0=SC.mau;SC.mau=(W,H,s)=>mau0(W,H,s)+(s.c.nguong?chu(14,22,s.y>=s.c.nguong?'⚠ vượt ngưỡng '+s.c.nguong:'ngưỡng nguy hiểm: '+s.c.nguong,{a:'start',c:12,f:s.y>=s.c.nguong?'var(--down)':'var(--soft)'}):'');
+
+  /* ---- theo thoi gian ---- */
+  SC.phonglanh=(W,H,s)=>{const tt=cl((s.y-16)/14);let g=nen(W,H,`hsl(${205-170*tt} 60% 90%)`);
+    g+=`<rect x="${W*.3}" y="16" width="${W*.3}" height="22" rx="6" fill="#fff" stroke="var(--soft)"/>`;for(let i=0;i<5;i++){const u=(s.pha*.8+i/5)%1;g+=`<path d="M${W*.34+i*W*.055} ${42+u*50} q4 8 0 16" fill="none" stroke="#4a90c2" stroke-width="2" opacity="${1-u}"/>`}
+    g+=emo(W*.3,H-46,tt>.6?'🥵':tt>.3?'🙂':'🥶',40)+emo(W*.5,H-40,'🛋️',40)+nhietke(W-44,24,H-70,tt);
+    return g+chu(W-56,40,`${so(s.y,1)} °C`,{a:'end',c:16})+chu(14,22,`phút ${so(s.t,1)}`,{a:'start'})+`<rect x="0" y="${H-14}" width="${W}" height="14" fill="#c9a26b" opacity=".5"/>`};
+
+  SC.bemuoi=(W,H,s)=>{const V=10-s.t,x0=W*.28,w=W*.44,y0=30,y1=H-22,Y=y1-(y1-y0)*V/10.5;let g=nen(W,H);
+    g+=`<rect x="${x0}" y="${Y}" width="${w}" height="${y1-Y}" fill="#4a90c2" opacity=".75"/>`;const n=Math.round(s.y*9);
+    for(let i=0;i<n;i++)g+=`<rect x="${x0+5+((i*37+s.pha*9*(1+i%3))%(w-12))}" y="${Y+4+((i*23)%Math.max(4,y1-Y-10))}" width="4" height="4" fill="#fff"/>`;
+    g+=`<path d="M${x0} ${y0} V${y1} H${x0+w} V${y0}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+mt(x0-50,y0-6,x0+10,y0+12,'#4a90c2',4)+chu(x0-52,y0+18,'nước muối vào',{c:10,w:400,a:'start'})+mt(x0+w,y1-8,x0+w+48,y1-8,'#4a90c2',5)+chu(x0+w+6,y1-16,'chảy ra',{c:10,w:400,a:'start'});
+    return g+chu(14,H-6,`phút ${so(s.t,1)} · còn ${so(V,1)} gal`,{a:'start',c:12})+chu(W-14,22,`muối: ${so(s.y,2)} pound`,{a:'end'})+xuhuong(W-14,42,s.k,'muối tăng','muối giảm')};
+
+  SC.mattrang=(W,H,s)=>{const day=H-26,sy=h=>day-12-(day-40)*h/255,cx=W*.4,Y=sy(s.y);let g=nen(W,H,'#0d1326');
+    for(let i=0;i<40;i++)g+=`<circle cx="${(i*97)%W}" cy="${(i*53)%(H-40)}" r="1" fill="#fff" opacity=".7"/>`;g+=`<path d="M0 ${day} Q${W/2} ${day-16} ${W} ${day} V${H} H0Z" fill="#9aa0ad"/>`;
+    const L=10+Math.abs(s.k)*1.2+Math.sin(s.pha*30)*3;g+=`<path d="M${cx-6} ${Y+14} L${cx} ${Y+14+L} L${cx+6} ${Y+14}Z" fill="#ffb347"/>`+emo(cx,Y,'🛸',30);
+    g+=`<line x1="${cx+34}" x2="${cx+34}" y1="${Y}" y2="${day-8}" stroke="#fff" stroke-dasharray="3 3"/>`+chu(cx+40,Math.min((Y+day)/2,day-20),`${so(s.y,1)} km`,{a:'start',f:'#fff'});
+    return g+chu(14,22,`t = ${so(s.t,1)} s`,{a:'start',f:'#fff'})+chu(W-14,22,`vận tốc ${so(s.k,2)} km/s`,{a:'end',c:12,f:s.k>0?'#6fdc9c':'#ff8f8f'})+chu(W-14,40,s.k>0?'▲ bay lên':'▼ hạ xuống',{a:'end',c:12,f:s.k>0?'#6fdc9c':'#ff8f8f'})};
+
+  SC.khongkhi=(W,H,s)=>{const c=s.c,p=cl((s.y-c.duoi)/(c.tren-c.duoi));let g=nen(W,H,`hsl(205 ${50-40*p}% ${88-22*p}%)`);
+    if(c.kieu==='pho'){for(let i=0;i<6;i++)g+=emo(30+i*(W-60)/5,H-40,'🏢🏬🏠🏣🏢🏫'.match(/./gu)[i],36);g+=emo(W*.5,H-16,p>.6?'😷':'🙂',22)}
+    else{g+=`<rect x="20" y="30" width="${W-40}" height="${H-50}" rx="8" fill="none" stroke="var(--ink)" stroke-width="2"/>`+emo(W*.25,H-44,'🧑‍🔬',34)+emo(W*.7,H-44,'🧪',30)}
+    for(let i=0;i<Math.round(90*p);i++){const x=24+((i*61+s.pha*14*(1+i%3))%(W-48)),y=34+((i*37+s.pha*9*(i%4))%(H-90));g+=`<circle cx="${x}" cy="${y}" r="3" fill="#4b5563" opacity=".75"/>`}
+    return g+chu(14,22,`${c.tten} ${so(s.t,1)}`,{a:'start'})+chu(W-14,22,`${c.yt}: ${so(s.y,c.yn??0)} ${c.ydv||''}`,{a:'end'})+xuhuong(W-14,H-6,s.k,'đang tăng','đang giảm')};
+
+  SC.drone=(W,H,s)=>{const day=H-22,sy=h=>day-(day-30)*h/44,xd=W*.35,xt=W*.7;let g=nen(W,H,'#e3f1fb');g+=`<rect x="0" y="${day}" width="${W}" height="22" fill="#9cc27a"/>`;
+    g+=`<rect x="${xt-22}" y="${sy(s.t)}" width="44" height="${day-sy(s.t)}" fill="none" stroke="var(--soft)" stroke-dasharray="4 4"/><rect x="${xt-28}" y="${sy(s.t)-6}" width="56" height="8" fill="#8a6d4a"/>`+emo(xt,sy(s.t)-20,'🧑‍🎤',22)+chu(xt,sy(s.t)-38,`thang: ${so(s.t,1)} m`,{c:11});
+    g+=emo(xd,sy(s.y)-10,'🚁',32)+chu(xd,sy(s.y)-32,`drone: ${so(s.y,1)} m`,{c:11});
+    if(Math.abs(s.y-s.t)<.8&&s.t>.5)g+=chu(W/2,H-6,'★ drone và thang nâng cùng độ cao',{c:12,f:'var(--gold)'});
+    return g+chu(14,22,`t = ${so(s.t,1)} s`,{a:'start'})+xuhuong(W-14,22,s.k,'drone bay lên','drone hạ xuống')};
+
+  SC.cum=(W,H,s)=>{let g=nen(W,H);const N=60,n=Math.round(N*cl(s.y/1.9)),cot=12,dx=(W-30)/cot,dy=(H-50)/5;
+    for(let i=0;i<N;i++)g+=emo(15+dx*(i%cot)+dx/2,40+dy*Math.floor(i/cot)+dy/2,i<n?'🤧':'🙂',Math.min(dx,dy)*.8);
+    return g+chu(14,22,`Tuần ${so(s.t,1)}: ${so(s.y,2)} triệu người đang mắc`,{a:'start'})+xuhuong(W-14,22,s.k,'lây lan','giảm')};
+
+  SC.lophoc=(W,H,s)=>{const p=cl(s.y/4300),e=p>.85?'🤓':p>.5?'🙂':s.k<0?'😴':'😐';let g=nen(W,H);
+    g+=emo(W*.3,H*.45,e,64)+emo(W*.3,H*.45+50,'📖',28)+`<rect x="${W*.58}" y="40" width="26" height="${H-80}" rx="6" fill="var(--card)" stroke="var(--soft)"/><rect x="${W*.58+3}" y="${40+(H-80)*(1-p)}" width="20" height="${(H-80)*p}" rx="4" fill="hsl(${120*p} 65% 45%)"/>`;
+    return g+chu(W*.58+13,H-22,'mức tập trung',{c:11,w:400})+chu(W*.58+40,60,so(s.y,0),{a:'start',c:16})+chu(14,22,`phút thứ ${so(s.t,1)}`,{a:'start'})+xuhuong(W-14,22,s.k,'đang tăng','đang giảm')};
+
+  /* ---- chon roi thu ---- */
+  SC.huyetap=(W,H,s)=>{let g=nen(W,H);const p=cl(s.y/100)*s.dang;g+=emo(W*.22,H*.45,'🧑‍🦳',54)+emo(W*.22+44,H*.45-10,'💉',14+s.x);
+    const cx=W*.68,cy=H*.6,R=Math.min(W*.2,H*.38),a=Math.PI*(1-p);g+=`<path d="M${cx-R} ${cy} A${R} ${R} 0 0 1 ${cx+R} ${cy}" fill="none" stroke="var(--line)" stroke-width="10"/><line x1="${cx}" y1="${cy}" x2="${cx+(R-8)*Math.cos(a)}" y2="${cy-(R-8)*Math.sin(a)}" stroke="var(--down)" stroke-width="4"/><circle cx="${cx}" cy="${cy}" r="6" fill="var(--ink)"/>`;
+    return g+chu(W*.22,H-12,`liều ${so(s.x,0)} mg`,{c:12})+chu(cx,cy+26,s.dang>=1?`huyết áp giảm ${so(s.y,1)}`:'độ giảm huyết áp',{c:13})};
+
+  SC.benuoi=(W,H,s)=>{let g=nen(W,H);const x0=30,w=W-110,y0=30,y1=H-18,n=Math.round(45*cl(s.y/420)*s.dang);
+    g+=`<rect x="${x0}" y="${y0}" width="${w}" height="${y1-y0}" rx="8" fill="hsl(${200-12*s.x} 55% 72%)" stroke="var(--ink)" stroke-width="2"/>`;
+    for(let i=0;i<n;i++)g+=emo(x0+16+((i*53)%(w-32)),y0+16+((i*31)%(y1-y0-32)),'🦐',16);
+    return g+nhietke(W-52,30,H-80,cl(s.x/15))+chu(W-45,H-30,`${so(s.x,1)} °C`,{c:12})+chu(x0+w/2,H-4,s.dang>=1?`${so(s.y,0)} cá thể`:'',{c:13,f:'var(--gold)'})};
+
+  SC.haixe=(W,H,s)=>{let g=nen(W,H);const a=s.x,b=10-s.x,nA=32/a,nB=72/b,T=Math.max(nA,nB)*s.dang,w=W-150;
+    [[H*.3,'An',32,a,nA,'#4a90c2'],[H*.66,'Bình',72,b,nB,'#e0b25a']].forEach(([y,ten,L,d,n,m])=>{const con=Math.max(0,L-d*Math.min(T,n));
+      g+=emo(34,y,'🚕',30)+chu(34,y+26,ten,{c:11})+`<rect x="70" y="${y-10}" width="${w}" height="20" rx="5" fill="var(--card)" stroke="var(--soft)"/><rect x="70" y="${y-10}" width="${w*con/72}" height="20" rx="5" fill="${m}"/>`;
+      g+=chu(74,y-16,`${so(d,1)} lít/ngày · còn ${so(con,1)} lít`,{a:'start',c:11,w:400})+chu(W-10,y+5,s.dang>=1||T>=n?`${so(n,1)} ngày`:'…',{a:'end',c:13})});
+    return g+chu(W/2,H-8,s.dang>=1?`Tổng số ngày: ${so(nA+nB,2)}`:'bấm nút để hai xe chạy đến hết xăng',{c:s.dang>=1?15:12,f:s.dang>=1?'var(--gold)':'var(--soft)'})};
+
+  SC.phanung=(W,H,s)=>{let g=nen(W,H);const A=s.x,B=2-s.x,coc=(x,v,m,t)=>`<rect x="${x-22}" y="${H*.62-60*v/2}" width="44" height="${60*v/2}" fill="${m}" opacity=".8"/><path d="M${x-22} ${H*.62-66} V${H*.62} H${x+22} V${H*.62-66}" fill="none" stroke="var(--ink)" stroke-width="2"/>`+chu(x,H*.62+16,t,{c:12});
+    g+=coc(W*.18,A,'#4a90c2',`[A] = ${so(A,2)}`)+coc(W*.42,B,'#e0b25a',`[B] = ${so(B,2)}`)+emo(W*.3,H*.4,'＋',18)+emo(W*.56,H*.4,'→',20)+emo(W*.76,H*.48,'⚗️',54);
+    const n=Math.round(24*cl(s.y/0.1186)*s.dang);for(let i=0;i<n;i++)g+=`<circle cx="${W*.76-18+((i*13)%36)}" cy="${H*.3-((i*17+s.dang*40)%50)}" r="${2+i%3}" fill="none" stroke="#2f9e44" stroke-width="1.5"/>`;
+    return g+chu(W*.76,H-10,s.dang>=1?`tốc độ v = ${so(s.y,4)}`:'bấm nút để trộn',{c:13,f:s.dang>=1?'var(--gold)':'var(--soft)'})};
+
+  SC.ho=(W,H,s)=>{let g=nen(W,H);const R0=Math.min(H*.36,W*.19),cx=W*.26,cy=H/2,p=cl(s.y/0.1482)*s.dang;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R0}" fill="none" stroke="var(--soft)" stroke-dasharray="5 4"/><circle cx="${cx}" cy="${cy}" r="${R0*s.x}" fill="#f2b8b5" stroke="#c0392b" stroke-width="3"/>`+chu(cx,cy+R0+16,`bán kính ${so(s.x,2)}·x₀`,{c:12});
+    for(let i=0;i<5;i++)g+=mt(W*.52,cy-36+i*18,W*.52+12+(W*.36)*p,cy-36+i*18,'#2f79b5',3);
+    return g+emo(W*.5,22,'😮‍💨',24)+chu(W*.72,H-12,s.dang>=1?`vận tốc luồng khí ${so(s.y,4)}·k·x₀³`:'bấm “Ho!”',{c:12})};
+
+  SC.daytreo=(W,H,s)=>{const c=s.c,L=40,R=W-40,day=H-18,hi=8.2,sy=y=>day-(day-16)*y/hi,sx=x=>L+(R-L)*x/2;let g=nen(W,H);
+    g+=`<rect x="${L-16}" y="10" width="16" height="${day-10}" fill="#9aa0ad"/><rect x="${R}" y="10" width="16" height="${day-10}" fill="#9aa0ad"/><line x1="0" x2="${W}" y1="${day}" y2="${day}" stroke="var(--ink)" stroke-width="2"/>`;
+    let p='';for(let i=0;i<=60;i++){const x=2*i/60;p+=(i?' L':'M')+sx(x)+' '+sy(s.f(x))}g+=`<path d="${p}" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    const X=sx(s.x),Y=sy(s.y);g+=`<line x1="${X}" x2="${X}" y1="${Y}" y2="${Y+(day-Y)*s.dang}" stroke="#e0b25a" stroke-width="5"/>`+emo(X,Y-12,'📏',20);
+    return g+chu(W/2,22,`cách tường trái ${so(s.x,2)} m`+(s.dang>=1?` · dây cao ${so(s.y,3)} m`:''),{c:12})};
+
+  SC.argon=(W,H,s)=>{let g=nen(W,H);const cy=H/2,r=24,sc=(W-110)/8,x1=46,x2=x1+s.x*sc,k=s.k;
+    g+=`<circle cx="${x1}" cy="${cy}" r="${r}" fill="#7f8fd0"/><circle cx="${x2}" cy="${cy}" r="${r}" fill="#7f8fd0"/>`+chu(x1,cy+5,'Ar',{f:'#fff'})+chu(x2,cy+5,'Ar',{f:'#fff'});
+    const F=cl(Math.abs(k)*60,16,40);if(k>0){g+=mt(x1+r+2,cy-36,x1+r+2+F,cy-36,'var(--up)')+mt(x2-r-2,cy-36,x2-r-2-F,cy-36,'var(--up)')}else{g+=mt(x1+r+2+F,cy-36,x1+r+2,cy-36,'var(--down)')+mt(x2-r-2-F,cy-36,x2-r-2,cy-36,'var(--down)')}
+    g+=chu((x1+x2)/2,cy+46,`d = ${so(s.x,2)}`,{c:12})+chu(W/2,20,k>0?'hai nguyên tử hút nhau':'hai nguyên tử đẩy nhau',{c:12,f:xh(k)});
+    return g+chu(W/2,H-10,s.dang>=1?`Thế năng V = ${so(s.y,4)}`:'bấm nút để đo thế năng',{c:13,f:s.dang>=1?'var(--gold)':'var(--soft)'})};
+
+  SC.keothung=(W,H,s)=>{let g=nen(W,H);const day=H-28,bx=W*.12+W*.25*s.dang,bw=60,bh=44,th=s.x*Math.PI/180,ox=bx+bw,oy=day-bh/2,L=110;
+    g+=`<line x1="0" x2="${W}" y1="${day}" y2="${day}" stroke="var(--ink)" stroke-width="2"/><rect x="${bx}" y="${day-bh}" width="${bw}" height="${bh}" fill="#c9a26b" stroke="var(--ink)" stroke-width="2"/>`+emo(bx+bw/2,day-bh/2,'📦',28);
+    g+=`<line x1="${ox}" y1="${oy}" x2="${ox+L*Math.cos(th)}" y2="${oy-L*Math.sin(th)}" stroke="#8a6d4a" stroke-width="3"/>`+emo(ox+L*Math.cos(th)+14,Math.min(day-22,oy-L*Math.sin(th)+6),'🧍',34);
+    g+=`<line x1="${ox}" x2="${ox+50}" y1="${oy}" y2="${oy}" stroke="var(--soft)" stroke-dasharray="4 4"/><path d="M${ox+30} ${oy} A30 30 0 0 0 ${ox+30*Math.cos(th)} ${oy-30*Math.sin(th)}" fill="none" stroke="var(--gold)" stroke-width="2"/>`;
+    const Fl=30+90*cl((s.y-40)/70);g+=`<rect x="14" y="14" width="${Fl}" height="12" rx="4" fill="var(--down)"/>`+chu(20+Fl,25,s.dang>=1?`lực cần F = ${so(s.y,2)} lb`:'lực cần',{a:'start',c:12});
+    return g+chu(W-14,24,`θ = ${so(s.x,0)}°`,{a:'end'})};
+
+  SC.quangcao=(W,H,s)=>{let g=nen(W,H);const n=Math.round(s.x/5);for(let i=0;i<n;i++)g+=emo(30+(i%6)*(W*.5/6),36+Math.floor(i/6)*34,'📺',24);
+    g+=emo(W*.78,H*.4,s.y>=400?'🤑':'😟',48)+chu(W*.25,H-12,`chi quảng cáo ${so(s.x,0)} nghìn USD`,{c:12});
+    return g+chu(W*.75,H-12,s.dang>=1?`lợi nhuận ${so(s.y,0)} nghìn USD`:'',{c:13,f:s.y>=400?'var(--up)':'var(--down)'})};
+})();
+
+/* ===== xe leo doc: chon van toc dau a ===== */
+TNG.leodoc=(el,c,api)=>{const so=(v,n=1)=>soVN(v,n);
+  el.innerHTML=`<p class="goi">Con dốc dài 50 m. Chọn vận tốc của xe ở chân dốc rồi bấm “Leo dốc”: xe tắt máy và leo theo quán tính, chậm dần. Không đủ đà thì xe trôi ngược lại. Vận tốc nhỏ nhất là bao nhiêu thì vừa đủ lên đỉnh?</p>
+  <div class="tnhinh"><svg></svg></div><div class="tnnut"><label>Vận tốc ở chân dốc <input id="a" type="range" min="10" max="30" step="1" value="14"></label><b id="av">14 m/s</b><button class="nut dam" id="leo">🚗 Leo dốc</button></div>
+  <div class="tnso" hidden><div class="tnso-dau">Sổ ghi chép</div><table><thead><tr><th>Vận tốc đầu (m/s)</th><th>Leo xa nhất (m)</th><th>Kết quả</th></tr></thead><tbody></tbody></table></div>`;
+  const svg=el.querySelector('svg'),$=s=>el.querySelector(s);let a=14,sx=0,tb='';
+  const ve=()=>{const W=svg.clientWidth||360,H=svg.clientHeight||210,x0=30,y0=H-24,x1=W-60,y1=44,u=sx/50;
+    let g=`<rect width="${W}" height="${H}" rx="14" fill="#e3f1fb"/><path d="M0 ${y0} H${x0} L${x1} ${y1} H${W} V${H} H0Z" fill="#b9a27a"/>`;
+    for(let d=0;d<=50;d+=10){const X=x0+(x1-x0)*d/50,Y=y0+(y1-y0)*d/50;g+=`<text x="${X}" y="${Y+16}" font-size="10" fill="#5b4a2e" text-anchor="middle">${d} m</text>`}
+    g+=`<text x="${x1+26}" y="${y1-8}" font-size="20" text-anchor="middle">🚩</text><g transform="translate(${x0+(x1-x0)*u} ${y0+(y1-y0)*u-14}) rotate(${Math.atan2(y1-y0,x1-x0)*180/Math.PI}) scale(-1 1)"><text font-size="28" text-anchor="middle" dominant-baseline="central">🚗</text></g>`;
+    g+=`<text x="14" y="22" font-size="13" font-weight="700" fill="var(--ink)">đã leo ${so(sx)} m ${tb}</text>`;svg.innerHTML=g};
+  $('#a').oninput=e=>{a=+e.target.value;$('#av').textContent=a+' m/s';sx=0;tb='';api.dat(a);ve()};
+  $('#leo').onclick=()=>{const A=a,max=A*A/8,ok=max>=50;tb='';let t0=null;
+    const b=now=>{if(!el.isConnected)return;if(t0===null)t0=now;const t=(now-t0)/1000*1.6,tm=A/4;
+      if(ok){sx=Math.min(50,A*t-2*t*t);if(sx>=50||t>=tm){sx=50;tb='· lên tới đỉnh!';ve();ghi();return}}
+      else{if(t<=tm)sx=A*t-2*t*t;else{sx=Math.max(0,max-3*(t-tm)*(t-tm));tb='· hết đà, trôi ngược';if(sx<=0){ve();ghi();return}}}
+      ve();requestAnimationFrame(b)};
+    const ghi=()=>{$('.tnso').hidden=false;$('tbody').insertAdjacentHTML('beforeend',`<tr class="${A===20?'tot':''}"><td>${A}</td><td>${ok?'≥ 50':so(max,2)}</td><td><span class="trang ${ok?'tang':'giam'}">${ok?'lên được':'không lên được'}</span></td></tr>`)};
+    requestAnimationFrame(b)};
+  new ResizeObserver(ve).observe(svg);api.dat(a);ve();
+};
+
+/* ===== ban dan: chon k roi ban ===== */
+TNG.ban=(el,c,api)=>{const so=(v,n=2)=>soVN(v,n);const KS=[['1/400',1/400],['3/800',3/800],['1/200',1/200],['1/100',1/100]];
+  el.innerHTML=`<p class="goi">Chọn hệ số k (nòng pháo dựng cao hay thấp) rồi bấm “Bắn”. Các đường đạn cũ được giữ lại để so sánh. Đo xem: tầm bắn có đổi không, đỉnh quỹ đạo ở đâu, góc bắn bao nhiêu?</p>
+  <div class="tnhinh"><svg></svg></div><div class="tnnut">${KS.map(([t],i)=>`<button class="nut${i===2?' dam':''}" data-k="${i}">k = ${t}</button>`).join('')}<button class="nut dam" id="ban">💥 Bắn</button></div>
+  <div class="tnso" hidden><div class="tnso-dau">Sổ ghi chép</div><table><thead><tr><th>k</th><th>Tầm bắn (km)</th><th>Đỉnh quỹ đạo</th><th>Góc bắn</th></tr></thead><tbody></tbody></table></div>`;
+  const svg=el.querySelector('svg'),$=s=>el.querySelector(s);let ki=2,cu=[],bay=null;const f=(x,k)=>k*(135*x-6*x*x-x*x*x);
+  const ve=()=>{const W=svg.clientWidth||360,H=svg.clientHeight||210,sx=x=>30+(W-50)*x/9.6,sy=y=>H-26-(H-50)*y/4.2;
+    let g=`<rect width="${W}" height="${H}" rx="14" fill="#e3f1fb"/><rect x="0" y="${H-26}" width="${W}" height="26" fill="#9cc27a"/>`;
+    for(let x=0;x<=9;x+=3)g+=`<text x="${sx(x)}" y="${H-8}" font-size="10" text-anchor="middle" fill="#2d5016">${x} km</text>`;
+    const duong=(k,den,m,w)=>{let p='';for(let i=0;i<=60;i++){const x=den*i/60;p+=(i?' L':'M')+sx(x)+' '+sy(f(x,k))}return `<path d="${p}" fill="none" stroke="${m}" stroke-width="${w}" stroke-dasharray="${w<3?'5 4':'none'}"/>`};
+    cu.forEach(k=>g+=duong(k,9,'#7d8597',2));const k=KS[ki][1],al=Math.atan(135*k*((H-50)/4.2)/((W-50)/9.6));
+    g+=`<g transform="translate(${sx(0)} ${sy(0)}) rotate(${-al*180/Math.PI})"><rect x="0" y="-4" width="34" height="8" rx="3" fill="#374151"/></g><circle cx="${sx(0)}" cy="${sy(0)}" r="9" fill="#374151"/>`;
+    if(bay!=null){g+=duong(k,bay,'#c0392b',3)+`<circle cx="${sx(bay)}" cy="${sy(f(bay,k))}" r="5" fill="#111"/>`;if(bay>=9)g+=`<text x="${sx(9)}" y="${sy(0)-8}" font-size="20" text-anchor="middle">💥</text>`}
+    svg.innerHTML=g};
+  el.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ki=+b.dataset.k;bay=null;el.querySelectorAll('[data-k]').forEach(x=>x.classList.toggle('dam',x===b));ve()});
+  $('#ban').onclick=()=>{const k=KS[ki][1];let t0=null;const b=now=>{if(!el.isConnected)return;if(t0===null)t0=now;bay=Math.min(9,(now-t0)/1000*4.5);api.dat(bay);ve();
+      if(bay<9)requestAnimationFrame(b);else{if(!cu.includes(k))cu.push(k);$('.tnso').hidden=false;
+        $('tbody').insertAdjacentHTML('beforeend',`<tr><td>${KS[ki][0]}</td><td>9</td><td>(5; ${so(400*k,2)})</td><td>${so(Math.atan(135*k)*180/Math.PI,1)}°</td></tr>`)}};requestAnimationFrame(b)};
+  new ResizeObserver(ve).observe(svg);ve();
+};
+
+/* ---------- MO HINH THUC TE: canh cua Bai 3 (tiem can) ---------- */
+(()=>{
+  const SC=TNG._SC,so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const cot=(x,y0,h,p,gh,hien,nhan)=>{let g=`<rect x="${x}" y="${y0}" width="22" height="${h}" rx="6" fill="var(--card)" stroke="var(--soft)"/><rect x="${x+3}" y="${y0+h*(1-p)}" width="16" height="${h*p}" rx="4" fill="#c9973f"/>`;
+    if(hien)g+=`<line x1="${x-8}" x2="${x+30}" y1="${y0+h*(1-gh)}" y2="${y0+h*(1-gh)}" stroke="var(--down)" stroke-width="2" stroke-dasharray="5 4"/>`+chu(x-10,y0+h*(1-gh)+4,nhan,{a:'end',c:11,f:'var(--down)'});return g};
+
+  /* dai luong tien dan toi mot muc (tg) */
+  SC.gioihan=(W,H,s)=>{const c=s.c,gh=c.gh,top=Math.max(gh,s.hi)*1.1,p=cl(s.y/top);let g=nen(W,H);
+    g+=emo(W*.14,H*.5,c.icon,46);
+    if(c.dem){const N=30,n=Math.round(N*cl(s.y/gh)),dx=(W*.5)/10;for(let i=0;i<N;i++)g+=i<n?emo(W*.27+dx*(i%10)+dx/2,54+Math.floor(i/10)*34,c.dem,Math.min(24,dx*.8)):`<circle cx="${W*.27+dx*(i%10)+dx/2}" cy="${54+Math.floor(i/10)*34}" r="2" fill="var(--line)"/>`}
+    g+=cot(W-44,34,H-62,p,gh/top,c.hien,'mức '+so(gh,0));
+    g+=chu(14,22,`${c.tten} ${so(s.t,c.xn??1)}`,{a:'start'})+chu(W-14,22,`${so(s.y,c.yn??2)} ${c.ydv}`,{a:'end'});
+    return g+(c.hien?chu(W*.45,H-10,`còn cách mức ${so(gh,0)}: ${so(Math.abs(gh-s.y),3)}`,{c:12,f:'var(--soft)'}):'')};
+
+  SC.casau=(W,H,s)=>{const L1=s.y,L2=2.5-Math.pow(3,-0.2*s.t),sx=l=>20+(W-60)*l/3.3;let g=nen(W,H,'#e2f0e4');
+    [[H*.34,L1,'Con thứ nhất'],[H*.7,L2,'Con thứ hai']].forEach(([y,L,t])=>{g+=`<rect x="20" y="${y-9}" width="${sx(L)-20}" height="18" rx="9" fill="#5a8f4e"/>`+emo(sx(L)+4,y-2,'🐊',26)+chu(22,y-16,`${t}: ${so(L,3)} m`,{a:'start',c:12})});
+    for(let m=0;m<=3;m++)g+=`<line x1="${sx(m)}" x2="${sx(m)}" y1="${H-22}" y2="${H-16}" stroke="var(--ink)"/>`+chu(sx(m),H-4,m+' m',{c:10,w:400});
+    return g+chu(W-14,22,`năm thứ ${so(s.t,1)}`,{a:'end'})};
+
+  /* chon roi thu */
+  SC.khoithai=(W,H,s)=>{let g=nen(W,H,`hsl(205 30% ${70+25*s.x/100}%)`);const n=Math.round((100-s.x)/5);g+=emo(W*.2,H-52,'🏭',60);
+    for(let i=0;i<n;i++)g+=emo(W*.2-10+((i*37)%120),H-110-((i*23)%(H-130)),'💨',18);
+    g+=chu(W*.2,H-10,`loại bỏ ${so(s.x,0)}% chất ô nhiễm`,{c:12});const m=Math.min(30,Math.round(s.y/300*s.dang));
+    for(let i=0;i<m;i++)g+=emo(W*.55+(i%10)*(W*.4/10),40+Math.floor(i/10)*26,'💰',18);
+    return g+chu(W*.75,H-10,s.dang>=1?`chi phí ${so(s.y,0)} triệu đồng`:'',{c:14,f:'var(--down)'})};
+
+  SC.tauvutru=(W,H,s)=>{let g=nen(W,H,'#0f1726');for(let i=0;i<50;i++){const L=2+s.x*40*s.dang;g+=`<line x1="${(i*97)%W}" y1="${(i*53)%H}" x2="${(i*97)%W-L}" y2="${(i*53)%H}" stroke="#fff" opacity=".6"/>`}
+    const p=cl(s.y/8)*s.dang;g+=emo(W*.3,H*.42,'🚀',40).replace('font-size','transform="rotate(45 '+W*.3+' '+H*.42+')" font-size');
+    g+=`<rect x="${W*.5}" y="${H*.36}" width="${W*.42}" height="18" rx="6" fill="#1f2a44" stroke="#9aa3b8"/><rect x="${W*.5}" y="${H*.36}" width="${W*.42*p}" height="18" rx="6" fill="#e0b25a"/>`;
+    return g+chu(14,22,`v = ${so(s.x*100,0)}% vận tốc ánh sáng`,{a:'start',f:'#fff'})+chu(W*.71,H*.36+38,s.dang>=1?`khối lượng = ${so(s.y,3)} · m₀`:'khối lượng',{f:'#fff'})};
+
+  SC.vuon=(W,H,s)=>{const c=s.c,dt=c.dt,x=s.x,y=dt/x,m=Math.max(c.max||Math.sqrt(dt)*3,1),k=Math.min((W-80)/m,(H-70)/m),w=Math.min(W-60,x*k),h=Math.min(H-60,y*k);let g=nen(W,H);
+    g+=`<rect x="${(W-w)/2}" y="${(H-h)/2}" width="${w}" height="${h}" fill="${c.mau||'#9cc27a'}" stroke="var(--ink)" stroke-width="2"/>`;
+    g+=chu(W/2,(H-h)/2-6,`${so(x,2)} m`,{c:12})+chu((W-w)/2-6,H/2+4,`${so(y,2)} m`,{c:12,a:'end'});
+    return g+chu(W/2,H-8,s.dang>=1?`${c.nhan||'Chu vi'}: ${so(s.y,2)} ${c.ydv||'m'}`:'',{c:14,f:'var(--gold)'})};
+
+  SC.songsong=(W,H,s)=>{let g=nen(W,H);const L=50,R=W-70,y1=H*.3,y2=H*.62;
+    g+=`<path d="M20 ${(y1+y2)/2} H${L} M${L} ${y1} V${y2} M${R} ${y1} V${y2} M${R} ${(y1+y2)/2} H${W-20} M${L} ${y1} H${R} M${L} ${y2} H${R}" fill="none" stroke="var(--ink)" stroke-width="2.5"/>`;
+    const hop=(y,t,m)=>`<rect x="${(L+R)/2-44}" y="${y-11}" width="88" height="22" rx="4" fill="${m}" stroke="var(--ink)" stroke-width="2"/>`+chu((L+R)/2,y+5,t,{c:12});
+    g+=hop(y1,'10 Ω','#c9a26b')+hop(y2,`x = ${so(s.x,0)} Ω`,'#e0b25a');
+    return g+emo(W-36,(y1+y2)/2,'🔌',22)+chu(W/2,H-10,s.dang>=1?`Điện trở tương đương: ${so(s.y,3)} Ω`:'bấm nút để đo',{c:14,f:s.dang>=1?'var(--gold)':'var(--soft)'})};
+
+  SC.mat=(W,H,s)=>{const b=cl(s.x/300);let g=nen(W,H,`hsl(45 ${30+50*b}% ${30+62*b}%)`);const cx=W*.42,cy=H*.52,r=Math.sqrt(s.y/Math.PI)*9;
+    g+=emo(W*.86,36,'🔦',30+10*b)+`<ellipse cx="${cx}" cy="${cy}" rx="${W*.3}" ry="${H*.3}" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="${H*.24}" fill="#6b8e9f"/><circle cx="${cx}" cy="${cy}" r="${r}" fill="#111"/>`;
+    return g+chu(14,22,`cường độ sáng x = ${so(s.x,0)}`,{a:'start'})+chu(W/2,H-8,s.dang>=1?`diện tích đồng tử ${so(s.y,2)} mm²`:'',{c:14})};
+
+  SC.cocmuoi=(W,H,s)=>{let g=nen(W,H);const x0=W*.22,w=W*.3,y1=H-24,lv=cl((200+s.x)/3300)*(H-70)+16,p=s.y/100;
+    g+=`<rect x="${x0}" y="${y1-lv}" width="${w}" height="${lv}" fill="hsl(200 ${60-40*p}% ${60+30*p}%)"/><path d="M${x0} 20 V${y1} H${x0+w} V20" fill="none" stroke="var(--ink)" stroke-width="3"/>`;
+    for(let i=0;i<Math.round(60*p);i++)g+=`<rect x="${x0+5+((i*37)%(w-12))}" y="${y1-4-((i*23)%Math.max(4,lv-8))}" width="4" height="4" fill="#fff" stroke="#9aa"/>`;
+    g+=emo(x0+w+34,40,s.c.icon||'🧂',34)+chu(x0+w+34,72,`thêm ${so(s.x,0)} g`,{c:12});
+    return g+chu(W*.76,H*.6,s.dang>=1?`nồng độ ${so(s.y,2)}%`:'bấm để khuấy',{c:15,f:s.dang>=1?'var(--gold)':'var(--soft)'})};
+
+  SC.daotao=(W,H,s)=>{let g=nen(W,H);const P=(60*s.x+100)/(s.x+5);g+=emo(W*.18,H*.42,s.x<20?'🧑‍🎓':'🧑‍🏭',52)+chu(W*.18,H-34,`đào tạo ${so(s.x,0)} giờ`,{c:12})+chu(W*.18,H-16,`năng suất ${so(P,1)} sp/giờ`,{c:12,w:400});
+    const n=Math.round(s.y*2*s.dang);for(let i=0;i<n;i++)g+=emo(W*.42+(i%8)*(W*.5/8),40+Math.floor(i/8)*28,'💵',20);
+    return g+chu(W*.68,H-12,s.dang>=1?`thu nhập ${so(s.y,3)} triệu/tháng`:'',{c:14,f:'var(--gold)'})};
+
+  SC.caotoc=(W,H,s)=>{let g=nen(W,H);const D=s.c.dai||4.6,y=H*.5,kc=s.c.kc?new Function('x','return '+s.c.kc)(s.x):D*s.x/5.5,gap=D+kc,k=(W)/260,n=Math.ceil(260/gap)+1;g+=`<rect x="0" y="${y-22}" width="${W}" height="44" fill="#5b6478" opacity=".55"/>`;
+    for(let i=0;i<n;i++){const X=((i*gap+s.dang*s.x*1.5)%(n*gap))*k;g+=`<rect x="${X}" y="${y-7}" width="${Math.max(3,D*k)}" height="14" rx="3" fill="#e0b25a"/>`}
+    g+=chu(14,22,`v = ${so(s.x,0)} km/h · mỗi xe cách xe trước ${so(kc,1)} m`,{a:'start',c:12});
+    return g+emo(W-30,y-40,'📟',24)+chu(W/2,H-10,s.dang>=1?`máy đếm: ${so(s.y,0)} xe/giờ`:'bấm nút để đếm xe trong một giờ',{c:14,f:s.dang>=1?'var(--gold)':'var(--soft)'})};
+
+  SC.thaukinh=(W,H,s)=>{let g=nen(W,H);const cx=W*.42,cy=H*.52,k=(W*.4)/300,kk=(W*.52)/200,dd=s.y,xo=cx-s.x*k,xi=Math.min(W-14,cx+dd*kk),xa=dd*kk>W*.56;
+    g+=`<line x1="8" x2="${W-8}" y1="${cy}" y2="${cy}" stroke="var(--soft)"/><ellipse cx="${cx}" cy="${cy}" rx="7" ry="${H*.34}" fill="#bfe0f5" stroke="#2f79b5" stroke-width="2"/>`;
+    g+=`<circle cx="${cx-30*k}" cy="${cy}" r="3" fill="var(--down)"/><circle cx="${cx+30*kk}" cy="${cy}" r="3" fill="var(--down)"/>`+chu(cx-30*k,cy+16,'F',{c:11,f:'var(--down)'})+chu(cx+30*kk,cy+16,"F'",{c:11,f:'var(--down)'});
+    g+=`<line x1="${xo}" x2="${xo}" y1="${cy}" y2="${cy-34}" stroke="var(--ink)" stroke-width="3"/><path d="M${xo} ${cy-40} l-5 9 h10z" fill="var(--ink)"/>`+chu(xo,cy-46,'vật',{c:11});
+    if(s.dang>=1){const hh=Math.min(H*.4,34*dd/s.x);g+=`<line x1="${xi}" x2="${xi}" y1="${cy}" y2="${cy+hh}" stroke="#c9973f" stroke-width="3"/>`+chu(xi-4,cy+hh+14,xa?'ảnh ở rất xa →':'ảnh',{c:11,a:'end',f:'var(--gold)'})}
+    return g+chu(12,20,`d = ${so(s.x,0)} cm`,{a:'start'})+(s.dang>=1?chu(W-12,20,`d' = ${so(dd,1)} cm`,{a:'end'}):'')};
+
+  /* duong cong co tiem can xien: bong den, thap lam mat */
+  SC.xien=(W,H,s)=>{const c=s.c,B=c.b,ys=[];for(let i=0;i<=40;i++){const v=s.f(c.a+(B-c.a)*i/40);if(isFinite(v))ys.push(v)}const ym=Math.max(...ys,c.tx[1])*1.08,sx=X=>W/2+X*(W/2-16)/B,sy=y=>H-16-(H-34)*y/ym;let g=nen(W,H,c.kieu==='den'?'#2b2540':'#e3f1fb');const m=c.kieu==='den'?'#ffe9a8':'var(--ink)';
+    for(const d of [1,-1]){let p='';for(let i=0;i<=60;i++){const X=c.a+(B-c.a)*i/60,v=s.f(X);if(isFinite(v))p+=(p?' L':'M')+sx(d*X)+' '+sy(v)}g+=`<path d="${p}" fill="none" stroke="${m}" stroke-width="3"/>`;
+      if(c.hien&&!(c.motben&&d<0))g+=`<line x1="${sx(0)}" y1="${sy(c.tx[1])}" x2="${sx(d*B)}" y2="${sy(c.tx[0]*B+c.tx[1])}" stroke="#e0b25a" stroke-width="2" stroke-dasharray="6 5"/>`}
+    g+=emo(W/2,c.kieu==='den'?sy(ym*.97):sy(0)-10,c.kieu==='den'?'💡':'🏭',26)+`<line x1="10" x2="${W-10}" y1="${sy(0)}" y2="${sy(0)}" stroke="${m}" opacity=".5"/>`;
+    const X=sx(s.x),Y=sy(s.y),ya=c.tx[0]*s.x+c.tx[1];g+=`<circle cx="${X}" cy="${Y}" r="6" fill="#c9973f" stroke="#fff" stroke-width="2"/>`;
+    if(c.hien)g+=`<line x1="${X}" x2="${X}" y1="${Y}" y2="${sy(ya)}" stroke="var(--down)" stroke-width="3"/>`;
+    return g+chu(14,22,`x = ${so(s.x,0)} · y = ${so(s.y,3)}`,{a:'start',f:m})+(c.hien&&s.dang>=1?chu(W-14,22,`cách đường thẳng: ${so(Math.abs(ya-s.y),3)}`,{a:'end',c:12,f:'#e0b25a'}):'')};
+})();
+
+/* ---------- MO HINH THUC TE: canh cua Bai 4 (do thi trong thuc te) ---------- */
+(()=>{
+  const SC=TNG._SC,so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const khungve=(W,H,c,f,them=[])=>{const ys=[...them];for(let i=0;i<=80;i++){const v=f(c.a+(c.b-c.a)*i/80);if(isFinite(v))ys.push(v)}let lo=Math.min(0,...ys),hi=Math.max(0,...ys);const d=(hi-lo)||1;lo-=d*.06;hi+=d*.22;
+    return {sx:x=>16+(W-32)*(x-c.a)/(c.b-c.a),sy:y=>H-12-(H-40)*(y-lo)/(hi-lo),lo,hi}};
+  const duong=(K,c,f,n=90)=>{let p='';for(let i=0;i<=n;i++){const x=c.a+(c.b-c.a)*i/n,v=f(x);if(isFinite(v))p+=(p?' L':'M')+K.sx(x)+' '+K.sy(v)}return p};
+
+  /* vat di doc duong cong y = f(x): tau luon, may bay, nguoi di bo, khinh khi cau ... (tg) */
+  SC.duongcong=(W,H,s)=>{const c=s.c,K=khungve(W,H,c,s.f),p=duong(K,c,s.f);let g=nen(W,H,c.troi?'#dff0fb':'#eef4ea');
+    if(c.nuoc)g+=`<rect x="0" y="${K.sy(0)}" width="${W}" height="${H-K.sy(0)}" fill="#4a90c2" opacity=".5"/>`;
+    if(!c.troi)g+=`<path d="${p} L${K.sx(c.b)} ${H} L${K.sx(c.a)} ${H}Z" fill="${c.dat||'#b9a27a'}" opacity=".8"/>`;
+    else g+=`<rect x="0" y="${K.sy(0)}" width="${W}" height="${H-K.sy(0)}" fill="#9cc27a"/>`;
+    if(!c.nuoc&&!c.troi)g+=`<line x1="0" x2="${W}" y1="${K.sy(0)}" y2="${K.sy(0)}" stroke="var(--ink)" stroke-dasharray="6 4" opacity=".6"/>`+chu(W-6,K.sy(0)-4,'mặt đất',{a:'end',c:10,w:400});
+    g+=`<path d="${p}" fill="none" stroke="${c.troi?'#7d8597':'#5b4a2e'}" stroke-width="${c.troi?2:3}" stroke-dasharray="${c.troi?'5 5':'none'}"/>`;
+    if(c.troi){const q=duong(K,{a:c.a,b:s.t},s.f,60);g+=`<path d="${q}" fill="none" stroke="#c0392b" stroke-width="3"/>`}
+    const X=K.sx(s.t),Y=K.sy(s.y),goc=c.xoay?Math.atan2(-(K.sy(s.y+s.k*1e-3)-K.sy(s.y)),-(K.sx(s.t+1e-3)-K.sx(s.t)))*180/Math.PI+180:0;
+    g+=`<g transform="translate(${X} ${Y-12}) rotate(${c.xoay?-goc+(c.lech||0):0}) scale(${c.lat?-1:1} 1)">${emo(0,0,c.icon,c.co||26)}</g>`;
+    g+=chu(12,20,`${c.xten||'x'} = ${so(s.t,c.xn??1)} ${c.xdv||''} · ${c.yten||'độ cao'} ${so(s.y,c.yn??2)} ${c.ydv||''}`,{a:'start',c:12});
+    return g+(c.doc?chu(W-12,20,`độ dốc ${so(s.k,c.kn??3)}`,{a:'end',c:12,f:s.k>0?'var(--up)':'var(--down)'}):'')};
+
+  SC.caytre=(W,H,s)=>{let g=nen(W,H,'#e9f5e1');const day=H-18,h=(H-50)*cl(s.y/4.3),x=W*.4,dot=Math.max(1,Math.round(s.y/0.5));
+    g+=`<rect x="0" y="${day}" width="${W}" height="18" fill="#8a6d4a"/><rect x="${x-7}" y="${day-h}" width="14" height="${h}" rx="5" fill="#4f9a3f"/>`;
+    for(let i=1;i<dot;i++)g+=`<line x1="${x-7}" x2="${x+7}" y1="${day-h*i/dot}" y2="${day-h*i/dot}" stroke="#2d6a23" stroke-width="2"/>`;
+    g+=emo(x+14,day-h-4,'🎋',22);for(let m=0;m<=4;m++)g+=`<line x1="${W*.62}" x2="${W*.62+10}" y1="${day-(H-50)*m/4.3}" y2="${day-(H-50)*m/4.3}" stroke="var(--ink)"/>`+chu(W*.62+16,day-(H-50)*m/4.3+4,m+' m',{a:'start',c:10,w:400});
+    return g+chu(12,20,`tuần ${so(s.t,1)}`,{a:'start'})+chu(W-12,20,`cao ${so(s.y,2)} m · lớn ${so(s.k,2)} m/tuần`,{a:'end',c:12})};
+
+  SC.cotnam=(W,H,s)=>{const c=s.c;let g=nen(W,H);const n=Math.floor(s.t),bw=(W-40)/(c.b-c.a+1);
+    for(let i=c.a;i<=c.b;i++){if(i>s.t)break;const v=s.f(i),h=(H-70)*v/(s.hi*1.05);g+=`<rect x="${20+(i-c.a)*bw+2}" y="${H-24-h}" width="${bw-4}" height="${h}" rx="3" fill="${i===n?'#c9973f':'#e0c58f'}"/>`;
+      if((i-c.a)%(c.b-c.a>8?3:1)===0)g+=chu(20+(i-c.a)*bw+bw/2,H-8,2000+i,{c:10,w:400})}
+    return g+emo(W-30,26,'🍔',26)+chu(12,20,`năm ${so(2000+s.t,1)} · doanh thu ${so(s.y,0)} triệu USD`,{a:'start',c:12})+chu(12,38,`đang tăng ${so(s.k,0)} triệu USD mỗi năm`,{a:'start',c:12,f:s.k>0?'var(--up)':'var(--down)'})};
+
+  SC.xalu=(W,H,s)=>{let g=nen(W,H,'#dfeef7');const d=6+26*cl(s.y/3);g+=`<rect x="0" y="${H*.3}" width="${W*.3}" height="${H*.7}" fill="#4a90c2" opacity=".7"/><rect x="${W*.3}" y="${H*.2}" width="26" height="${H*.8}" fill="#8d8d8d"/>`;
+    g+=`<path d="M${W*.3+26} ${H*.55} q${W*.25} 0 ${W*.34} ${H*.4}" fill="none" stroke="#4a90c2" stroke-width="${d}" stroke-linecap="round" stroke-dasharray="14 6" stroke-dashoffset="${-s.pha*60}"/><rect x="${W*.3+26}" y="${H-14}" width="${W}" height="14" fill="#4a90c2" opacity=".6"/>`;
+    return g+chu(12,20,`sau ${so(s.t,2)} giờ`,{a:'start'})+chu(W-12,20,`lưu lượng ${so(s.y,3)} nghìn m³/s`,{a:'end',c:12})+chu(W-12,38,`đang ${s.k>=0?'tăng':'giảm'} ${so(Math.abs(s.k),3)} mỗi giờ`,{a:'end',c:12,f:s.k>0?'var(--up)':'var(--down)'})};
+
+  /* chon roi do */
+  SC.vantruot=(W,H,s)=>{let g=nen(W,H);const h=s.x,k=(W-40)/12,y0=H-22,sx=x=>W/2+x*k,sy=y=>y0-(y+h/2)*Math.min(k,(H-60)/10);let p=`M${sx(-6)} ${sy(h/2)} L${sx(-3)} ${sy(h/2)}`;
+    for(let i=0;i<=40;i++){const x=-3+6*i/40;p+=` L${sx(x)} ${sy(h/108*x*x*x-h/4*x)}`}p+=` L${sx(6)} ${sy(-h/2)}`;
+    g+=`<path d="${p} L${sx(6)} ${H} L${sx(-6)} ${H}Z" fill="#c9c2b2"/><path d="${p}" fill="none" stroke="var(--ink)" stroke-width="3"/>`+emo(sx(-4.6),sy(h/2)-14,'🛹',22);
+    const ok=s.y<=60;g+=chu(12,20,`ℓ₁ cao ${so(h,2)} m`,{a:'start'});
+    return g+(s.dang>=1?chu(W-12,20,`chỗ dốc nhất: ${so(s.y,1)}° ${ok?'✓ đạt':'✗ quá dốc'}`,{a:'end',c:12,f:ok?'var(--up)':'var(--down)'}):'')};
+
+  SC.thuyen=(W,H,s)=>{let g=nen(W,H,'#bfe0f5');const sx=x=>30+(W-60)*x/1.1,sy=y=>26-(H-50)*y/3.4;let p='';for(let i=0;i<=80;i++){const x=1-0.86*i/80;p+=(i?' L':'M')+sx(x)+' '+sy((x*x-1)/(2*x))}
+    g+=`<line x1="${sx(0)}" x2="${sx(0)}" y1="8" y2="${H-8}" stroke="var(--ink)"/><line x1="10" x2="${W-10}" y1="${sy(0)}" y2="${sy(0)}" stroke="var(--ink)"/><path d="${p}" fill="none" stroke="#2f79b5" stroke-width="2" stroke-dasharray="5 4"/>`;
+    const y=(s.x*s.x-1)/(2*s.x);g+=`<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(s.x)}" y2="${sy(y)}" stroke="var(--down)" stroke-width="2"/>`+emo(sx(s.x),sy(y),'⛵',24)+chu(sx(0)-6,sy(0)-6,'O',{a:'end'});
+    return g+chu(W-12,H-10,`thuyền ở (${so(s.x,2)}; ${so(y,2)})`+(s.dang>=1?` · cách O ${so(s.y,3)} km`:''),{a:'end',c:12})};
+
+  SC.ghe=(W,H,s)=>{let g=nen(W,H);const a=30/s.x,f=x=>2/3*a*a*x*x*x-4*a*x*x+6*x-1/a,B=3.6/a,sx=x=>24+(W-48)*x/7.4,sy=y=>H*.5-y*(H*.075);let p='';for(let i=0;i<=60;i++){const x=B*i/60;p+=(i?' L':'M')+sx(x)+' '+sy(f(x))}
+    g+=`<path d="${p}" fill="none" stroke="#8a5a2b" stroke-width="6" stroke-linecap="round"/>`+emo(sx(2/a),sy(f(2/a))-26,'🧘',30);
+    const x1=1/a,x2=3/a;g+=`<line x1="${sx(x1)}" x2="${sx(x2)}" y1="${H-26}" y2="${H-26}" stroke="var(--gold)" stroke-width="3"/>`+chu((sx(x1)+sx(x2))/2,H-8,`dài đùi ${so(s.x,0)} cm`,{c:12});
+    return g+(s.dang>=1?chu(W-12,20,`độ sâu lòng ghế ${so(s.y,1)} cm`,{a:'end',c:13,f:'var(--gold)'}):'')};
+
+  SC.haiduong=(W,H,s)=>{const c=s.c,f1=new Function('x','return '+c.f1),f2=new Function('x','return '+c.f2),K=khungve(W,H,c,f1,[f2(c.a),f2(c.b)]);let g=nen(W,H,'#dff0fb');
+    g+=`<path d="${duong(K,c,f1)}" fill="none" stroke="#8a5a2b" stroke-width="3"/><path d="${duong(K,c,f2)}" fill="none" stroke="#c0392b" stroke-width="2"/>`+emo(K.sx(c.a),K.sy(f1(c.a))-12,'⛰️',24)+emo(K.sx(c.b),K.sy(f1(c.b))-12,'⛰️',24);
+    g+=`<line x1="${K.sx(s.x)}" x2="${K.sx(s.x)}" y1="${K.sy(f1(s.x))}" y2="${K.sy(f2(s.x))}" stroke="var(--gold)" stroke-width="4"/>`;
+    return g+chu(12,20,`${c.xten||'x'} = ${so(s.x,0)} m`,{a:'start',c:12})+(s.dang>=1?chu(W-12,20,`cáp cách cầu ${so(s.y,1)} m`,{a:'end',c:12}):'')};
+
+  SC.daocau=(W,H,s)=>{let g=nen(W,H,'#bfe0f5');const f=x=>-x*x*x+3*x*x+1,sx=x=>20+(W-40)*(x+0.6)/4.9,sy=y=>H-14-(H-30)*y/9.5;let p='';for(let i=0;i<=60;i++){const x=-0.55+3.9*i/60;p+=(i?' L':'M')+sx(x)+' '+sy(f(x))}
+    g+=`<path d="${p} L${sx(3.35)} ${H} L${sx(-0.55)} ${H}Z" fill="#9cc27a"/><path d="${p}" fill="none" stroke="#3d6b2f" stroke-width="2"/><line x1="${sx(3)}" y1="${sy(9)}" x2="${sx(4)}" y2="${sy(0)}" stroke="#5b6478" stroke-width="6"/>`+emo(sx(1.2),sy(1.6),'🏝️',24);
+    const y=f(s.x),t=(9*s.x+y-36)/82,hx=s.x-9*t,hy=y-t;g+=`<line x1="${sx(s.x)}" y1="${sy(y)}" x2="${sx(s.x+(hx-s.x)*s.dang)}" y2="${sy(y+(hy-y)*s.dang)}" stroke="#c0392b" stroke-width="3"/><circle cx="${sx(s.x)}" cy="${sy(y)}" r="5" fill="#c9973f"/>`;
+    return g+chu(12,20,`chân cầu ở x = ${so(s.x,1)}`,{a:'start',c:12})+(s.dang>=1?chu(W-12,20,`cầu dài ${so(s.y,1)} m`,{a:'end',c:12}):'')};
+})();
+
+/* ---------- MO HINH THUC TE: canh cua Bai 5 (toc do thay doi, bai toan toi uu) ---------- */
+(()=>{
+  const SC=TNG._SC,so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const ln=(x1,y1,x2,y2,m='var(--ink)',w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${m}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+  const hcn=(x,y,w,h,m,x2='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${m}" ${x2}/>`;
+  const dg=(ps,m,x='')=>`<polygon points="${ps.map(p=>p[0]+' '+p[1]).join(' ')}" fill="${m}" ${x}/>`;
+  const kq=(W,s,t,y=20)=>s.dang>=1?chu(W-12,y,t,{a:'end',c:13,f:'var(--gold)'}):'';
+  const tr=(W,t,y=20)=>chu(12,y,t,{a:'start',c:12});
+  const vien='stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"';
+  // hop chu nhat ve xien: goc truoc-trai-duoi (x0,y0); a ngang, b sau, h cao (px)
+  const hop=(x0,y0,a,b,h,m,nuoc=0)=>{const dx=b*.5,dy=-b*.35,P=(i,j,k)=>[x0+i*a+j*dx,y0+j*dy-k*h];
+    let g=dg([P(0,1,0),P(1,1,0),P(1,1,1),P(0,1,1)],m,vien+' opacity=".55"')+dg([P(0,0,0),P(0,1,0),P(0,1,1),P(0,0,1)],m,vien+' opacity=".75"')+dg([P(0,0,0),P(1,0,0),P(1,1,0),P(0,1,0)],m,vien);
+    if(nuoc>0)g+=dg([P(0,0,nuoc),P(1,0,nuoc),P(1,1,nuoc),P(0,1,nuoc)],'#4a90c2','opacity=".55"')+dg([P(0,0,0),P(1,0,0),P(1,0,nuoc),P(0,0,nuoc)],'#4a90c2','opacity=".35"');
+    return g+dg([P(1,0,0),P(1,1,0),P(1,1,1),P(1,0,1)],m,vien+' opacity=".75"')+dg([P(0,0,0),P(1,0,0),P(1,0,1),P(0,0,1)],m,vien+' opacity=".35"')};
+
+  /* ===== TINH HUONG: cat bon goc tam nhom 24 cm roi gap hop (chon) ===== */
+  SC.gaphop=(W,H,s)=>{let g=nen(W,H);const x=s.x,L=Math.min(W*.4,H-56),u=L/24,x0=14,y0=34,mo=cl(1-s.dang/.35),len=cl((s.dang-.35)/.65);
+    g+=hcn(x0,y0,L,L,'#cfd6de',vien);
+    for(const [i,j] of [[0,0],[1,0],[0,1],[1,1]])g+=hcn(x0+i*(L-x*u),y0+j*(L-x*u),x*u,x*u,mo>0?'#e9967a':'var(--tint)',`opacity="${mo>0?.35+.5*mo:1}" stroke="var(--ink)" stroke-dasharray="3 3" stroke-width="1"`);
+    g+=`<rect x="${x0+x*u}" y="${y0+x*u}" width="${L-2*x*u}" height="${L-2*x*u}" fill="none" stroke="var(--ink)" stroke-dasharray="5 4"/>`+chu(x0+L/2,y0+L+16,`tấm nhôm 24 cm, cắt x = ${so(x,1)} cm`,{c:11,w:400});
+    const b=24-2*x,v=(W*.42)/(23*1.5),bx=W*.54,by=H-26;
+    if(s.dang>.35)g+=hop(bx,by,b*v,b*v,x*v*len,'#cfd6de',s.dang>=1?.92:0)+chu(bx+b*v*.75,H-8,`đáy ${so(b,1)} × ${so(b,1)} cm, cao ${so(x,1)} cm`,{c:11,w:400});
+    else g+=chu(W*.76,H/2,'✂️ bấm để cắt và gấp',{c:12,w:400});
+    return g+kq(W,s,`đong được ${so(s.y,0)} cm³`)};
+
+  /* ===== bom xang vao binh (tg): t tinh bang phut ===== */
+  SC.bomxang=(W,H,s)=>{let g=nen(W,H);const p=cl(s.y/45),bx=W*.5,bw=W*.34,bh=H-90,by=50,d=cl(s.k/100)*10;
+    g+=emo(40,H-60,'⛽',44)+`<path d="M62 ${H-74} C${W*.3} ${H-150} ${W*.42} 20 ${bx+18} ${by+4}" fill="none" stroke="#3a3a3a" stroke-width="5"/>`;
+    g+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="12" fill="#fff" stroke="var(--ink)" stroke-width="2"/><rect x="${bx+3}" y="${by+3+(bh-6)*(1-p)}" width="${bw-6}" height="${(bh-6)*p}" rx="9" fill="#e0a526" opacity=".85"/>`;
+    if(d>.3)g+=ln(bx+18,by+6,bx+18,by+bh-6,'#e0a526',d,`stroke-dasharray="10 6" stroke-dashoffset="${-s.pha*90}"`);
+    g+=emo(bx+bw+26,by+bh-10,'🚗',34)+chu(bx+bw/2,by+bh+18,`trong bình: ${so(s.y,1)} lít`);
+    return g+tr(W,`giây thứ ${so(s.t*60,0)} (t = ${so(s.t,2)} phút)`)+chu(W-12,20,`đang chảy vào ${so(s.k,1)} lít/phút`,{a:'end',c:12,f:'var(--up)'})};
+
+  /* ===== thang 4 m truot: bien la khoang cach tu A den chan tuong (tg) ===== */
+  SC.thangtruot=(W,H,s)=>{let g=nen(W,H);const u=Math.min((W-90)/4.2,(H-52)/4.2),x0=46,y0=H-22,ax=x0+s.t*u,by=y0-s.y*u;
+    g+=hcn(x0-14,y0-4.2*u,14,4.2*u,'#b9a48a')+hcn(0,y0,W,22,'#c9c2b2');
+    g+=ln(ax,y0,x0,by,'#8a5a2b',6);for(let i=1;i<8;i++){const px=ax+(x0-ax)*i/8,py=y0+(by-y0)*i/8;g+=ln(px-4,py-4,px+5,py+5,'#8a5a2b',2)}
+    g+=`<circle cx="${ax}" cy="${y0}" r="5" fill="#c9973f"/><circle cx="${x0}" cy="${by}" r="5" fill="#c0392b"/>`+chu(ax,y0+16,'A',{c:12})+chu(x0-22,by+4,'B',{c:12});
+    const m=cl(Math.abs(s.k),0,3)*14;g+=ln(ax+8,y0-10,ax+36,y0-10,'var(--up)',3)+`<polygon points="${ax+36},${y0-15} ${ax+46},${y0-10} ${ax+36},${y0-5}" fill="var(--up)"/>`+ln(x0+10,by+6,x0+10,by+6+m,'var(--down)',3)+`<polygon points="${x0+5},${by+6+m} ${x0+15},${by+6+m} ${x0+10},${by+16+m}" fill="var(--down)"/>`;
+    return g+tr(W,`A cách tường ${so(s.t,2)} m`)+chu(W-12,20,`B cao ${so(s.y,2)} m`,{a:'end',c:12})+chu(W-12,38,`A ra 1 cm thì B tụt ${so(Math.abs(s.k),2)} cm`,{a:'end',c:12,f:'var(--down)'})};
+
+  /* ===== lon nuoc ngot hinh tru V = 54π (chon ban kinh) ===== */
+  SC.lon=(W,H,s)=>{let g=nen(W,H);const R=s.x,h=54/(R*R),u=Math.min((H-96)/h,(W*.5)/(2*R),14),cx=W*.3,y1=H-44,hh=h*u*(.25+.75*Math.max(s.dang,.0001)**.6),rx=R*u,ry=rx*.28;
+    g+=`<path d="M${cx-rx} ${y1-hh} L${cx-rx} ${y1} A${rx} ${ry} 0 0 0 ${cx+rx} ${y1} L${cx+rx} ${y1-hh}Z" fill="#d9534f" ${vien}/><ellipse cx="${cx}" cy="${y1-hh}" rx="${rx}" ry="${ry}" fill="#e8e8e8" ${vien}/>`;
+    g+=chu(cx,H-10,`R = ${so(R,2)} cm · cao ${so(h,2)} cm`,{c:11,w:400});
+    const a1=2*Math.PI*R*R,a2=108*Math.PI/R,bx=W*.62,bw=W*.3,t=cl(s.dang);
+    g+=chu(bx,50,'Nhôm cần dùng',{a:'start',c:12})+hcn(bx,60,bw*cl(a1/300)*t,14,'#e8e8e8',vien)+chu(bx,90,`hai đáy: ${so(a1,1)} cm²`,{a:'start',c:11,w:400})+hcn(bx,100,bw*cl(a2/300)*t,14,'#d9534f',vien)+chu(bx,130,`thân lon: ${so(a2,1)} cm²`,{a:'start',c:11,w:400});
+    return g+tr(W,'thể tích luôn bằng 54π cm³')+kq(W,s,`vỏ lon ${so(s.y,1)} cm²`,H-10)};
+
+  /* ===== cau qua song noi X va Y (chon vi tri cau) ===== */
+  SC.caucong=(W,H,s)=>{let g=nen(W,H,'#e9e4d4');const sx=d=>40+(W-80)*d/6,sy=v=>26+(H-52)*v/7,x=s.x;
+    g+=hcn(0,sy(2),W,sy(3)-sy(2),'#7fb8dc')+emo(sx(0),sy(0)-4,'🏙️',24)+emo(sx(6),sy(7)+2,'🏘️',24)+chu(sx(0)+22,sy(0)+4,'X',{c:12})+chu(sx(6)-22,sy(7)+4,'Y',{c:12});
+    g+=ln(sx(0),sy(0),sx(0),sy(2),'#999',1,'stroke-dasharray="3 4"')+ln(sx(6),sy(3),sx(6),sy(7),'#999',1,'stroke-dasharray="3 4"');
+    g+=hcn(sx(x)-5,sy(2),10,sy(3)-sy(2),'#8a5a2b');
+    const P=[[sx(0),sy(0)],[sx(x),sy(2)],[sx(x),sy(3)],[sx(6),sy(7)]],d1=Math.hypot(x,2),d3=Math.hypot(6-x,4),T=d1+1+d3;let con=s.dang*T;
+    for(let i=0;i<3;i++){const d=[d1,1,d3][i],t=cl(con/d);if(t>0)g+=ln(P[i][0],P[i][1],P[i][0]+(P[i+1][0]-P[i][0])*t,P[i][1]+(P[i+1][1]-P[i][1])*t,'#c0392b',3);con-=d}
+    return g+tr(W,`cầu cách XX′ ${so(x,2)} km`,H-8)+kq(W,s,`đường dài ${so(s.y,3)} km`)};
+
+  /* ===== san dien kinh chu vi 400 m (chon ban kinh) ===== */
+  SC.sandk=(W,H,s)=>{let g=nen(W,H);const x=s.x,L=200-Math.PI*x,u=Math.min((W-36)/(L+2*x),(H-74)/(2*x),2.2),cx=W/2,cy=H/2+4,a=L*u/2,r=x*u;
+    g+=`<path d="M${cx-a} ${cy-r} L${cx+a} ${cy-r} A${r} ${r} 0 0 1 ${cx+a} ${cy+r} L${cx-a} ${cy+r} A${r} ${r} 0 0 1 ${cx-a} ${cy-r}Z" fill="#e8b89a" stroke="#c0392b" stroke-width="4"/>`+hcn(cx-a,cy-r,2*a,2*r,'#7fbf6a',`opacity="${.45+.55*s.dang}" stroke="#fff" stroke-width="2"`);
+    g+=chu(cx,cy+4,`${so(L,1)} m × ${so(2*x,1)} m`,{c:12,f:'#fff'})+emo(cx+a+r*.4,cy,'🏃',Math.min(22,r));
+    return g+tr(W,`bán kính x = ${so(x,1)} m · chu vi 400 m`)+kq(W,s,`sân chữ nhật ${so(s.y,0)} m²`,H-10)};
+
+  /* ===== chung cu 100 can ho (chon so lan tang gia) ===== */
+  SC.chungcu=(W,H,s)=>{let g=nen(W,H,'#dfeaf5');const n=s.x,thue=100-n,bw=Math.min(W*.5,200),bh=H-50,bx=24,by=36,cw=bw/10,ch=bh/10,hien=Math.round(thue*cl(s.dang*1.15));
+    g+=hcn(bx-6,by-8,bw+12,bh+12,'#8d99ae','rx="6"');
+    for(let i=0;i<100;i++){const c=i%10,r=Math.floor(i/10),sang=i<hien;g+=hcn(bx+c*cw+2,by+r*ch+2,cw-4,ch-4,i>=thue?'#3d4658':sang?'#ffd166':'#b8c2d6','rx="2"')}
+    const tx=bx+bw+22;g+=chu(tx,60,`giá thuê: ${so(8+.1*n,1)} triệu`,{a:'start',c:13})+chu(tx,84,`có khách: ${thue} căn`,{a:'start',c:12,w:400})+chu(tx,104,`bỏ trống: ${n} căn`,{a:'start',c:12,w:400});
+    return g+tr(W,`tăng giá ${n} lần (mỗi lần 100 nghìn)`)+(s.dang>=1?chu(tx,136,`thu ${so(s.y,1)} triệu`,{a:'start',c:14,f:'var(--gold)'}):'')};
+
+  /* ===== 8 may in, in 50 000 to (chon so may) ===== */
+  SC.mayin=(W,H,s)=>{let g=nen(W,H);const n=s.x,gio=125/(9*n),cw=(W-24)/8;
+    for(let i=0;i<8;i++){const x=12+i*cw+cw/2,chay=i<n;g+=`<g opacity="${chay?1:.25}">`+emo(x,70,'🖨️',Math.min(34,cw*.8))+(chay?hcn(x-cw*.25,92,cw*.5,46*cl(s.dang),'#fff',vien):'')+`</g>`}
+    const cb=50*n,vh=10*(6*n+10)*gio;
+    g+=chu(W/2,H-52,`${n} máy chạy trong ${so(gio,2)} giờ`,{c:13})+chu(W/2,H-32,`chuẩn bị máy: ${so(cb,0)} · vận hành: ${so(vh,1)} (nghìn đồng)`,{c:11,w:400});
+    return g+tr(W,'in 50 000 tờ quảng cáo')+kq(W,s,`tổng ${so(s.y,1)} nghìn đồng`,H-10)};
+
+  /* ===== dong co tha bo (chon so bo moi mau) ===== */
+  SC.dongco=(W,H,s)=>{let g=nen(W,H,'#bfe3a8');const n=s.x,kl=400-10*(n-20),co=14+16*cl(kl/400);g+=hcn(0,0,W,30,'#dff1ff','rx="14"');
+    for(let i=0;i<n;i++){const x=24+((i*97)%(W-48)),y=52+((i*53)%(H-96));g+=emo(x,y,'🐄',co)}
+    return g+tr(W,`${n} con bò · mỗi con khoảng ${so(kl,0)} kg`)+kq(W,s,`cân được ${so(s.y,0)} kg`,H-10)};
+
+  /* ===== dem so theo thoi gian bang bieu tuong: vi khuan, ao ban ra ... (tg) ===== */
+  SC.demicon=(W,H,s)=>{const c=s.c;let g=nen(W,H);const n=Math.round(70*cl(s.y/s.hi)),cot=14,cw=(W-28)/cot;
+    for(let i=0;i<n;i++){const cx=14+(i%cot)*cw+cw/2+((i*7)%5-2),cy=50+Math.floor(i/cot)*24+((i*11)%7-3);g+=emo(cx,cy,c.icon,17)}
+    return g+tr(W,`${c.xt.toLowerCase()} ${so(s.t,1)}`)+chu(W-12,20,`${so(s.y,0)} ${c.dv}`,{a:'end',c:14})+(c.ank?'':chu(W/2,H-10,`${s.k>=0?'đang tăng':'đang giảm'} ${so(Math.abs(s.k),1)} ${c.dv} mỗi ${c.tdv}`,{c:12,f:s.k>=0?'var(--up)':'var(--down)'}))};
+
+  /* ===== xe 16 cho, gia ve phu thuoc so khach (chon) ===== */
+  SC.xekhach=(W,H,s)=>{let g=nen(W,H);const n=s.x,gia=(40-n)**2/2,bx=20,bw=W-40,by=54,bh=84,cw=(bw-70)/8;
+    g+=`<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="16" fill="#f4c542" ${vien}/><rect x="${bx+bw-52}" y="${by+10}" width="40" height="34" rx="6" fill="#bfe0f5"/><circle cx="${bx+50}" cy="${by+bh}" r="14" fill="#333"/><circle cx="${bx+bw-60}" cy="${by+bh}" r="14" fill="#333"/>`;
+    for(let i=0;i<16;i++){const x=bx+14+(i%8)*cw+cw/2,y=by+24+Math.floor(i/8)*34;g+=hcn(x-cw*.4,y-13,cw*.8,26,'#fff','rx="5" opacity=".8"')+(i<n?emo(x,y,'🧑',Math.min(20,cw*.7)):'')}
+    return g+tr(W,`${n} khách · mỗi người trả ${so(gia,1)} nghìn đồng`)+kq(W,s,`thu ${so(s.y,1)} nghìn đồng`,H-10)};
+
+  /* ===== tranh 0,25 m² dan len nen, vien 0,1 m (chon chieu rong tranh) ===== */
+  SC.khungtranh=(W,H,s)=>{let g=nen(W,H,'#d8cfc0');const a=s.x,b=.25/a,u=Math.min((W-40)/1.3,(H-64)/1.3),cx=W/2,cy=H/2+2;
+    g+=hcn(cx-(a+.2)*u/2,cy-(b+.2)*u/2,(a+.2)*u,(b+.2)*u,'#fff',vien)+hcn(cx-a*u/2,cy-b*u/2,a*u,b*u,'#7fb8dc',vien)+emo(cx,cy,'🌄',Math.min(a,b)*u*.6);
+    return g+tr(W,`tranh ${so(a,2)} m × ${so(b,3)} m (0,25 m²)`)+kq(W,s,`nền ${so(a+.2,2)} × ${so(b+.2,3)} = ${so(s.y,4)} m²`,H-10)};
+
+  /* ===== be ca cao 60 cm, the tich 96 000 cm³ (chon mot canh day) ===== */
+  SC.beca=(W,H,s)=>{let g=nen(W,H);const a=s.x,b=1600/a,v=Math.min((W-60)/(80+80*.5),(H-70)/(60+80*.35))*.95,x0=W/2-(a+b*.5)*v/2,y0=H-30;
+    g+=hop(x0,y0,a*v,b*v,60*v,'#bfe0f5',.85*cl(s.dang))+(s.dang>.5?emo(x0+a*v*.5+b*v*.2,y0-60*v*.4,'🐠',22):'');
+    return g+tr(W,`đáy ${so(a,0)} cm × ${so(b,1)} cm · cao 60 cm`)+kq(W,s,`tiền kính ${so(s.y,1)} nghìn đồng`,H-10)};
+
+  /* ===== soi day 12 dm: duong tron + hai hinh vuong (chon cho cat) ===== */
+  SC.daythiep=(W,H,s)=>{let g=nen(W,H);const x=s.x,r=x/(2*Math.PI),c=(12-x)/8,u=Math.min((W-40)/9.2,(H-78)/3.9),y1=40,L=W-40,cy=y1+26+1.95*u;
+    g+=ln(20,y1,20+L*x/12,y1,'#c0392b',4)+ln(20+L*x/12,y1,20+L,y1,'#2e7d32',4)+emo(20+L*x/12,y1-2,'✂️',18);
+    g+=`<circle cx="${24+3.9*u/2}" cy="${cy}" r="${r*u}" fill="none" stroke="#c0392b" stroke-width="3"/>`+hcn(40+3.9*u,cy-c*u/2,c*u,c*u,'none','stroke="#2e7d32" stroke-width="3"')+hcn(52+3.9*u+c*u,cy-c*u/2,c*u,c*u,'none','stroke="#2e7d32" stroke-width="3"');
+    const S=x*x/(4*Math.PI)+(12-x)**2/32;
+    return g+tr(W,`đường tròn: ${so(x,1)} dm · hai hình vuông: ${so(12-x,1)} dm`)+chu(12,H-10,`tổng diện tích ${so(S,2)} dm²`,{a:'start',c:12,w:400})+kq(W,s,`trang trí ${so(s.y,1)} phút`,H-10)};
+
+  /* ===== ban hang: gia giam khi ban nhieu (chon luong ban) ===== */
+  SC.banhang=(W,H,s)=>{let g=nen(W,H);const x=s.x,p=705-135*Math.sqrt(9+x*x),n=Math.round(x*10),cot=10,cw=(W*.6)/cot;
+    for(let i=0;i<n;i++)g+=emo(18+(i%cot)*cw+cw/2,H-34-Math.floor(i/cot)*26,'📦',Math.min(20,cw*.85));
+    g+=`<rect x="${W-118}" y="44" width="104" height="54" rx="10" fill="#fff" ${vien}/>`+chu(W-66,64,'giá mỗi sản phẩm',{c:10,w:400})+chu(W-66,86,`${so(p,1)} đô la`,{c:15,f:'#c0392b'});
+    return g+tr(W,`bán ${so(x*100,0)} sản phẩm (mỗi 📦 là 10 sản phẩm)`)+kq(W,s,`doanh thu ${so(s.y*100,0)} đô la`,H-10)};
+
+  /* ===== det lua: chi phi, tien ban, loi nhuan (chon so met) ===== */
+  SC.detlua=(W,H,s)=>{let g=nen(W,H);const x=s.x,C=x**3-3*x*x+4*x+500,B=244*x,M=5500,bx=W*.42,bw=W*.5,t=cl(s.dang);
+    g+=emo(46,70,'🧵',40)+hcn(20,104,(W*.3)*x/18,26,'#e6b8d0',vien+' rx="4"')+chu(20,150,`${x} mét lụa`,{a:'start',c:12});
+    g+=chu(bx,56,'tiền bán',{a:'start',c:11,w:400})+hcn(bx,62,bw*B/M*t,14,'#7fbf6a',vien)+chu(bx+bw,56,so(B,0),{a:'end',c:11})+chu(bx,100,'chi phí',{a:'start',c:11,w:400})+hcn(bx,106,bw*cl(C/M)*t,14,'#e9967a',vien)+chu(bx+bw,100,so(C,0),{a:'end',c:11});
+    return g+tr(W,'đơn vị tiền: nghìn đồng')+kq(W,s,`lợi nhuận ${so(s.y,0)} nghìn đồng`,H-10)};
+
+  /* ===== be non cut bom 2 m³/phut (tg): y la dien tich mat nuoc ===== */
+  SC.noncut=(W,H,s)=>{let g=nen(W,H);const r=Math.sqrt(s.y/Math.PI),h=(r-.75)*11/5,u=Math.min((W*.52)/4.2,(H-64)/2.9),cx=W*.32,y0=H-26,X=v=>cx+v*u,Y=v=>y0-v*u;
+    g+=dg([[X(-.75),Y(0)],[X(.75),Y(0)],[X(r),Y(h)],[X(-r),Y(h)]],'#4a90c2','opacity=".75"')+`<ellipse cx="${cx}" cy="${Y(h)}" rx="${r*u}" ry="${r*u*.16}" fill="#7fb8dc" stroke="#2a6f9e"/>`;
+    g+=`<path d="M${X(-2)} ${Y(2.75)} L${X(-.75)} ${Y(0)} L${X(.75)} ${Y(0)} L${X(2)} ${Y(2.75)}" fill="none" stroke="var(--ink)" stroke-width="2.5"/><ellipse cx="${cx}" cy="${Y(2.75)}" rx="${2*u}" ry="${2*u*.16}" fill="none" stroke="var(--ink)" stroke-width="1.5"/>`;
+    if(s.t<8)g+=ln(X(-1.1),30,X(-1.1)+.35*u,Y(h),'#4a90c2',4,`stroke-dasharray="8 6" stroke-dashoffset="${-s.pha*80}"`);
+    const tx=W-12;return g+tr(W,`phút thứ ${so(s.t,1)} · đã bơm ${so(2*s.t,1)} m³`)+chu(tx,H*.42,`mực nước ${so(h,2)} m`,{a:'end',c:12,w:400})+chu(tx,H*.42+20,`mặt nước ${so(s.y,3)} m²`,{a:'end',c:13})};
+
+  /* ===== ong nuoc chu Y: C -> I -> A, B (chon MI) ===== */
+  SC.ongnuoc=(W,H,s)=>{let g=nen(W,H,'#e9e4d4');const x=s.x,u=Math.min((W-70)/4.4,(H-64)/4.3),cx=W/2,y0=H-30,X=v=>cx+v*u,Y=v=>y0-v*u,t=cl(s.dang);
+    g+=ln(X(-2),Y(0),X(2),Y(0),'#999',1,'stroke-dasharray="3 4"')+ln(X(0),Y(0),X(0),Y(4),'#999',1,'stroke-dasharray="3 4"');
+    g+=ln(X(0),Y(4),X(0),Y(4-(4-x)*t),'#2a6f9e',5)+ln(X(0),Y(x),X(-2*t),Y(x-x*t),'#2a6f9e',5)+ln(X(0),Y(x),X(2*t),Y(x-x*t),'#2a6f9e',5);
+    g+=emo(X(-2),Y(0)-2,'🏭',24)+emo(X(2),Y(0)-2,'🏭',24)+emo(X(0),Y(4)-2,'💧',22)+`<circle cx="${X(0)}" cy="${Y(x)}" r="5" fill="#c9973f"/>`+chu(X(0)+12,Y(x)+4,'I',{c:12,a:'start'})+chu(X(-2),Y(0)+22,'A',{c:11})+chu(X(2),Y(0)+22,'B',{c:11})+chu(X(0)+16,Y(4),'C',{c:11});
+    return g+tr(W,`MI = ${so(x,2)} km`)+kq(W,s,`ống dài ${so(s.y,3)} km`)};
+
+  /* ===== hanh lang chu L rong 1 m va 1,2 m, nhin tu tren (chon goc xoay cua ong) ===== */
+  SC.hanhlang=(W,H,s)=>{let g=nen(W,H,'#8d8d8d');const al=s.x*Math.PI/180,u=Math.min((W-24)/4.6,(H-44)/3.5),x0=12,y0=32,X=v=>x0+v*u,Y=v=>y0+v*u;
+    g+=hcn(X(0),Y(0),4.6*u,1*u,'#f1ead8')+hcn(X(0),Y(0),1.2*u,3.5*u,'#f1ead8');
+    const p1=[1.2+1/Math.tan(al),0],p2=[0,1+1.2*Math.tan(al)],t=cl(s.dang);
+    g+=ln(X(p1[0]),Y(p1[1]),X(p1[0]+(p2[0]-p1[0])*t),Y(p1[1]+(p2[1]-p1[1])*t),'#c0392b',5)+`<circle cx="${X(1.2)}" cy="${Y(1)}" r="4" fill="var(--ink)"/>`;
+    g+=chu(X(3.2),Y(.5)+4,'rộng 1 m',{c:11,w:400})+chu(X(.6),Y(2.9),'1,2 m',{c:11,w:400});
+    return g+chu(12,20,`ống xoay ${so(s.x,0)}° so với vách nhánh 1 m`,{a:'start',c:12,f:'#fff'})+(s.dang>=1?chu(W-12,H-10,`ống nằm ngang lọt được: ≤ ${so(s.y,3)} m`,{a:'end',c:13,f:'#ffd166'}):'')};
+
+  /* ===== mang nuoc gap tu ton 45 cm (chon goc gap, rad) ===== */
+  SC.mangnuoc=(W,H,s)=>{let g=nen(W,H,'#dfeaf5');const th=s.x,u=Math.min((W-40)/46,(H-80)/16),cx=W/2,y0=H-36,P=[cx-7.5*u,y0],Q=[cx+7.5*u,y0],P1=[P[0]-15*u*Math.cos(th),y0-15*u*Math.sin(th)],Q1=[Q[0]+15*u*Math.cos(th),y0-15*u*Math.sin(th)];
+    g+=dg([P1,P,Q,Q1],'#4a90c2',`opacity="${.75*cl(s.dang)}"`)+`<path d="M${P1[0]} ${P1[1]} L${P[0]} ${P[1]} L${Q[0]} ${Q[1]} L${Q1[0]} ${Q1[1]}" fill="none" stroke="#6b7280" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    g+=ln(P[0]-15*u,y0,P[0],y0,'#999',1,'stroke-dasharray="3 4"')+ln(Q[0],y0,Q[0]+15*u,y0,'#999',1,'stroke-dasharray="3 4"')+chu(cx,y0+16,'15 cm',{c:11,w:400});
+    if(s.dang>0&&s.dang<1)for(let i=0;i<9;i++)g+=emo(30+i*(W-60)/8,34+((i*37+s.dang*300)%60),'💧',10);
+    return g+tr(W,`góc gập θ = ${so(th,2)} rad (≈ ${so(th*180/Math.PI,0)}°)`)+kq(W,s,`mặt cắt ${so(s.y,1)} cm²`)};
+
+  /* ===== ngam tranh cao 4 m, mep duoi cao hon mat 3 m (chon khoang cach) ===== */
+  SC.ngamtranh=(W,H,s)=>{let g=nen(W,H);const x=s.x,u=Math.min((W-70)/12.6,(H-60)/7.8),x0=34,ye=H-34,X=v=>x0+v*u,Y=v=>ye-v*u;
+    g+=hcn(x0-16,Y(7.6),16,7.6*u+34,'#c9c2b2')+hcn(x0-7,Y(7),7,4*u,'#e0a526',vien)+hcn(0,H-12,W,12,'#b9a48a')+ln(x0,ye,W-10,ye,'#999',1,'stroke-dasharray="3 4"');
+    const t=cl(s.dang);g+=ln(X(x),ye,X(x)+(x0-X(x))*t,ye+(Y(7)-ye)*t,'#c0392b',2)+ln(X(x),ye,X(x)+(x0-X(x))*t,ye+(Y(3)-ye)*t,'#c0392b',2)+emo(X(x)+6,ye+4,'🧍',30);
+    return g+tr(W,`đứng cách tường ${so(x,1)} m`)+chu(x0+12,Y(5)+4,'màn hình',{a:'start',c:11,w:400})+kq(W,s,`góc nhìn ${so(s.y,2)}°`)};
+
+  /* ===== cat giay vuong 20 cm gap hinh chop tu giac deu (chon OM = x) ===== */
+  SC.gapchop=(W,H,s)=>{let g=nen(W,H);const x=s.x,L=Math.min(W*.4,H-56),u=L/20,cx=14+L/2,cy=34+L/2,mo=cl(1-s.dang/.35),len=cl((s.dang-.35)/.65),K=(a,b)=>[cx+a*u,cy-b*u];
+    g+=hcn(cx-L/2,cy-L/2,L,L,mo>0?'#f3d9d2':'var(--tint)',`stroke="var(--ink)" stroke-dasharray="3 3" opacity="${mo>0?.4+.6*mo:.5}"`);
+    g+=dg([K(-10,10),K(0,x),K(10,10),K(x,0),K(10,-10),K(0,-x),K(-10,-10),K(-x,0)],'#ffe2a8',vien)+dg([K(0,x),K(x,0),K(0,-x),K(-x,0)],'#f6c35b',vien+' stroke-dasharray="4 3"')+chu(cx,cy+L/2+16,`giấy 20 cm · OM = ${so(x,1)} cm`,{c:11,w:400});
+    const a=x*Math.SQRT2,h=Math.sqrt(200-20*x),v=Math.min((W*.38)/20.1,(H-70)/18.1),bx=W*.56,by=H-30,dx=a*v*.5,dy=-a*v*.35,B=[[bx,by],[bx+a*v,by],[bx+a*v+dx,by+dy],[bx+dx,by+dy]],S=[bx+(a*v+dx)/2,by+dy/2-h*v*len];
+    if(s.dang>.35){g+=dg(B,'#f6c35b',vien);for(const [i,j] of [[3,2],[0,3],[1,2],[0,1]])g+=dg([B[i],B[j],S],'#ffe2a8',vien+' opacity=".85"');g+=chu(bx+a*v*.6,H-8,`cạnh đáy ${so(a,2)} cm, cao ${so(h,2)} cm`,{c:11,w:400})}
+    else g+=chu(W*.76,H/2,'✂️ bấm để cắt và gấp',{c:12,w:400});
+    return g+kq(W,s,`thể tích ${so(s.y,1)} cm³`)};
+
+  /* ===== hang rao chu E ben song, 15 trieu dong (chon chieu rong) ===== */
+  SC.raoE=(W,H,s)=>{let g=nen(W,H,'#e9e4d4');const x=s.x,y=250-2.5*x,u=Math.min((W-30)/232,(H-84)/92),cx=W/2,y0=44;
+    g+=hcn(0,0,W,y0,'#7fb8dc','rx="14"')+chu(W-14,26,'sông',{a:'end',c:11,f:'#fff'});
+    g+=hcn(cx-y*u/2,y0,y*u,x*u,'#7fbf6a',`opacity="${.3+.6*cl(s.dang)}"`)+`<path d="M${cx-y*u/2} ${y0} v${x*u} h${y*u} v${-x*u} M${cx} ${y0} v${x*u}" fill="none" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/>`;
+    g+=emo(cx-y*u/4,y0+x*u/2,'🥬',Math.min(22,x*u*.6))+emo(cx+y*u/4,y0+x*u/2,'🥕',Math.min(22,x*u*.6));
+    return g+chu(12,H-28,`ba hàng rào vuông góc với sông: mỗi hàng ${so(x,0)} m · hàng rào song song: ${so(y,1)} m`,{a:'start',c:10,w:400})+chu(12,H-10,'vừa hết 15 triệu đồng',{a:'start',c:11,w:400})+kq(W,s,`rào được ${so(s.y,0)} m²`,H-10)};
+
+  /* ===== cap treo tu dao O den bo y = x + 1/x (chon tram cap) ===== */
+  SC.captreo=(W,H,s)=>{let g=nen(W,H,'#bfe0f5');const f=x=>x+1/x,X=v=>26+(W-52)*v/3.5,Y=v=>H-18-(H-40)*v/4.4,x=s.x;let p='';for(let i=0;i<=60;i++){const v=.24+3.2*i/60;p+=(i?' L':'M')+X(v)+' '+Y(f(v))}
+    g+=`<path d="${p} L${X(3.44)} ${Y(4.4)} L${X(.24)} ${Y(4.4)}Z" fill="#d9d2c0"/><path d="${p}" fill="none" stroke="#6b5b3e" stroke-width="2.5"/>`+emo(X(2.3),Y(3.7),'🏙️',26)+emo(X(0),Y(0)-4,'🏝️',26);
+    const t=cl(s.dang);g+=ln(X(0),Y(0),X(x*t),Y(f(x)*t),'#c0392b',3)+`<circle cx="${X(x)}" cy="${Y(f(x))}" r="5" fill="#c9973f"/>`+(s.dang>0&&s.dang<1?emo(X(x*t),Y(f(x)*t)-8,'🚡',18):'');
+    return g+tr(W,`trạm cáp ở x = ${so(x,2)}`)+kq(W,s,`cáp dài ${so(s.y,3)} km`,H-8)};
+
+  /* ===== cat hinh chu nhat tu nua hinh tron R = 2 da bi cat tai x = 1,2 (chon chieu cao) ===== */
+  SC.cattole=(W,H,s)=>{let g=nen(W,H);const h=s.x,u=Math.min((W-40)/4.2,(H-66)/2.15),cx=W/2,y0=H-30,X=v=>cx+v*u,Y=v=>y0-v*u,w=Math.sqrt(4-h*h),ph=Math.min(w,1.2);
+    g+=`<path d="M${X(-2)} ${Y(0)} A${2*u} ${2*u} 0 0 1 ${X(1.2)} ${Y(1.6)} L${X(1.2)} ${Y(0)}Z" fill="#cfd6de" ${vien}/><path d="M${X(1.2)} ${Y(1.6)} A${2*u} ${2*u} 0 0 1 ${X(2)} ${Y(0)} L${X(1.2)} ${Y(0)}" fill="none" stroke="#999" stroke-dasharray="4 4"/>`;
+    g+=hcn(X(-w),Y(h),(w+ph)*u,h*u,'#e0a526',vien+` opacity="${.55+.45*cl(s.dang)}"`)+chu(X(0),Y(0)+16,'O',{c:11})+chu(X(1.2),Y(0)+16,'C',{c:11})+chu(X(-2),Y(0)+16,'B',{c:11});
+    return g+tr(W,`miếng tôn cao ${so(h,2)} dm, rộng ${so(w+ph,2)} dm`)+kq(W,s,`diện tích ${so(s.y,3)} dm²`,38)};
+
+  /* ===== pha cho o to: xep xe t gio, chay 1,28 gio, do xe (chon t) ===== */
+  SC.pha=(W,H,s)=>{let g=nen(W,H,'#bfe0f5');const t=s.x,f=2000*t/(2*t+1),d=.001*f,T=t+1.28+d,n=Math.round(f/50),bx=14,bw=W-28,by=H-64;
+    g+=hcn(0,H*.5,W,H*.5,'#7fb8dc','rx="14"')+emo(40+(W-120)*cl(s.dang),H*.5-6,'⛴️',48);
+    for(let i=0;i<n;i++)g+=emo(18+(i%20)*((W-36)/20)+8,40+Math.floor(i/20)*18,'🚗',12);
+    const k=bw/Math.max(T,2.4);g+=hcn(bx,by,t*k,16,'#e0a526',vien)+hcn(bx+t*k,by,1.28*k,16,'#4a6fa5',vien)+hcn(bx+(t+1.28)*k,by,d*k,16,'#7fbf6a',vien);
+    g+=chu(bx,by+32,`xếp xe ${so(t,1)} giờ · chạy 1,28 giờ · dỡ xe ${so(d,2)} giờ`,{a:'start',c:11,w:400});
+    return g+tr(W,`chở ${so(f,0)} xe (mỗi 🚗 là 50 xe) · một lượt ${so(T,2)} giờ`)+kq(W,s,`${so(s.y,1)} xe mỗi giờ`,H-8)};
+
+  /* ===== muc phat va so cong nhan vi pham (chon muc phat) ===== */
+  SC.phat=(W,H,s)=>{let g=nen(W,H);const x=s.x,n1=2400*36/(x+10),n2=2400*4/(x-30),a=Math.round(n1/25),b=Math.round(n2/25),cot=16,cw=(W-24)/cot;
+    for(let i=0;i<96;i++){const m=i<b?'#c0392b':i<a+b?'#e0a526':'#c9d1dc';g+=`<circle cx="${12+(i%cot)*cw+cw/2}" cy="${48+Math.floor(i/cot)*19}" r="${Math.min(7,cw*.36)}" fill="${m}"/>`}
+    g+=chu(12,H-30,`🟡 trả muộn 1 lần: ${so(n1,0)} khách · 🔴 trả muộn 2 lần: ${so(n2,0)} khách`,{a:'start',c:11,w:400});
+    return g+tr(W,`phí ${so(x,0)} và ${so(x-20,0)} nghìn đồng · mỗi chấm là 25 khách`)+kq(W,s,`tổng tiền phí ${so(s.y,2)} triệu đồng`,H-10)};
+
+  /* ===== hanh lang kinh: hai tam kinh rong 5 m (chon BC = x) ===== */
+  SC.maikinh=(W,H,s)=>{let g=nen(W,H,'#dfeaf5');const x=s.x,h=Math.sqrt(25-x*x/4),u=Math.min((W-60)/10,(H-74)/5.2),cx=W/2,y0=H-34,B=[cx-x*u/2,y0],C=[cx+x*u/2,y0],A=[cx,y0-h*u],t=cl(s.dang);
+    g+=hcn(0,y0,W,34,'#c9c2b2')+dg([A,B,C],'#bfe0f5',`opacity="${.3+.5*t}"`)+ln(B[0],B[1],A[0],A[1],'#2a6f9e',4)+ln(C[0],C[1],A[0],A[1],'#2a6f9e',4)+ln(B[0],B[1],C[0],C[1],'#6b5b3e',4);
+    g+=(h*u>34?emo(cx,y0-15,'🚶',Math.min(28,h*u*.7)):'')+chu(A[0],A[1]-8,'A',{c:11})+chu(B[0]-10,y0+14,'B',{c:11})+chu(C[0]+10,y0+14,'C',{c:11});
+    return g+tr(W,`sàn BC = ${so(x,1)} m · đỉnh mái cao ${so(h,2)} m`)+kq(W,s,`thể tích ${so(s.y,1)} m³`,38)};
+
+  /* ===== den treo tren ban tron duong kinh 6 m (chon do cao) ===== */
+  SC.denban=(W,H,s)=>{let g=nen(W,H,'#2b3040');const h=s.x,R=1,u=Math.min((W-50)/2.6,(H-70)/3.3),cx=W/2,y0=H-40,ly=y0-h*u,sang=cl(s.y/38.5)*cl(s.dang*1.2);
+    g+=`<ellipse cx="${cx}" cy="${y0}" rx="${R*u}" ry="${R*u*.2}" fill="#8a6a3b"/>`+ln(cx,30,cx,ly,'#aaa',1.5);
+    if(s.dang>0)g+=dg([[cx,ly],[cx-R*u,y0],[cx+R*u,y0]],'#ffe680',`opacity="${.12+.25*sang}"`)+`<circle cx="${cx-R*u}" cy="${y0}" r="${6+10*sang}" fill="#ffe680" opacity="${.25+.75*sang}"/><circle cx="${cx+R*u}" cy="${y0}" r="${6+10*sang}" fill="#ffe680" opacity="${.25+.75*sang}"/>`;
+    g+=emo(cx,ly,'💡',22)+ln(cx,ly,cx,y0,'#888',1,'stroke-dasharray="3 4"');
+    return g+chu(12,20,`đèn cao ${so(h,1)} m · cách mép bàn ${so(Math.hypot(h,1),2)} m`,{a:'start',c:12,f:'#fff'})+(s.dang>=1?chu(W-12,H-10,`độ sáng ở mép bàn: ${so(s.y,3)}`,{a:'end',c:13,f:'#ffd166'}):'')};
+
+  /* ===== dat hang ti vi: nhieu lan nho hay it lan lon (chon so chiec moi lan) ===== */
+  SC.khotivi=(W,H,s)=>{let g=nen(W,H);const x=s.x,lan=2500/x,kho=x/2,n=Math.round(kho/10),cot=13,cw=(W*.55)/cot;
+    g+=`<path d="M10 ${H-22} V70 L${10+W*.3} 44 L${10+W*.6} 70 V${H-22}Z" fill="#f1ead8" ${vien}/>`;
+    for(let i=0;i<Math.min(n,39);i++)g+=emo(22+(i%cot)*cw+cw/2,H-34-Math.floor(i/cot)*20,'📺',Math.min(16,cw*.9));
+    const tx=W*.66;g+=emo(tx+20,62,'🚚',30)+chu(tx+44,66,`× ${so(lan,1)} lần`,{a:'start',c:13})+chu(tx,100,`đặt hàng: ${so(lan*(200+10*x)/1000,2)} triệu`,{a:'start',c:11,w:400})+chu(tx,120,`lưu kho: ${so(50*x/1000,2)} triệu`,{a:'start',c:11,w:400});
+    return g+tr(W,`mỗi lần đặt ${so(x,0)} chiếc · kho trung bình ${so(kho,0)} chiếc`)+kq(W,s,`cả năm ${so(s.y,2)} triệu đồng`,H-8)};
+  /* ====================== NHOM "CAT - GAP - CUON" ====================== */
+  /* ===== mang nuoc chu U tu ton rong 60 cm (chon chieu cao mep gap) ===== */
+  SC.mangU=(W,H,s)=>{let g=nen(W,H,'#dfeaf5');const x=s.x,b=60-2*x,u=Math.min((W-30)/62,(H-90)/30),cx=W/2,y0=H-40,ph=Math.PI/2*cl(s.dang),P=[cx-b*u/2,y0],Q=[cx+b*u/2,y0],P1=[P[0]-x*u*Math.cos(ph),y0-x*u*Math.sin(ph)],Q1=[Q[0]+x*u*Math.cos(ph),y0-x*u*Math.sin(ph)];
+    if(s.dang>=1)g+=hcn(P[0],y0-x*u*.9,b*u,x*u*.9,'#4a90c2','opacity=".7"');
+    g+=`<path d="M${P1[0]} ${P1[1]} L${P[0]} ${P[1]} L${Q[0]} ${Q[1]} L${Q1[0]} ${Q1[1]}" fill="none" stroke="#6b7280" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`+chu(cx,y0+18,`đáy ${so(b,0)} cm`,{c:11,w:400})+(s.dang>=1?chu(Q[0]+10,y0-x*u/2,`${so(x,0)} cm`,{a:'start',c:11,w:400}):'');
+    return g+tr(W,`gập mỗi mép ${so(x,0)} cm · tôn rộng 60 cm`)+kq(W,s,`mặt cắt ${so(s.y,0)} cm²`,38)};
+
+  /* ===== hop qua co nap tu bia 40 x 20 (chon x) ===== */
+  SC.hopnap=(W,H,s)=>{let g=nen(W,H);const x=s.x,L=20-x,Wd=20-2*x,u=Math.min((W*.46)/40,(H-70)/20),x0=12,y0=40,mo=cl(1-s.dang/.3),len=cl((s.dang-.3)/.5),nap=cl((s.dang-.8)/.2);
+    g+=hcn(x0,y0,40*u,20*u,'#f6d9a8',vien);
+    const cat=(a,b,w,h)=>hcn(x0+a*u,y0+b*u,w*u,h*u,mo>0?'#e9967a':'var(--tint)',`opacity="${mo>0?.35+.5*mo:1}" stroke="var(--ink)" stroke-dasharray="3 3" stroke-width="1"`);
+    g+=cat(0,0,x,x)+cat(0,20-x,x,x)+cat(x+L,0,20,x)+cat(x+L,20-x,20,x);
+    for(const a of [x,x+L,2*x+L])g+=ln(x0+a*u,y0+x*u,x0+a*u,y0+(20-x)*u,'var(--ink)',1,'stroke-dasharray="4 3"');
+    g+=ln(x0+x*u,y0+x*u,x0+(x+L)*u,y0+x*u,'var(--ink)',1,'stroke-dasharray="4 3"')+ln(x0+x*u,y0+(20-x)*u,x0+(x+L)*u,y0+(20-x)*u,'var(--ink)',1,'stroke-dasharray="4 3"')+chu(x0+20*u,y0+20*u+15,`bìa 40 × 20 cm · x = ${so(x,2)} cm`,{c:11,w:400});
+    const v=Math.min((W*.34)/(20+9),(H-80)/(10+8)),bx=W*.6,by=H-28;
+    if(s.dang>.3){g+=hop(bx,by,L*v,Wd*v,x*v*len,'#f6d9a8');
+      if(nap>0){const dx=Wd*v*.5,dy=-Wd*v*.35,t=by-x*v;g+=dg([[bx,t],[bx+L*v,t],[bx+L*v+dx,t+dy],[bx+dx,t+dy]],'#e0a526',vien+` opacity="${nap}"`)+(nap>=1?emo(bx+(L*v+dx)/2,t+dy/2,'🎀',18):'')}}
+    else g+=chu(W*.78,H/2,'✂️ bấm để cắt và gấp',{c:12,w:400});
+    return g+kq(W,s,`hộp ${so(L,2)} × ${so(Wd,2)} × ${so(x,2)}: ${so(s.y,1)} cm³`)};
+
+  /* ===== gau mui nuoc hinh non cuon tu hinh quat ban kinh 2 dm (chon goc alpha, rad) ===== */
+  SC.gaunon=(W,H,s)=>{let g=nen(W,H);const al=s.x,r=al/Math.PI,h=Math.sqrt(4-r*r),R1=Math.min(W*.2,(H-70)/2),cx=20+R1,cy=H/2+6,len=cl((s.dang-.2)/.8);
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R1}" fill="#e5e7eb" stroke="var(--ink)" stroke-dasharray="3 3"/>`;
+    const a0=-Math.PI/2,a1=a0+al,lg=al>Math.PI?1:0;g+=`<path d="M${cx} ${cy} L${cx+R1*Math.cos(a0)} ${cy+R1*Math.sin(a0)} A${R1} ${R1} 0 ${lg} 1 ${cx+R1*Math.cos(a1)} ${cy+R1*Math.sin(a1)}Z" fill="#cfd6de" ${vien}/>`+chu(cx,cy+R1+16,`quạt ${so(al,2)} rad (≈ ${so(al*180/Math.PI,0)}°)`,{c:11,w:400});
+    const v=Math.min((W*.36)/4.2,(H-80)/2.4),bx=W*.72,ty=54,rx=r*v,ry=rx*.25,hh=h*v*(.15+.85*len);
+    if(s.dang>.2){g+=`<path d="M${bx-rx} ${ty} L${bx} ${ty+hh} L${bx+rx} ${ty}Z" fill="#cfd6de" ${vien}/>`+(s.dang>=1?`<path d="M${bx-rx*.9} ${ty+hh*.1} L${bx} ${ty+hh} L${bx+rx*.9} ${ty+hh*.1}Z" fill="#4a90c2" opacity=".6"/>`:'')+`<ellipse cx="${bx}" cy="${ty}" rx="${rx}" ry="${ry}" fill="${s.dang>=1?'#7fb8dc':'#e5e7eb'}" ${vien}/>`+chu(bx,ty+h*v+26,`miệng r = ${so(r,2)} dm, sâu ${so(h,2)} dm`,{c:11,w:400})}
+    else g+=chu(W*.74,H/2,'✂️ bấm để cắt và cuộn',{c:12,w:400});
+    return g+tr(W,'tấm nhôm bán kính 2 dm')+kq(W,s,`múc được ${so(s.y,3)} dm³`)};
+
+  /* ===== thung phi cuon tu hinh chu nhat noi tiep ton tron ban kinh 2 m (chon chieu cao) ===== */
+  SC.thungphi=(W,H,s)=>{let g=nen(W,H);const b=s.x,a=Math.sqrt(4-b*b),R1=Math.min(W*.2,(H-70)/2),u=R1,cx=20+R1,cy=H/2+6,len=cl((s.dang-.2)/.8);
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R1}" fill="#e5e7eb" ${vien}/>`+hcn(cx-a*u/2,cy-b*u/2,a*u,b*u,'#cfd6de',vien)+ln(cx-a*u/2,cy+b*u/2,cx+a*u/2,cy-b*u/2,'#999',1,'stroke-dasharray="3 3"')+chu(cx,cy+R1+16,`cắt ${so(a,2)} × ${so(b,2)} m`,{c:11,w:400});
+    const r=a/(2*Math.PI),v=Math.min((W*.34)/.7,(H-90)/2),bx=W*.72,by=H-40,rx=r*v*(.3+.7*len),ry=rx*.28,hh=b*v;
+    if(s.dang>.2)g+=`<path d="M${bx-rx} ${by-hh} L${bx-rx} ${by} A${rx} ${ry} 0 0 0 ${bx+rx} ${by} L${bx+rx} ${by-hh}" fill="#cfd6de" ${vien}/><ellipse cx="${bx}" cy="${by-hh}" rx="${rx}" ry="${ry}" fill="#e5e7eb" ${vien}/>`+chu(bx,by+ry+16,`bán kính ${so(r,2)} m, cao ${so(b,2)} m`,{c:11,w:400});
+    else g+=chu(W*.74,H/2,'✂️ bấm để cắt và cuộn',{c:12,w:400});
+    return g+tr(W,'tấm tôn tròn bán kính 1 m')+kq(W,s,`thùng chứa ${so(s.y,1)} lít`)};
+
+  /* ===== nep gap to giay 28 x 15: gap goc tren ben phai cham canh duoi (chon CQ) ===== */
+  SC.nepgap=(W,H,s)=>{let g=nen(W,H,'#d8cfc0');const y=s.x,a=Math.sqrt(15*y*y/(2*y-15)),d=15*y/a,u=Math.min((W-36)/28,(H-70)/15),x0=(W-28*u)/2,y0=40,X=v=>x0+v*u,Y=v=>y0+v*u,t=cl(s.dang);
+    const P=[X(28-a),Y(0)],Q=[X(28),Y(y)],C=[X(28),Y(0)],C1=[X(28-d),Y(15)],Ct=[C[0]+(C1[0]-C[0])*t,C[1]+(C1[1]-C[1])*t];
+    g+=dg([[X(0),Y(0)],P,Q,[X(28),Y(15)],[X(0),Y(15)]],'#fff',vien)+(t<1?dg([P,C,Q],'#fff',`opacity="${.5*(1-t)}" stroke="var(--ink)" stroke-dasharray="3 3"`):'');
+    if(t>0)g+=dg([P,Ct,Q],'#f6c35b',vien+' opacity=".9"');
+    g+=ln(P[0],P[1],Q[0],Q[1],'#c0392b',3)+chu(P[0],P[1]-6,'P',{c:11})+chu(Q[0]+10,Q[1]+4,'Q',{c:11})+chu(C[0]+10,C[1]-4,'C',{c:11});
+    return g+tr(W,`CQ = ${so(y,2)} cm · CP = ${so(a,2)} cm`)+kq(W,s,`nếp gấp PQ dài ${so(s.y,3)} cm`,H-10)};
+
+  /* ===== be ca hinh chop cut tu kinh vuong 4 dm, day 1 dm (chon canh mieng x) ===== */
+  SC.chopcut=(W,H,s)=>{let g=nen(W,H);const x=s.x,h=Math.sqrt((4-x)*(2+x))/2,L=Math.min(W*.4,H-60),u=L/4,x0=12,y0=36,K=(a,b)=>[x0+a*u,y0+b*u],mo=cl(1-s.dang/.3),len=cl((s.dang-.3)/.7);
+    g+=hcn(x0,y0,L,L,mo>0?'#f3d9d2':'var(--tint)',`stroke="var(--ink)" stroke-dasharray="3 3" opacity="${mo>0?.4+.6*mo:.5}"`);
+    const m=(4-x)/2;for(const q of [[K(1.5,1.5),K(2.5,1.5),K(4-m,0),K(m,0)],[K(2.5,1.5),K(2.5,2.5),K(4,4-m),K(4,m)],[K(2.5,2.5),K(1.5,2.5),K(m,4),K(4-m,4)],[K(1.5,2.5),K(1.5,1.5),K(0,m),K(0,4-m)]])g+=dg(q,'#bfe0f5',vien);
+    g+=dg([K(1.5,1.5),K(2.5,1.5),K(2.5,2.5),K(1.5,2.5)],'#7fb8dc',vien)+chu(x0+L/2,y0+L+15,`kính 4 dm · miệng x = ${so(x,2)} dm`,{c:11,w:400});
+    const v=Math.min((W*.4)/(4*1.5),(H-100)/(1.6+4*.35)),bx=W*.75,by=H-50,hh=h*v*len,pr=(a,b,z)=>[bx+a*v+b*v*.5,by-b*v*.35-z],sq=(c,z)=>[pr(-c/2,-c/2,z),pr(c/2,-c/2,z),pr(c/2,c/2,z),pr(-c/2,c/2,z)];
+    if(s.dang>.3){const B=sq(1,0),T=sq(x,hh);g+=dg(B,'#7fb8dc',vien);for(const [i,j] of [[3,2],[0,3],[1,2],[0,1]])g+=dg([B[i],B[j],T[j],T[i]],'#bfe0f5',vien+' opacity=".6"');g+=dg(T,s.dang>=1?'#4a90c2':'none',vien+' opacity=".5"')+(s.dang>=1?emo(bx,by-hh*.55,'🐠',18):'')+chu(bx,H-10,`bể cao ${so(h,2)} dm`,{c:11,w:400})}
+    else g+=chu(W*.76,H/2,'✂️ bấm để cắt và ghép',{c:12,w:400});
+    return g+kq(W,s,`bể chứa ${so(s.y,4)} dm³`)};
+
+  /* ===== hop khong nap gap tu bia vuong 12 cm, cat cac tam giac vuong can (chon x) ===== */
+  SC.hopxoay=(W,H,s)=>{let g=nen(W,H);const x=s.x,L=Math.min(W*.4,H-60),u=L/12,x0=12,y0=36,K=(a,b)=>[x0+a*u,y0+b*u],mo=cl(1-s.dang/.3),len=cl((s.dang-.3)/.7);
+    g+=hcn(x0,y0,L,L,mo>0?'#f3d9d2':'var(--tint)',`stroke="var(--ink)" stroke-dasharray="3 3" opacity="${mo>0?.4+.6*mo:.5}"`);
+    g+=dg([K(0,x),K(x,0),K(6,6-x),K(12-x,0),K(12,x),K(6+x,6),K(12,12-x),K(12-x,12),K(6,6+x),K(x,12),K(0,12-x),K(6-x,6)],'#f6d9a8',vien)+dg([K(6-x,6),K(6,6+x),K(6+x,6),K(6,6-x)],'#e0a526',vien+' stroke-dasharray="4 3"')+chu(x0+L/2,y0+L+15,`bìa 12 cm · x = ${so(x,2)} cm`,{c:11,w:400});
+    const c=x*Math.SQRT2,h=Math.SQRT2*(6-x),v=Math.min((W*.34)/(8.5*1.5),(H-90)/(8.5+3)),bx=W*.62,by=H-32;
+    if(s.dang>.3)g+=hop(bx,by,c*v,c*v,h*v*len,'#f6d9a8')+chu(bx+c*v*.75,H-10,`đáy ${so(c,2)} cm, cao ${so(h,2)} cm`,{c:11,w:400});
+    else g+=chu(W*.76,H/2,'✂️ bấm để cắt và gấp',{c:12,w:400});
+    return g+kq(W,s,`thể tích ${so(s.y,2)} cm³`)};
+
+  /* ===== lang tru tam giac gap tu tam kem vuong 30 cm (chon DF = CH = x) ===== */
+  SC.langtru3=(W,H,s)=>{let g=nen(W,H,'#dfeaf5');const x=s.x,b=30-2*x,u=Math.min((W-40)/31,(H-80)/15.5),cx=W/2,y0=H-36,phm=Math.acos(b/2/x),ph=(Math.PI-phm)*cl(s.dang),F=[cx-b*u/2,y0],Hh=[cx+b*u/2,y0],D=[F[0]-x*u*Math.cos(ph),y0-x*u*Math.sin(ph)],C=[Hh[0]+x*u*Math.cos(ph),y0-x*u*Math.sin(ph)];
+    g+=hcn(0,y0,W,36,'#c9c2b2');if(s.dang>=1)g+=dg([F,Hh,D],'#bfe0f5','opacity=".7"');
+    g+=`<path d="M${D[0]} ${D[1]} L${F[0]} ${F[1]} L${Hh[0]} ${Hh[1]} L${C[0]} ${C[1]}" fill="none" stroke="#6b7280" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>`+chu(F[0]-6,y0+16,'F',{c:11})+chu(Hh[0]+6,y0+16,'H',{c:11});
+    return g+tr(W,`gập hai bên, mỗi bên ${so(x,2)} cm · nhìn từ đầu lăng trụ`)+kq(W,s,`thể tích ${so(s.y,1)} cm³`,38)};
+})();
+
+/* ---------- MO HINH THUC TE: canh cua Bai 6 (on tap chuong I) ---------- */
+(()=>{
+  const SC=TNG._SC,so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const ln=(x1,y1,x2,y2,m='var(--ink)',w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${m}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+  const hcn=(x,y,w,h,m,x2='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${m}" ${x2}/>`;
+  const dg=(ps,m,x='')=>`<polygon points="${ps.map(p=>p[0]+' '+p[1]).join(' ')}" fill="${m}" ${x}/>`;
+  const kq=(W,s,t,y=20)=>s.dang>=1?chu(W-12,y,t,{a:'end',c:13,f:'var(--gold)'}):'';
+  const tr=(W,t,y=20)=>chu(12,y,t,{a:'start',c:12});
+  const vien='stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"';
+  const gio=h=>{const p=Math.round(h*60);return `${Math.floor(p/60)} giờ ${String(p%60).padStart(2,'0')}`};
+  const xh=(k,a,b)=>Math.abs(k)<1e-9?'':(k>0?'▲ '+a:'▼ '+b);
+
+  /* ===== tinh huong: nuoc song duc sau mua (tg) ===== */
+  SC.songduc=(W,H,s)=>{const p=cl((s.y-50)/150),ng=s.y>s.c.nguong;let g=nen(W,H,'#dfeef7');
+    const mau=`rgb(${Math.round(127+25*p)},${Math.round(184-78*p)},${Math.round(220-150*p)})`;
+    g+=hcn(0,H*.52,W,H*.48,mau,'rx="14"')+`<path d="M0 ${H*.52} q${W*.125} ${-8-4*Math.sin(s.pha*2)} ${W*.25} 0 t${W*.25} 0 t${W*.25} 0 t${W*.25} 0" fill="none" stroke="#fff" stroke-width="2" opacity=".6"/>`;
+    g+=emo(W*.2,H*.4,'🏭',40)+ln(W*.2+14,H*.48,W*.2+14,H*.7,ng?'#c0392b':'#2a6f9e',6)+chu(W*.2+34,H*.42,ng?'⛔ ngừng lấy nước':'✅ đang lấy nước',{a:'start',c:12,f:ng?'#c0392b':'#2e7d32'});
+    return g+tr(W,`sau ${so(s.t,1)} giờ`)+chu(W-12,20,`độ đục ${so(s.y,0)} NTU`,{a:'end',c:14})+chu(W-12,40,xh(s.k,'đang đục thêm','đang trong dần'),{a:'end',c:12,f:s.k>0?'var(--down)':'var(--up)'})};
+
+  /* ===== ho thuy dien: muc nuoc dang (tg), moc 8 gio sang ===== */
+  SC.hothuydien=(W,H,s)=>{let g=nen(W,H,'#dfeef7');const p=cl(s.y/s.hi),y0=H-20,top=44,yn=y0-(y0-top-14)*(.25+.7*p),dx=W*.56;
+    g+=hcn(0,yn,dx,y0-yn,'#4a90c2','opacity=".85"')+dg([[dx-6,top],[dx+14,top],[dx+40,y0],[dx-6,y0]],'#8d8d8d',vien)+hcn(0,y0,W,20,'#9cc27a');
+    g+=ln(dx+40,y0-6,W,y0-6,'#4a90c2',4)+emo(W*.82,y0-22,'🏘️',30)+ln(dx-6,top+14,dx-28,top+14,'#c0392b',2,'stroke-dasharray="4 3"');
+    return g+tr(W,gio(8+s.t))+chu(W-12,20,`nước dâng thêm ${so(s.y,0)} cm`,{a:'end',c:13})+chu(W-12,40,xh(s.k,'đang dâng','đang rút'),{a:'end',c:12,f:s.k>0?'var(--down)':'var(--up)'})};
+
+  /* ===== mot lit xang di duoc bao xa (chon toc do) ===== */
+  SC.motlit=(W,H,s)=>{let g=nen(W,H);const E=s.y,x0=30,L=W-70,y0=H*.62,t=cl(s.dang);
+    g+=hcn(0,y0,W,26,'#6b7280')+ln(0,y0+13,W,y0+13,'#fff',2,'stroke-dasharray="14 10"');
+    for(let k=0;k<=20;k+=5)g+=ln(x0+L*k/20,y0+26,x0+L*k/20,y0+34,'var(--ink)',1.5)+chu(x0+L*k/20,y0+48,k+' km',{c:10,w:400});
+    g+=emo(x0+L*E/20*t,y0-6,'🚗',30)+emo(26,40,'⛽',26)+chu(46,44,'1 lít',{a:'start',c:12});
+    return g+chu(W-12,20,`chạy đều ${so(s.x,0)} km/h`,{a:'end',c:12})+(s.dang>=1?chu(W-12,H-10,`1 lít xăng đi được ${so(E,2)} km`,{a:'end',c:13,f:'var(--gold)'}):'')};
+
+  /* ===== bang dien gia co phieu (tg) ===== */
+  SC.bangdien=(W,H,s)=>{let g=nen(W,H,'#1f2433');const f=s.f,c=s.c,n=Math.floor(s.t),lo=20,hi=120,X=d=>16+(W-32)*(d-c.a)/(c.b-c.a),Y=v=>H-22-(H-90)*(v-lo)/(hi-lo);let p='';
+    for(let d=c.a;d<=n;d++)p+=(p?' L':'M')+X(d)+' '+Y(f(d));
+    g+=`<path d="${p}" fill="none" stroke="#ffd166" stroke-width="2"/><circle cx="${X(s.t)}" cy="${Y(s.y)}" r="4" fill="#fff"/>`;
+    const len=s.k>=0;g+=chu(16,28,`ngày thứ ${n}`,{a:'start',c:12,f:'#cbd5e1'})+chu(W-16,34,`${so(s.y,1)}`,{a:'end',c:24,f:len?'#4ade80':'#f87171'})+chu(W-16,54,(len?'▲ đang lên':'▼ đang xuống')+' · nghìn đồng',{a:'end',c:11,f:len?'#4ade80':'#f87171'});
+    return g};
+
+  /* ===== nhin Trai Dat tu tau vu tru (chon do cao, nghin km) ===== */
+  SC.traidat=(W,H,s)=>{let g=nen(W,H,'#0f1424');const h=s.x,R=6.37,u=Math.min((W-50)/(2*R+20.5),(H-30)/(2*R+.6)),cx=18+R*u,cy=H/2+6,tx=cx+(R+h)*u,ph=Math.acos(R/(R+h)),t=cl(s.dang);
+    for(let i=0;i<26;i++)g+=`<circle cx="${(i*71)%W}" cy="${(i*37)%H}" r="1" fill="#fff" opacity=".5"/>`;
+    g+=`<circle cx="${cx}" cy="${cy}" r="${R*u}" fill="#2f6fb3"/>`+emo(cx-R*u*.2,cy,'🌍',R*u*1.2);
+    const a1=[cx+R*u*Math.cos(ph),cy-R*u*Math.sin(ph)],a2=[cx+R*u*Math.cos(ph),cy+R*u*Math.sin(ph)];
+    g+=`<path d="M${a1[0]} ${a1[1]} A${R*u} ${R*u} 0 0 1 ${a2[0]} ${a2[1]}" fill="none" stroke="#ffd166" stroke-width="${5*t+1}"/>`+ln(tx,cy,tx+(a1[0]-tx)*t,cy+(a1[1]-cy)*t,'#ffd166',1.5)+ln(tx,cy,tx+(a2[0]-tx)*t,cy+(a2[1]-cy)*t,'#ffd166',1.5)+emo(tx,cy,'🛰️',20);
+    return g+chu(W-12,20,`độ cao ${so(h*1000,0)} km`,{a:'end',c:12,f:'#fff'})+(s.dang>=1?chu(W-12,H-10,`nhìn thấy ${so(s.y,2)} % bề mặt`,{a:'end',c:13,f:'#ffd166'}):'')};
+
+  /* ===== thu - chi - loi nhuan (chon san luong); c.thu, c.chi la bieu thuc JS theo x ===== */
+  SC.thuchi=(W,H,s)=>{const c=s.c;let g=nen(W,H);const T=new Function('x','return '+c.thu)(s.x),C=new Function('x','return '+c.chi)(s.x),M=c.tren,bx=W*.36,bw=W*.56,t=cl(s.dang);
+    g+=emo(W*.16,H*.42,c.icon||'🏭',50)+chu(W*.16,H*.42+44,`${so(s.x,0)} ${c.xdv||''}`,{c:13});
+    g+=chu(bx,52,c.tthu||'doanh thu',{a:'start',c:11,w:400})+hcn(bx,58,bw*cl(T/M)*t,16,'#7fbf6a',vien)+chu(bx+bw,52,so(T,0),{a:'end',c:11})+chu(bx,98,c.tchi||'chi phí',{a:'start',c:11,w:400})+hcn(bx,104,bw*cl(C/M)*t,16,'#e9967a',vien)+chu(bx+bw,98,so(C,0),{a:'end',c:11});
+    return g+tr(W,c.ghichu||'')+kq(W,s,`lợi nhuận ${so(s.y,0)} ${c.ydv||''}`,H-10)};
+
+  /* ===== huy hieu chu thap noi tiep duong tron ban kinh 1 dm (chon goc, do) ===== */
+  SC.chuthap=(W,H,s)=>{let g=nen(W,H);const al=s.x*Math.PI/180,r=Math.min(W*.3,(H-50)/2),cx=W*.36,cy=H/2+8,a=r*Math.cos(al),b=r*Math.sin(al);
+    g+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="#fff" ${vien}/>`+hcn(cx-a,cy-b,2*a,2*b,'#c0392b',`opacity="${.55+.35*cl(s.dang)}"`)+hcn(cx-b,cy-a,2*b,2*a,'#c0392b',`opacity="${.55+.35*cl(s.dang)}"`);
+    g+=ln(cx-a,cy-b,cx+a,cy+b,'#fff',1,'stroke-dasharray="3 3"')+ln(cx-a,cy+b,cx+a,cy-b,'#fff',1,'stroke-dasharray="3 3"');
+    const tx=W*.7;g+=chu(tx,H*.4,`mỗi hình chữ nhật`,{a:'start',c:11,w:400})+chu(tx,H*.4+18,`${so(2*Math.cos(al),2)} × ${so(2*Math.sin(al),2)} dm`,{a:'start',c:12});
+    return g+tr(W,`góc giữa hai đường chéo: ${so(2*s.x,0)}°`)+kq(W,s,`diện tích ${so(s.y,3)} dm²`,H-10)};
+
+  /* ===== khoi pha le hinh chop deu, dien tich toan phan 100 cm² (chon canh day) ===== */
+  SC.phale=(W,H,s)=>{let g=nen(W,H,'#1f2433');const a=s.x,h=Math.sqrt(2500/(a*a)-50),u=Math.min((W*.46)/(a*1.5),(H-78)/(h+a*.35),18),bx=W*.3-a*u*.75,by=H-30,dx=a*u*.5,dy=-a*u*.35,B=[[bx,by],[bx+a*u,by],[bx+a*u+dx,by+dy],[bx+dx,by+dy]],S=[bx+(a*u+dx)/2,by+dy/2-h*u*(.3+.7*Math.max(cl(s.dang),.0001))];
+    const v2='stroke="#e0f2fe" stroke-width="1.2" stroke-linejoin="round"';g+=dg(B,'#7dd3fc',v2+' opacity=".5"');for(const [i,j] of [[3,2],[0,3],[1,2],[0,1]])g+=dg([B[i],B[j],S],'#bae6fd',v2+' opacity=".45"');
+    const tx=W*.62;g+=chu(tx,H*.4,`cạnh đáy ${so(a,2)} cm`,{a:'start',c:12,f:'#fff'})+chu(tx,H*.4+20,`chiều cao ${so(h,2)} cm`,{a:'start',c:12,f:'#fff'})+chu(tx,H*.4+40,'toàn phần: 100 cm²',{a:'start',c:11,w:400,f:'#cbd5e1'});
+    return g+(s.dang>=1?chu(W-12,H-10,`thể tích ${so(s.y,2)} cm³`,{a:'end',c:13,f:'#ffd166'}):'')};
+
+  /* ===== thanh OP tua len dia tron lan ra xa (tg): OQ = 1,25 + 1,5t ===== */
+  SC.thandia=(W,H,s)=>{let g=nen(W,H);const x=1.25+1.5*s.t,th=s.y,u=Math.min((W-40)/7.4,(H-70)/3.2),x0=22,y0=H-30,L=Math.min(6.6,x+2.4);
+    g+=hcn(0,y0,W,30,'#c9c2b2')+`<circle cx="${x0+x*u}" cy="${y0-u}" r="${u}" fill="#ffe08a" ${vien}/>`+ln(x0+x*u,y0-u,x0+x*u+u*.9*Math.cos(s.pha*3),y0-u+u*.9*Math.sin(s.pha*3),'#b8860b',2);
+    g+=ln(x0,y0,x0+L*u*Math.cos(th),y0-L*u*Math.sin(th),'#8a5a2b',5)+`<circle cx="${x0}" cy="${y0}" r="5" fill="var(--ink)"/>`+chu(x0-8,y0+16,'O',{c:11})+chu(x0+x*u,y0+16,'Q',{c:11})+`<path d="M${x0+26} ${y0} A26 26 0 0 0 ${x0+26*Math.cos(th)} ${y0-26*Math.sin(th)}" fill="none" stroke="#c0392b" stroke-width="2"/>`+chu(x0+40,y0-8,'θ',{c:12,f:'#c0392b'});
+    return g+tr(W,`OQ = ${so(x,2)} m`)+chu(W-12,20,`θ = ${so(th,3)} rad (≈ ${so(th*180/Math.PI,0)}°)`,{a:'end',c:12})};
+
+  /* ===== nem bong thang dung (tg) ===== */
+  SC.nembong=(W,H,s)=>{let g=nen(W,H,'#dfeef7');const u=(H-56)/34,y0=H-22,bx=W*.42,by=y0-s.y*u;g+=hcn(0,y0,W,22,'#9cc27a');
+    for(let k=0;k<=30;k+=10)g+=ln(bx-70,y0-k*u,bx-62,y0-k*u,'var(--ink)',1.5)+chu(bx-76,y0-k*u+4,k+' m',{a:'end',c:10,w:400});
+    g+=ln(bx-66,y0,bx-66,y0-33*u,'var(--ink)',1.5)+emo(bx-28,y0-16,'🧍',30)+emo(bx,by-9,'⚽',18);
+    const m=cl(Math.abs(s.k)/25)*34;if(m>2)g+=ln(bx+22,by-9,bx+22,by-9-(s.k>0?m:-m),s.k>0?'var(--up)':'var(--down)',3);
+    return g+tr(W,`giây thứ ${so(s.t,2)}`)+chu(W-12,20,`độ cao ${so(Math.max(0,s.y),2)} m`,{a:'end',c:13})+chu(W-12,40,s.k>0?'▲ đang lên':'▼ đang xuống',{a:'end',c:12,f:s.k>0?'var(--up)':'var(--down)'})};
+})();
+
+/* ---------- MO HINH THUC TE: canh cua cac cum cau hoi theo huong PISA ---------- */
+(()=>{
+  const SC=TNG._SC,so=(v,n=2)=>soVN(v,n);
+  const emo=(x,y,e,s)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central">${e}</text>`;
+  const chu=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-size="${o.c||13}" font-weight="${o.w||700}" text-anchor="${o.a||'middle'}" fill="${o.f||'var(--ink)'}">${t}</text>`;
+  const nen=(W,H,m)=>`<rect width="${W}" height="${H}" rx="14" fill="${m||'var(--tint)'}"/>`;
+  const cl=(t,a=0,b=1)=>Math.max(a,Math.min(b,t));
+  const ln=(x1,y1,x2,y2,m='var(--ink)',w=2,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${m}" stroke-width="${w}" stroke-linecap="round" ${x}/>`;
+  const hcn=(x,y,w,h,m,x2='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" fill="${m}" ${x2}/>`;
+  const dg=(ps,m,x='')=>`<polygon points="${ps.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="${m}" ${x}/>`;
+  const kq=(W,s,t,y=20)=>s.dang>=1?chu(W-12,y,t,{a:'end',c:13,f:'var(--gold)'}):'';
+  const tr=(W,t,y=20)=>chu(12,y,t,{a:'start',c:12});
+  const vien='stroke="var(--ink)" stroke-width="1.5" stroke-linejoin="round"';
+
+  /* Bai 2: ruong lua -- bon dam roi gat */
+  SC.ruonglua=(W,H,s)=>{const t=cl(s.dang),y0=H-30,n=11;let g=nen(W,H,'#e3f0f7')+hcn(0,y0,W,30,'#a98458','rx="0"');
+    const cao=(H-110)*(.42+.58*(s.y-4)/2*t),lop=cl((s.x-100)/60)*t;
+    for(let i=0;i<n;i++){const cx=W*.07+i*(W*.86/(n-1)),goc=lop*(20+(i%3)*9)*(i%2?1:-1);
+      g+=`<g transform="rotate(${goc.toFixed(1)} ${cx.toFixed(1)} ${y0})">`+ln(cx,y0,cx,y0-cao,'#5c9440',3)+emo(cx,y0-cao-8,'🌾',16+cao*.16)+'</g>'}
+    const bao=Math.round(s.x/20);for(let i=0;i<bao;i++)g+=`<rect x="${12+i*18}" y="30" width="14" height="17" rx="3" fill="#f6f2e4" ${vien}/>`+chu(19+i*18,43,'N',{c:9});
+    g+=tr(W,`bón ${so(s.x,0)} kg đạm/ha`)+kq(W,s,`năng suất ${so(s.y,2)} tấn/ha`);
+    if(t>=1&&s.x>120)g+=chu(W/2,H-10,'thừa đạm: lúa lốp, dễ đổ',{c:12,f:'#fff'});
+    else if(t<1)g+=chu(W/2,H-10,'bấm nút để bón đạm và chờ ngày gặt',{c:12,f:'#fff',w:400});
+    return g};
+
+  /* Bai 3: bang diem -- keo diem trung binh */
+  SC.bangdiem=(W,H,s)=>{let g=nen(W,H);const t=cl(s.dang),n=Math.round(s.x),hien=Math.round(n*t),cot=13,o=(W-24)/cot,cu=[6,7,7,8,7];
+    const the=(i,v,m)=>{const x=12+(i%cot)*o,y=32+Math.floor(i/cot)*21;return `<rect x="${(x+1).toFixed(1)}" y="${y}" width="${(o-3).toFixed(1)}" height="17" rx="4" fill="${m}" ${vien}/>`+chu(x+o/2-.5,y+13,v,{c:11})};
+    cu.forEach((v,i)=>g+=the(i,v,'#d9d4c7'));for(let i=0;i<hien;i++)g+=the(5+i,9,'#bfe3b4');
+    const tb=(35+9*hien)/(5+hien),x0=26,x1=W-26,yb=H-36,X=v=>x0+(x1-x0)*(v-7)/2;
+    g+=hcn(x0,yb,x1-x0,10,'#fff',vien)+hcn(x0,yb,X(tb)-x0,10,'#7fbf6a');
+    [7,7.5,8,8.5,9].forEach(v=>g+=ln(X(v),yb-3,X(v),yb+13,'var(--ink)',1.5)+chu(X(v),yb+26,so(v,1),{c:10,w:400}));
+    g+=`<circle cx="${X(tb).toFixed(1)}" cy="${yb+5}" r="6" fill="#c9973f" ${vien}/>`;
+    return g+tr(W,`${5+hien} đề: 5 đề cũ và ${hien} đề 9 điểm`)+chu(W-12,20,`trung bình ${so(tb,2)}`,{a:'end',c:13,f:'var(--gold)'})};
+
+  /* Bai 4: ba binh hoa cung cao, cung dung tich, voi chay deu */
+  const BINH=[{n:'A',h:x=>4*x,d:x=>4},{n:'B',h:x=>x**3/6-1.5*x*x+7*x,d:x=>.5*(x-3)**2+2.5},{n:'C',h:x=>4.75*x-((x-3)**3+27)/12,d:x=>4.75-.25*(x-3)**2}];
+  SC.babinh=(W,H,s)=>{let g=nen(W,H,'#eef4f8');const y0=H-30,u=(H-78)/24,ru=Math.min(u,(W/3-18)/10.4);
+    BINH.forEach((b,j)=>{const cx=W*(j+.5)/3,P=T=>{const a=[],c2=[];for(let i=0;i<=24;i++){const x=T*i/24,r=Math.sqrt(62.5/b.d(x))*ru,y=y0-b.h(x)*u;a.push([cx-r,y]);c2.unshift([cx+r,y])}return a.concat(c2)};
+      g+=dg(P(6),'#ffffff','opacity=".8"');
+      if(s.t>0)g+=dg(P(s.t),'#7ec3ea');
+      if(s.t>0&&s.t<6)g+=ln(cx,34,cx,y0-b.h(s.t)*u,'#7ec3ea',3,'opacity=".85"');
+      g+=dg(P(6),'none',vien)+emo(cx,26,'🚰',17)+chu(cx,y0+18,`Bình ${b.n}: ${so(b.h(s.t),1)} cm`,{c:11})});
+    return g+tr(W,`giây thứ ${so(s.t,1)}`,16)};
+
+  /* Bai 6: rung keo lon dan theo tuoi */
+  SC.rungkeo=(W,H,s)=>{let g=nen(W,H,'#e6f1f8');const y0=H-40,p=cl(s.y/216);g+=hcn(0,y0,W,40,'#9cc27a');
+    for(let i=0;i<9;i++){const cx=W*.07+i*(W*.86/8),cao=4+(H-104)*Math.cbrt(p)*(.86+((i*7)%5)*.035);
+      if(s.t<=0){g+=emo(cx,y0-5,'🌱',12);continue}
+      g+=ln(cx,y0,cx,y0-cao*.5,'#8a6240',1.5+3.5*p)+emo(cx,y0-cao*.62,'🌳',9+cao*.5)}
+    const go=Math.floor(s.y/12),buoc=(W-150)/18;for(let i=0;i<go;i++)g+=`<circle cx="${(18+i*buoc).toFixed(1)}" cy="${H-12}" r="5.5" fill="#c99a62" ${vien}/>`;
+    g+=chu(W-10,H-8,'mỗi khúc gỗ: 12 m³/ha',{a:'end',c:10,w:400});
+    return g+tr(W,`rừng ${so(s.t,1)} tuổi`)+chu(W-12,20,`trữ lượng ${so(s.y,1)} m³/ha`,{a:'end',c:13})};
+})();
+
+/* ---------- cac loai mo hinh ---------- */
+const sua=e=>e.replace(/(^|[^\w)])-\s*x\*\*(\d+)/g,'$1-(x**$2)');
+function moHinh(el,s,an){
+  // an = true: bai tap -> chua to mau tang/giam (tranh lo dap an), co nut bat
+  const f=new Function('x','return '+sua(s.f));
+  const h=(s.b-s.a)*1e-5,d=x=>(f(x+h)-f(x-h))/(2*h),dd=x=>(d(x+h)-d(x-h))/(2*h);
+  const so=(...a)=>'<div class="so">'+a.map(([k,v,id])=>`<div><span>${k}</span><b id="${id}">${v}</b></div>`).join('')+'</div>';
+  const chu=`<div class="chu"><span><i style="background:var(--up)"></i>đang tăng</span><span><i style="background:var(--down)"></i>đang giảm</span><span><i style="background:#c9973f"></i>điểm em kéo</span></div>`;
+  let an_=!!an;const nutTo=an?`<button class="nut" id="to">${s.tcn!=null||s.tcx?'Hiện tiệm cận, tô màu':'Tô màu tăng, giảm'}</button>`:'';
+  const giothuc=t=>{const p=Math.round((s.moc+t)*60);return Math.floor(p/60)+' giờ '+String(p%60).padStart(2,'0')};
+  if(s.loai==='ham'){
+    el.innerHTML=`<p class="goi">${s.canh&&!s.tn?'Bấm “▶ Chạy” hoặc kéo thanh trượt: hình phía trên thay đổi đúng theo công thức, đồ thị bên dưới đi cùng. ':''}Kéo chấm vàng dọc đồ thị (hoặc kéo thanh trượt) và xem dấu của đạo hàm. ${an?'Làm xong bài, bấm “Tô màu tăng, giảm” để kiểm tra.':'Đoạn xanh: '+esc(s.y)+' tăng; đoạn đỏ: '+esc(s.y)+' giảm; chấm vàng đậm là điểm đạo hàm đổi dấu.'}</p>
+    ${s.canh&&!s.tn?'<div class="canh" id="cv"></div>':''}<div class="fig" id="hf"></div>${chu}${so([s.x,'',"sx"],[s.y,'','sy'],[`${s.y.replace(/\(.*\)/,'')}'(${s.x})`,'','sd'],['Lúc này','','st'])}${s.moc!=null?so(['Giờ trong ngày','','sg']):''}
+    <div class="dk"><label for="tr">${esc(s.x)}</label><input id="tr" type="range" min="${s.a}" max="${s.b}" step="${(s.b-s.a)/500}" value="${s.a+(s.b-s.a)*.3}">${s.canh&&!s.tn?'<button class="nut dam" id="chay">▶ Chạy</button>':''}${nutTo}</div>`;
+    const tr=el.querySelector('#tr');
+    let veC=()=>{};
+    if(s.canh&&!s.tn){const cv=el.querySelector('#cv'),csvg=document.createElementNS('http://www.w3.org/2000/svg','svg');cv.appendChild(csvg);
+      const ys=[];for(let i=0;i<=300;i++){const v=f(s.a+(s.b-s.a)*i/300);if(isFinite(v))ys.push(v)}const LO=Math.min(...ys),HI=Math.max(...ys);
+      let last=null,vet=[],pha=0;
+      veC=(x,y,k)=>{last=[x,y,k];const W=csvg.clientWidth,H=csvg.clientHeight;if(W<60)return;
+        try{csvg.innerHTML=CANH[s.canh.k](s.canh,{x,y,k,lo:LO,hi:HI,a:s.a,b:s.b,W,H,f,vet,pha})}catch(e){csvg.innerHTML=''}};
+      new ResizeObserver(()=>last&&veC(...last)).observe(csvg);
+      let hen=null;const nc=el.querySelector('#chay');
+      nc.addEventListener('click',()=>{if(hen){cancelAnimationFrame(hen);hen=null;nc.textContent='▶ Chạy';return}
+        let t=+tr.value>=s.b-(s.b-s.a)*1e-3?s.a:+tr.value;vet=[];nc.textContent='⏸ Dừng';let t0=null;const T=7000*(1-(t-s.a)/(s.b-s.a));
+        const b=now=>{if(t0===null)t0=now;const u=Math.min(1,(now-t0)/Math.max(T,1)),tt=t+(s.b-t)*u;pha=(now/1000)%100;vet.push(f(tt));if(vet.length>40)vet.shift();tr.value=tt;G.dat(tt);if(u<1)hen=requestAnimationFrame(b);else{hen=null;nc.textContent='▶ Chạy'}};hen=requestAnimationFrame(b)});
+      tr.addEventListener('input',()=>{vet=[]});
+    }
+    const G=veHam(el.querySelector('#hf'),{f,a:s.a,b:s.b,x:s.x,y:s.y,xd:s.xd,yd:s.yd,vung:s.vung,y0:s.goc,tcn:s.tcn,tcx:s.tcx,diem:tim0(d,s.a,s.b),an:()=>an_,
+      bao:(x,y,k)=>{veC(x,y,k);el.querySelector('#sx').textContent=soVN(x);el.querySelector('#sy').textContent=soVN(y);el.querySelector('#sd').textContent=s.kdh?'em tự tính':soVN(k);
+        if(s.moc!=null)el.querySelector('#sg').textContent=giothuc(x);
+        const t=el.querySelector('#st');t.className='trang '+(k>0?'tang':'giam');t.textContent=Math.abs(k)<1e-6*Math.max(1,Math.abs(y))?'đứng (đạo hàm = 0)':k>0?'đang tăng':'đang giảm'},
+      dat:x=>tr.value=x});
+    tr.addEventListener('input',()=>G.dat(+tr.value));el._dat=x=>{tr.value=x;G.dat(x)};
+    const nt=el.querySelector('#to');if(nt)nt.addEventListener('click',()=>{an_=!an_;nt.textContent=an_?(s.tcn!=null||s.tcx?'Hiện tiệm cận, tô màu':'Tô màu tăng, giảm'):'Ẩn lại';G.ve()});
+  }
+  if(s.loai==='roirac'){
+    el.innerHTML=`<p class="goi">Mỗi cột là một ngày. Cột xanh: ngày đó hơn ngày liền trước; cột đỏ: không hơn. Chạm hoặc kéo ngón tay qua các cột để xem từng ngày.</p>
+    ${s.canh&&!s.tn?'<div class="canh" id="cv"></div>':''}<div class="fig" id="hf" style="touch-action:none"></div>${so(['Ngày','','sx'],[s.y,'','sy'],['So với ngày liền trước','','sd'],['Số ngày xanh','bấm “Xem đáp án”','sn'])}
+    <div class="dk"><label for="tr">Ngày</label><input id="tr" type="range" min="${s.a}" max="${s.b}" step="1" value="${s.a+1}"></div>`;
+    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');el.querySelector('#hf').appendChild(svg);const tr=el.querySelector('#tr');
+    const n=[];for(let x=s.a;x<=s.b;x++)n.push(x);const v=n.map(f);let xan=0;n.forEach((x,i)=>{if(i>0&&v[i]>v[i-1])xan++});
+    const ve=()=>{const W=svg.clientWidth,H=svg.clientHeight,m={l:46,r:8,t:22,b:28};if(W<80)return;const hi=Math.max(...v)*1.08,lo=Math.min(0,Math.min(...v));
+      const bw=(W-m.l-m.r)/n.length,sy=y=>m.t+(hi-y)/(hi-lo)*(H-m.t-m.b);let g=`<text x="${m.l+4}" y="14" font-size="12" fill="var(--soft)">${esc(s.y)} (${esc(s.yd||'')})</text>`;const X=+tr.value;
+      n.forEach((x,i)=>{const up=i>0&&v[i]>v[i-1];g+=`<rect x="${m.l+i*bw+1}" y="${sy(v[i])}" width="${Math.max(1,bw-2)}" height="${sy(lo)-sy(v[i])}" rx="2" fill="var(--${i===0?'soft':up?'up':'down'})" opacity="${x===X?1:.55}"/>`;
+        if(W>520||x%5===0||x===1)g+=`<text x="${m.l+i*bw+bw/2}" y="${H-10}" font-size="11" text-anchor="middle" fill="var(--soft)">${x}</text>`});
+      g+=`<text x="${m.l-6}" y="${sy(hi/1.08)+4}" font-size="12" text-anchor="end" fill="var(--soft)">${soVN(hi/1.08,0)}</text><line x1="${m.l}" x2="${W-m.r}" y1="${sy(lo)}" y2="${sy(lo)}" stroke="var(--soft)"/>`;
+      svg.innerHTML=g;const i=X-s.a;el.querySelector('#sx').textContent=X;el.querySelector('#sy').textContent=soVN(v[i]);
+      if(s.canh&&!s.tn){const cv=el.querySelector('#cv');let cs=cv.firstChild;if(!cs){cs=document.createElementNS('http://www.w3.org/2000/svg','svg');cv.appendChild(cs)}
+        cs.innerHTML=CANH[s.canh.k](s.canh,{x:X,y:v[i],k:i>0?v[i]-v[i-1]:0,lo:Math.min(...v),hi:Math.max(...v),a:s.a,b:s.b,W:cs.clientWidth||360,H:cs.clientHeight||190,f})}
+      const dv=i>0?v[i]-v[i-1]:NaN;const t=el.querySelector('#sd');t.className='trang '+(dv>0?'tang':'giam');t.textContent=i>0?(dv>0?'+':'')+soVN(dv):'không có ngày liền trước'};
+    const chon=e=>{const r=svg.getBoundingClientRect();const i=Math.floor((e.clientX-r.left-46)/((r.width-54)/n.length));tr.value=Math.max(s.a,Math.min(s.b,s.a+i));ve()};
+    let keo=false;svg.addEventListener('pointerdown',e=>{keo=true;svg.setPointerCapture(e.pointerId);chon(e)});svg.addEventListener('pointermove',e=>{if(keo)chon(e)});
+    svg.addEventListener('pointerup',()=>keo=false);svg.addEventListener('pointercancel',()=>keo=false);
+    tr.addEventListener('input',ve);new ResizeObserver(ve).observe(svg);el._dat=x=>{tr.value=Math.round(x);ve()};
+    document.addEventListener('hienda',()=>{el.querySelector('#sn').textContent=xan},{once:true});
+  }
+  if(s.loai==='chuyendong'){
+    const ten=s.doc?'lên trên':'sang phải',ten2=s.doc?'xuống dưới':'sang trái';
+    el.innerHTML=`<p class="goi">Bấm “Chạy” hoặc kéo thanh thời gian. Chấm vàng là vật trên trục${s.doc?' thẳng đứng, chiều dương hướng lên':''}; mũi tên chỉ hướng vật đang đi. Đồ thị bên dưới là toạ độ ${esc(s.y)}: đoạn xanh vật đi ${ten}, đoạn đỏ vật đi ${ten2}.</p>
+    <div class="fig" id="truc" style="aspect-ratio:auto;height:${s.doc?200:96}px;min-height:${s.doc?200:96}px"></div>
+    <div class="fig" id="hf"></div>${so(['t (giây)','','sx'],[s.y+' (m)','','sy'],['Vận tốc v (m/s)','','sv'],['Gia tốc a (m/s²)','','sa'])}
+    <div class="dk"><button class="nut dam" id="chay">Chạy</button><label for="tr">t</label><input id="tr" type="range" min="${s.a}" max="${s.b}" step="${(s.b-s.a)/400}" value="${s.a}"></div>`;
+    const tr=el.querySelector('#tr'),tsvg=document.createElementNS('http://www.w3.org/2000/svg','svg');el.querySelector('#truc').appendChild(tsvg);
+    const ys=[];for(let i=0;i<=400;i++)ys.push(f(s.a+(s.b-s.a)*i/400));let lo=Math.min(...ys),hi=Math.max(...ys);if(s.goc){lo=Math.min(lo,0);hi=Math.max(hi,0)}const pd=(hi-lo)*.08||1;lo-=pd;hi+=pd;
+    let vet=[];
+    const veTruc=t=>{const W=tsvg.clientWidth,H=tsvg.clientHeight;if(W<40)return;const x=f(t),v=d(t);let g='';
+      const P=s.doc?(u=>({X:W/2,Y:H-14-(u-lo)/(hi-lo)*(H-28)})):(u=>({X:20+(u-lo)/(hi-lo)*(W-40),Y:H/2}));
+      if(s.doc)g+=`<line x1="${W/2}" x2="${W/2}" y1="${H-6}" y2="8" stroke="var(--soft)" stroke-width="1.5"/><path d="M${W/2} 6 l-5 8 h10z" fill="var(--soft)"/>`;
+      else g+=`<line x1="12" x2="${W-8}" y1="${H/2}" y2="${H/2}" stroke="var(--soft)" stroke-width="1.5"/><path d="M${W-8} ${H/2} l-8 -5 v10z" fill="var(--soft)"/>`;
+      if(lo<0&&hi>0){const o=P(0);g+=s.doc?`<line x1="${o.X-7}" x2="${o.X+7}" y1="${o.Y}" y2="${o.Y}" stroke="var(--ink)" stroke-width="2"/><text x="${o.X+12}" y="${o.Y+4}" font-size="12" fill="var(--ink)">O</text>`:`<line x1="${o.X}" x2="${o.X}" y1="${H/2-7}" y2="${H/2+7}" stroke="var(--ink)" stroke-width="2"/><text x="${o.X}" y="${H/2+24}" font-size="12" text-anchor="middle" fill="var(--ink)">O</text>`}
+      vet.forEach((p,i)=>{const q=P(p);g+=`<circle cx="${q.X}" cy="${q.Y}" r="2.5" fill="#c9973f" opacity="${.15+.6*i/vet.length}"/>`});
+      const q=P(x),dir=Math.abs(v)<1e-9?0:Math.sign(v),c=`var(--${dir>0?'up':'down'})`;
+      if(dir){if(s.doc)g+=`<path d="M${q.X+26} ${q.Y} v${-dir*30}" stroke="${c}" stroke-width="3"/><path d="M${q.X+26} ${q.Y-dir*36} l-6 ${dir*9} h12z" fill="${c}"/>`;
+        else g+=`<path d="M${q.X} ${H/2-24} h${dir*34}" stroke="${c}" stroke-width="3"/><path d="M${q.X+dir*40} ${H/2-24} l${-dir*9} -6 v12z" fill="${c}"/>`}
+      g+=`<circle cx="${q.X}" cy="${q.Y}" r="10" fill="#c9973f" stroke="#fff" stroke-width="2"/>`;tsvg.innerHTML=g};
+    const G=veHam(el.querySelector('#hf'),{f,a:s.a,b:s.b,x:'t',y:s.y,xd:'giây',yd:'m',x0:s.a,y0:s.goc,diem:tim0(d,s.a,s.b),
+      bao:(t,y,k)=>{el.querySelector('#sx').textContent=soVN(t,2);el.querySelector('#sy').textContent=soVN(y);const sv=el.querySelector('#sv');sv.textContent=soVN(k);sv.className='trang '+(k>0?'tang':'giam');el.querySelector('#sa').textContent=soVN(dd(t));veTruc(t)},
+      dat:t=>{tr.value=t;vet=[]}});
+    new ResizeObserver(()=>veTruc(+tr.value)).observe(tsvg);
+    tr.addEventListener('input',()=>{vet=[];G.dat(+tr.value)});el._dat=x=>{tr.value=x;vet=[];G.dat(x)};
+    let hen=null;const nut=el.querySelector('#chay');
+    nut.addEventListener('click',()=>{if(hen){cancelAnimationFrame(hen);hen=null;nut.textContent='Chạy';return}
+      let t=+tr.value>=s.b?s.a:+tr.value;vet=[];nut.textContent='Dừng';let t0=null;const T=6000*(1-(t-s.a)/(s.b-s.a));
+      const b=now=>{if(t0===null)t0=now;const u=Math.min(1,(now-t0)/Math.max(T,1)),tt=t+(s.b-t)*u;vet.push(f(tt));if(vet.length>60)vet.shift();tr.value=tt;G.dat(tt);if(u<1)hen=requestAnimationFrame(b);else{hen=null;nut.textContent='Chạy'}};hen=requestAnimationFrame(b)});
+  }
+  if(s.loai==='thamso'){
+    const F=new Function('x','p','return '+sua(s.f));let P=s.p0,G=null;
+    el.innerHTML=`<p class="goi">Kéo thanh ${esc(s.p)} để đổi tham số. Vùng vàng là đoạn [${s.kiem.join('; ')}] cần ${esc(s.y)} tăng: nếu trong vùng vàng có đoạn đỏ thì chưa đạt. Kéo chấm vàng để xem ${esc(s.y)} và đạo hàm tại từng điểm.</p>
+    <div class="fig" id="hf"></div>${chu}${so([s.p,'',"sp"],[s.x,'','sx'],[`${s.y.replace(/\(.*\)/,'')}'(${s.x})`,'','sd'],[`${s.y.replace(/\(.*\)/,'')}'(${s.kiem[1]})`,'','sk'],['Kết luận','','st'])}
+    <div class="dk"><label for="tp">${esc(s.p)}</label><input id="tp" type="range" min="${s.pa}" max="${s.pb}" step="${s.pbuoc}" value="${s.p0}"></div>`;
+    const box=el.querySelector('#hf');
+    const lam=()=>{if(G)G.bo();box.innerHTML='';const g=x=>F(x,P);const hh=(s.b-s.a)*1e-5,dg=x=>(g(x+hh)-g(x-hh))/(2*hh);const k=dg(s.kiem[1]);
+      G=veHam(box,{f:g,a:s.a,b:s.b,x:s.x,y:s.y,xd:s.xd,yd:s.yd,kiem:s.kiem,x0:s.kiem[1],diem:tim0(dg,s.a,s.b),
+        bao:(x,y,kk)=>{el.querySelector('#sx').textContent=soVN(x,2);el.querySelector('#sd').textContent=soVN(kk)}});
+      el.querySelector('#sp').textContent=P;el.querySelector('#sk').textContent=soVN(k);const t=el.querySelector('#st');t.className='trang '+(k>=0?'tang':'giam');t.textContent=k>=0?'tăng trên cả đoạn':'chưa tăng hết đoạn'};
+    el.querySelector('#tp').addEventListener('input',e=>{P=+e.target.value;lam()});lam();
+  }
+}
+
+/* ---------- trang ---------- */
+const LOAI={tn:'Trắc nghiệm nhiều phương án',ds:'Trắc nghiệm đúng sai',tln:'Trả lời ngắn',tl:'Tự luận',vd:'Ví dụ',lt:'Luyện tập',th:'Tình huống'};
+function trangChu(){
+  Promise.all(BAI.map(bai)).then(L=>{
+    let h=`<h1>Lời giải từng bước và mô hình thực tế</h1><p>Quét mã QR bên cạnh mỗi câu trong sách để mở thẳng câu đó. Hoặc chọn câu bên dưới.</p><div class="ds">`;
+    for(const B of L){h+=`<h3>Bài ${B.bai}. ${esc(B.ten)}</h3>`;let dg=0;
+      for(const q of B.cau){if(q.dang!==dg){dg=q.dang;h+=`<p style="margin:10px 0 0;font-weight:700">${esc(B.dang[dg])}</p>`}
+        h+=`<a href="#${q.id}"><b>${esc(q.nhan)}</b><span>${esc(q.tom)}</span></a>`}}
+    app.innerHTML=h+'</div>';});
+}
+async function trangCau(id){
+  const B=await bai(id.split('-')[0]);const i=B.cau.findIndex(q=>q.id===id);if(i<0){trangChu();return}const q=B.cau[i];
+  const lc=q.lc.length?`<ul class="lc">${q.lc.map((c,j)=>`<li data-d="${c.d?1:0}"><span class="k">${q.vai==='ds'?String.fromCharCode(97+j)+')':String.fromCharCode(65+j)+'.'}</span><span>${c.h}</span><span class="kq"></span></li>`).join('')}</ul>`:'';
+  const dap=q.vai==='tn'?'Đáp án: '+String.fromCharCode(65+q.lc.findIndex(c=>c.d)):q.vai==='ds'?'Đáp án: '+q.lc.map((c,j)=>String.fromCharCode(97+j)+') '+(c.d?'Đúng':'Sai')).join(' · '):q.dapso!=null?'Đáp số: $'+esc(q.dapso).replace(',','{,}')+'$':'Xem kết luận ở bước cuối.';
+  app.innerHTML=`<div class="nhan"><span class="chip">${esc(q.nhan)}</span><span>Bài ${B.bai} · ${LOAI[q.vai]||''}${q.muc?' · mức '+esc(q.muc):''}</span></div>
+  <h1>${esc(B.dang[q.dang])}</h1>
+  <section class="the de">${q.de}${lc}</section>
+  ${q.mh&&q.mh.tn&&TNG[q.mh.tn.k]?`<section class="the tn"><h2>Mô hình thực tế: em tự làm</h2><div id="tng"></div></section>`:''}
+  ${q.mh?`<section class="the mh"><h2>Đồ thị hàm số</h2><div id="mh"></div></section>`:''}
+  <section class="the lg"><h2>Lời giải từng bước</h2><p class="loithay">Em tự làm ra nháp trước. Mở từng bước để so: sai ở bước nào thì dừng lại, sửa rồi mới mở tiếp.</p>
+  ${q.buoc.map((b,j)=>`<div class="buoc"><div class="sb">BƯỚC ${j+1}</div>${b}</div>`).join('')}
+  <div class="hang"><button class="nut dam" id="tiep">Mở bước 1</button><button class="nut" id="het">Hiện hết</button><button class="nut" id="da">Xem đáp án</button></div>
+  <div class="dapan" id="dapan">${dap}</div></section>
+  <nav class="chuyen">${i>0?`<a href="#${B.cau[i-1].id}">← ${esc(B.cau[i-1].nhan)}</a>`:'<span></span>'}<a href="#">Danh sách</a>${i<B.cau.length-1?`<a href="#${B.cau[i+1].id}">${esc(B.cau[i+1].nhan)} →</a>`:'<span></span>'}</nav>`;
+  toan(app);
+  if(q.mh)moHinh(app.querySelector('#mh'),q.mh,['tn','ds','tln','tl'].includes(q.vai));
+  if(q.mh&&q.mh.tn&&TNG[q.mh.tn.k]){const me=app.querySelector('#mh');try{TNG[q.mh.tn.k](app.querySelector('#tng'),{f:q.mh.f,a:q.mh.a,b:q.mh.b,...q.mh.tn},{dat:x=>me._dat&&me._dat(x)})}catch(e){console.error(e)}}
+  const bs=[...app.querySelectorAll('.buoc')],tiep=app.querySelector('#tiep');let k=0;
+  const capnhat=()=>{tiep.textContent=k<bs.length?`Mở bước ${k+1}`:'Đã mở hết';tiep.disabled=k>=bs.length};
+  const lo=()=>{app.querySelector('#dapan').classList.add('on');document.dispatchEvent(new Event('hienda'));app.querySelectorAll('.lc li').forEach(li=>{const d=li.dataset.d==='1';li.classList.add(d?'dung':'sai');if(q.vai==='ds'){const s=li.querySelector('.kq');s.textContent=d?'Đúng':'Sai';s.className='kq '+(d?'d':'s')}})};
+  tiep.addEventListener('click',()=>{if(k<bs.length){bs[k].classList.add('on');k++;if(k===bs.length)lo();capnhat()}});
+  app.querySelector('#het').addEventListener('click',()=>{bs.forEach(b=>b.classList.add('on'));k=bs.length;lo();capnhat()});
+  app.querySelector('#da').addEventListener('click',lo);capnhat();
+  window.scrollTo(0,0);
+}
+function route(){const h=location.hash.slice(1);if(/^b\d+-\d+$/.test(h))trangCau(h);else trangChu()}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
